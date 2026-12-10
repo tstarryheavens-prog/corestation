@@ -65,6 +65,6 @@ python3 hub/media/tts_generator.py --text "Welcome to CoreStation. Let's manage 
 ## 💰 広告タグの差し替え方法
 
 A8.netで提携した実際の広告コード（バナーHTMLやテキストリンクURL）は、
-[`hub/config/monetization.json`](file:///Volumes/Docker/CoreGeeksEXp/hub/config/monetization.json)
+[`hub/config/monetization.json`](file:///home/miner/apps/CoreGeeksEXp/hub/config/monetization.json)
 を開き、該当する項目の `YOUR_A8_...` 部分をお手持ちのコードに置き換えるだけで完了します。
 一度設定すれば、以降生成されるすべての記事や動画概要欄に自動反映されます。

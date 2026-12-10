@@ -28,7 +28,7 @@ Asustor ADMの「App Central」から「Docker-ce」または「Portainer-ce」�
 1. **NASにSSH接続またはターミナルを開く**:
    ```bash
    cd /volume1/Docker/CoreGeeksEXp
-   # （またはマウントパス: /Volumes/Docker/CoreGeeksEXp）
+   # （またはマウントパス: /home/miner/apps/CoreGeeksEXp）
    ```
 
 2. **コンテナを起動**:

@@ -106,7 +106,7 @@ icacls C:\ProgramData\ssh\administrators_authorized_keys /inheritance:r /grant "
 ## 3) Hub 側（MacBook）で確認・取り込み
 
 ```bash
-cd /Volumes/Docker/CoreGeeksEXp
+cd /home/miner/apps/CoreGeeksEXp
 bash scripts/x600_pull_metrics.sh          # 22 が開いていれば C:\corestation\corestation_metrics.json を data/machine_metrics/X600.json へ
 bash scripts/x600_pull_metrics.sh --check  # 身元 tailnet / TCP 22 / ping の切り分けだけ
 python3 scripts/dashboard_live.py --deploy # ダッシュボードへ反映

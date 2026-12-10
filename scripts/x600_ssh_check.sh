@@ -4,7 +4,7 @@
 set -uo pipefail
 
 TS="$(command -v tailscale || echo /usr/local/bin/tailscale)"
-REPO="${REPO:-/Volumes/Docker/CoreGeeksEXp}"
+REPO="${REPO:-/home/miner/apps/CoreGeeksEXp}"
 # X600 の LAN IP は思い込まない。collector が身元を実測で確定した場合だけ live_state.json から拾う。
 LAN_HOST="${X600_HOST:-}"
 if [ -z "$LAN_HOST" ] && [ -f "$REPO/data/live_state.json" ]; then

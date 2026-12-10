@@ -17,7 +17,7 @@ import urllib.request
 import urllib.error
 from pathlib import Path
 
-WORKSPACE_DIR = Path("/Volumes/Docker/CoreGeeksEXp")
+WORKSPACE_DIR = Path("/home/miner/apps/CoreGeeksEXp")
 EN_ARTICLES_DIR = WORKSPACE_DIR / "en/articles"
 OUTPUT_DIR = WORKSPACE_DIR / "hub/output"
 CONFIG_FILE = WORKSPACE_DIR / "hub/config/social_config.json"
