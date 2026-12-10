@@ -18,14 +18,14 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1988464307898443" crossorigin="anonymous"></script>
 <style>
 :root{
-  --bg:#070d1a; --card:#0e1626; --card2:#111c31; --line:#233350; --text:#e6edf7; --muted:#8fa3bf;
-  --cyan:#38bdf8; --amber:#fbbf24; --green:#34d399; --red:#fb7185; --violet:#a78bfa;
+  --bg:#f8fafc; --card:#ffffff; --card2:#eff6ff; --line:#e2e8f0; --text:#0f172a; --muted:#64748b;
+  --cyan:#0284c7; --amber:#d97706; --green:#059669; --red:#dc2626; --violet:#7c3aed;
   --radius:12px; --pad:12px;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
 body{
-  margin:0; background:radial-gradient(1200px 600px at 70% -10%, #12233f 0%, var(--bg) 55%);
+  margin:0; background:linear-gradient(180deg,#eff6ff 0%, #ffffff 220px, var(--bg));
   color:var(--text); font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Segoe UI",system-ui,sans-serif;
   font-size:clamp(12px, .85vw + 9px, 15px); line-height:1.45;
 }
@@ -41,8 +41,9 @@ body{
     "pool pool pool pool wat  wat  wat  wat  src  src  src  src"
     "foot foot foot foot foot foot foot foot foot foot foot foot";
 }
-header.top{grid-area:head; display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding:8px 14px;
-  background:linear-gradient(90deg,#0e1a30,#0b1424); border:1px solid var(--line); border-radius:var(--radius)}
+header.top{grid-area:head; display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding:8px 14px;
+  background:#ffffff; border:1px solid var(--line); border-bottom:3px solid #1e40af; border-radius:var(--radius); box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.rikoro{width:44px;height:44px;border-radius:50%;border:2px solid #0284c7;object-fit:cover;object-position:center 18%;flex:none;background:#eff6ff}
 header.top h1{font-size:clamp(17px,1.6vw,23px); margin:0; letter-spacing:.02em}
 header.top h1 .en{color:var(--cyan); font-weight:600}
 header.top .sub{color:var(--muted); font-size:.82em}
@@ -55,11 +56,11 @@ header.top .right{margin-inline-start:auto; display:flex; gap:10px; align-items:
 .kpis{grid-area:kpis; display:flex; gap:10px; min-width:0}
 .kpi{flex:1 1 0; min-width:0; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:8px 12px; overflow:hidden}
 .kpi .lab{font-size:.78em; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.kpi .lab .en{color:#6d84a5}
+.kpi .lab .en{color:#0284c7}
 .kpi .val{font-size:clamp(16px,1.7vw,26px); font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .kpi .val .unit{font-size:.55em; color:var(--muted); font-weight:600; margin-inline-start:4px}
 .kpi .note{font-size:.74em; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.kpi.alert{border-color:#7f1d2d; box-shadow:inset 0 0 0 1px #7f1d2d}
+.kpi.alert{border-color:#fecaca; background:#fef2f2; box-shadow:inset 0 0 0 1px #fecaca}
 .panel{grid-area:auto; background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
   padding:10px 14px; min-width:0; min-height:0; display:flex; flex-direction:column; overflow:hidden}
 .panel h2{margin:0 0 8px; font-size:1em; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
@@ -71,7 +72,7 @@ header.top .right{margin-inline-start:auto; display:flex; gap:10px; align-items:
 .big .unit{font-size:.42em; color:var(--muted)}
 .kgrid{display:grid; grid-template-columns:auto 1fr; gap:3px 12px; font-size:.92em; margin-top:8px}
 .kgrid dt{color:var(--muted); white-space:nowrap}
-.kgrid dt .en{color:#6d84a5; font-size:.85em}
+.kgrid dt .en{color:#0284c7; font-size:.85em}
 .kgrid dd{margin:0; font-weight:600; overflow-wrap:anywhere}
 .state-ok{color:var(--green)} .state-warn{color:var(--amber)} .state-bad{color:var(--red)}
 ul.list{margin:0; padding-inline-start:18px}
@@ -83,7 +84,7 @@ a{color:var(--cyan); text-decoration:none} a:hover{text-decoration:underline}
 footer.bot{grid-area:foot; display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center;
   padding:7px 14px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); font-size:.8em; color:var(--muted)}
 footer.bot .spacer{flex:1}
-.muted{color:var(--muted)} .en{color:#6d84a5}
+.muted{color:var(--muted)} .en{color:#0284c7}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.85em; overflow-wrap:anywhere}
 @media (max-width:1100px), (max-height:700px){
   body{overflow:auto}
@@ -108,8 +109,11 @@ footer.bot .spacer{flex:1}
 <body>
 <div class="app">
   <header class="top">
-    <h1>CoreStation <span class="en">Dashboard</span></h1>
-    <span class="sub">Core Blockchain (XCB) 実測テレメトリ <span class="en">· Live Telemetry</span></span>
+    <img class="rikoro" src="/assets/ricolo_icon.jpg" alt="リコロ (Ricolo)">
+    <div>
+      <h1>CoreStation <span class="en">Dashboard</span></h1>
+      <div class="sub" id="rikoro-line">リコロ（自作PC・技術記事担当 / CoreStation運営）：読込中… <span class="en">Ricolo, Custom PC &amp; Tech Editor</span></div>
+    </div>
     <div class="right">
       <span class="badge" id="freshBadge"><span class="dot"></span><span id="freshText">読込中 Loading…</span></span>
       <span class="badge" id="clock" title="Japan Standard Time">--:--:-- JST</span>
@@ -275,6 +279,18 @@ function render(ls, net, workersApi, watcher){
     (chain.payoutGapExceedsCadence ? " · 周期超過 Overdue" : "");
   $("kpi-payout").classList.toggle("alert", !!chain.payoutGapExceedsCadence);
 
+  // ---- Rikoro status line (header)
+  const rk = $("rikoro-line");
+  if(chain.payoutGapExceedsCadence){
+    rk.innerHTML = `リコロ：着金間隔が長めかも…プールとリグを確認して！ <span class="en">Ricolo: payout gap is long — checking pool &amp; rig.</span>`;
+  } else if(hr && (hrAge == null || hrAge <= 30)){
+    rk.innerHTML = `リコロ：X600快走中！${fmtHs(hr)} H/sでLEVEL UP！ <span class="en">Ricolo: X600 is flying at ${fmtHs(hr)} H/s!</span>`;
+  } else if(hr){
+    rk.innerHTML = `リコロ：${fmtHs(hr)} H/s実測。データは${ageLabel(hrAge)}。 <span class="en">Ricolo: ${fmtHs(hr)} H/s measured (${hrAge}m ago).</span>`;
+  } else {
+    rk.innerHTML = `リコロ：リグの実測がまだ取れてないかも…確認してね。 <span class="en">Ricolo: no rig telemetry yet — let me check.</span>`;
+  }
+
   // ---- rig panel
   $("rig-hash").textContent = hr ? fmtHs(hr) : "—";
   $("rig-measured").textContent = hrAt ? `計測 ${String(hrAt).slice(0,19).replace("T"," ")} UTC` : "";
@@ -284,7 +300,7 @@ function render(ls, net, workersApi, watcher){
   st.textContent = (hr && String(ms).startsWith("採掘中")) ? `採掘中 Mining · ${fmtHs(hr)} H/s` : (ms || (hr ? "採掘中（ハッシュレート実測）Mining (measured)" : "—"));
   st.className = ms || hr ? (String(ms).startsWith("採掘プロセス無し") ? "state-warn" : "state-ok") : "";
   const cpuParts = [];
-  if(rig.cpuName) cpuParts.push(rig.cpuName.trim().replace(/^AMD\s+/,"").replace(/\s*16-Core Processor\s*/,"") + (rig.cpuCores ? ` · ${rig.cpuCores} cores` : ""));
+  if(rig.cpuName) cpuParts.push(rig.cpuName.trim().replace(/^AMD\s+/,"").replace(/^\s*Ryzen 9\s+/,"").replace(/\s*16-Core Processor\s*/,"") + (rig.cpuCores ? ` · ${rig.cpuCores}C` : ""));
   if(typeof rig.cpuLoadPercent === "number") cpuParts.push(`負荷 Load ${rig.cpuLoadPercent}%`);
   $("rig-cpu").textContent = cpuParts.join(" · ") || "—";
   $("rig-worker").textContent = (wBest && wBest.workerName) || ((rig.poolWorkers||[]).join(", ")) || "7950X";
