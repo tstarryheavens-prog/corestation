@@ -7,7 +7,7 @@
   Run in elevated PowerShell. Idempotent: safe to re-run for updates.
 #>
 param(
-  [string]$Wallet  = "CB2524C6C2BF93BC156F0C5CB8E21B600A3545E83A69",
+  [string]$Wallet  = "cb57b88d24678c2091332971e3a38cca472dd8aac0cd",
   [string]$Worker  = "7950X",
   [string]$Server1 = "as.catchthatrabbit.com",
   [string]$Server2 = "sg.catchthatrabbit.com",

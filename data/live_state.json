@@ -1,68 +1,68 @@
 {
-  "generated_at": "2026-12-10T15:15:27.710880+00:00",
-  "generated_at_jst": "2026-12-11 00:15:27 JST",
+  "generated_at": "2026-12-10T15:20:47.053003+00:00",
+  "generated_at_jst": "2026-12-11 00:20:47 JST",
   "schema": "corestation-live/1",
   "chain": {
     "ok": true,
     "source": "https://blockindex.net/api/v2",
-    "measured_at": "2026-12-10T15:16:09.330208+00:00",
+    "measured_at": "2026-12-10T15:22:08.184860+00:00",
     "data": {
-      "blockHeight": 20038609,
-      "difficulty": "444716435",
-      "difficulty_display": "444.72 M",
-      "lastBlockTime": "2026-12-10T15:15:46.235093321Z",
+      "blockHeight": 20038644,
+      "difficulty": "442112704",
+      "difficulty_display": "442.11 M",
+      "lastBlockTime": "2026-12-10T15:20:51.062996719Z",
       "inSync": true,
       "coin": "Core Coin",
       "backendVersion": "Gocore/v2.2.2-a091fe2d-20260116/linux-amd64/go1.25.6",
-      "ownTxIntervalMeasuredMin": 2988.98,
-      "walletBalanceXcb": 1011.04167,
-      "payoutTxCount": 100,
-      "txPagesFetched": 1,
-      "txWindowOldestAtJst": "2026-02-06 19:25 JST",
+      "ownTxIntervalMeasuredMin": 196.82,
+      "walletBalanceXcb": 8034.830043,
+      "payoutTxCount": 300,
+      "txPagesFetched": 3,
+      "txWindowOldestAtJst": "2026-10-31 00:08 JST",
       "earnedWindowLabel": "ローリング実測 (24h/7d/30d, epoch 基準)",
-      "payoutIntervalMeasuredH": 4.0,
-      "payoutGapNowH": 2441.03,
+      "payoutIntervalMeasuredH": 1.44,
+      "payoutGapNowH": 3.39,
       "payoutGapExceedsCadence": true,
-      "lastPayoutAtJst": "2026-08-31 07:14 JST",
-      "lastPayoutAgeMin": 146461,
-      "earnedXcb24h": 0,
-      "earnedXcb7d": 0,
-      "earnedXcb30d": 0,
-      "blocksFound24hEstimate": 0.0,
-      "blocksFoundPerDay7dEstimate": 0.0,
+      "lastPayoutAtJst": "2026-12-10 20:58 JST",
+      "lastPayoutAgeMin": 203,
+      "earnedXcb24h": 9.3621,
+      "earnedXcb7d": 83.3213,
+      "earnedXcb30d": 395.7495,
+      "blocksFound24hEstimate": 5.674,
+      "blocksFoundPerDay7dEstimate": 7.214,
       "addressFetchError": null,
       "circulatingSupplyRaw": null,
-      "bestBlockHash": "0xce139ede86f45810d69e8d775688f5eb47926d305e8f6f836a3d422005a6043b",
+      "bestBlockHash": "0x846a1ae2df8645cf00d7ee358e3f0b7739381e4271cea2da851916ddf22e0bca",
       "freshness": {
-        "lastBlockAgeSeconds": 23,
-        "lastBlockAgeLabel": "23秒前",
-        "ownTxMeasuredAgoMinutes": 146461.6,
-        "ownTxMeasuredAgoLabel": "101.7日前",
-        "blockIntervalMeasuredAgoMinutes": 146461.6,
-        "blockIntervalMeasuredAgoLabel": "101.7日前"
+        "lastBlockAgeSeconds": 77,
+        "lastBlockAgeLabel": "1分前",
+        "ownTxMeasuredAgoMinutes": 203.4,
+        "ownTxMeasuredAgoLabel": "3.4時間前",
+        "blockIntervalMeasuredAgoMinutes": 203.4,
+        "blockIntervalMeasuredAgoLabel": "3.4時間前"
       }
     }
   },
   "pool": {
     "ok": false,
     "source": "https://api.catchthatrabbit.com/api/v2",
-    "measured_at": "2026-12-10T15:15:35.036959+00:00",
+    "measured_at": "2026-12-10T15:20:54.370078+00:00",
     "reason": "プール API が応答しない（522/404・TLS 証明期限切れの実測）",
     "attempts": [
       {
-        "url": "https://api.catchthatrabbit.com/api/v2?wallet=cb2524c6c2bf93bc156f0c5cb8e21b600a3545e83a69&workers=1",
+        "url": "https://api.catchthatrabbit.com/api/v2?wallet=cb57b88d24678c2091332971e3a38cca472dd8aac0cd&workers=1",
         "error": "HTTPError: HTTP Error 522: <none>"
       },
       {
-        "url": "https://api.catchthatrabbit.com/api/v2?coins[]=xcb&wallet=cb2524c6c2bf93bc156f0c5cb8e21b600a3545e83a69&workers=1",
+        "url": "https://api.catchthatrabbit.com/api/v2?coins[]=xcb&wallet=cb57b88d24678c2091332971e3a38cca472dd8aac0cd&workers=1",
         "error": "HTTPError: HTTP Error 522: <none>"
       },
       {
-        "url": "https://as.catchthatrabbit.com/api/v2?wallet=cb2524c6c2bf93bc156f0c5cb8e21b600a3545e83a69&workers=1",
+        "url": "https://as.catchthatrabbit.com/api/v2?wallet=cb57b88d24678c2091332971e3a38cca472dd8aac0cd&workers=1",
         "error": "HTTPError: HTTP Error 404: Not Found"
       },
       {
-        "url": "https://as.catchthatrabbit.com/api/v2?coins[]=xcb&wallet=cb2524c6c2bf93bc156f0c5cb8e21b600a3545e83a69&workers=1",
+        "url": "https://as.catchthatrabbit.com/api/v2?coins[]=xcb&wallet=cb57b88d24678c2091332971e3a38cca472dd8aac0cd&workers=1",
         "error": "HTTPError: HTTP Error 404: Not Found"
       }
     ]
@@ -70,7 +70,7 @@
   "db": {
     "ok": true,
     "source": "/home/miner/apps/CoreGeeksEXp/data/wallet.db",
-    "measured_at": "2026-12-10T15:15:27.736745+00:00",
+    "measured_at": "2026-12-10T15:20:47.057039+00:00",
     "data": {
       "dbPath": "/volume1/Docker/CoreGeeksEXp/data/wallet.db",
       "fileSizeBytes": 11104256,
@@ -199,7 +199,7 @@
   "content": {
     "ok": true,
     "source": "articles/, hub/output/, hub/config/last_seen_*.json, data/local_articles.js",
-    "measured_at": "2026-12-10T15:15:27.761277+00:00",
+    "measured_at": "2026-12-10T15:20:47.109663+00:00",
     "data": {
       "articlesDirCount": 104,
       "articlesNewest": [
@@ -311,13 +311,13 @@
           "mtimeJst": "2026-12-06 04:40 JST"
         }
       ],
-      "gitLastCommit": "5539597 2026-12-11 00:10 fix(live): hub移植で壊れたmacOS python pathを修正し実測スナップショットを再開"
+      "gitLastCommit": "917fec2 2026-12-11 00:16 feat(miner): X600用CoreMiner v0.19.89インストーラ追加・追跡ウォレットを新アドレスへ切替"
     }
   },
   "watcher": {
     "ok": true,
     "source": "hub/config/last_seen_*.json + hub/output mtime + NAS crontab (if readable)",
-    "measured_at": "2026-12-10T15:15:27.736017+00:00",
+    "measured_at": "2026-12-10T15:20:47.056744+00:00",
     "data": {
       "lastHubOutputAtJst": "2026-12-10 14:45 JST",
       "crontabEntriesVisibleToCollector": [],
@@ -327,7 +327,7 @@
   "machines": {
     "ok": true,
     "source": "local proc + inference HTTP probes + NAS HUD + tailnet + machine_metrics/*.json",
-    "measured_at": "2026-12-10T15:15:30.793464+00:00",
+    "measured_at": "2026-12-10T15:20:50.182431+00:00",
     "data": {
       "nodes": [
         {
@@ -337,17 +337,17 @@
             "hostname": "Z790-AL",
             "os": "Linux 7.0.0-44-generic",
             "cpuLogical": 32,
-            "measured_at": "2026-12-10T15:15:27.736655+00:00",
+            "measured_at": "2026-12-10T15:20:47.083098+00:00",
             "loadAvg": [
-              1.49,
-              1.1,
-              0.98
+              0.35,
+              0.85,
+              0.95
             ],
             "ramBytes": 84103733248,
-            "ramUsedBytes": 33721294848,
-            "ramFreeBytes": 50382438400,
-            "uptimeSeconds": 267486,
-            "diskFreeBytes": 189756018688,
+            "ramUsedBytes": 30896447488,
+            "ramFreeBytes": 53207285760,
+            "uptimeSeconds": 267805,
+            "diskFreeBytes": 189827661824,
             "diskTotalBytes": 381172338688,
             "topProcesses": []
           },
@@ -357,7 +357,7 @@
           "id": "NAS (Asustor) HUD",
           "role": "運用 HUD / wallet.db ホスト",
           "kind": "nas",
-          "measured_at": "2026-12-10T15:15:29.267705+00:00",
+          "measured_at": "2026-12-10T15:20:48.621791+00:00",
           "online": false,
           "status": null,
           "error": "URLError: <urlopen error [Errno 111] Connection refused>",
@@ -367,7 +367,7 @@
           "id": "CoreStation NAS サーバー (8088)",
           "role": "server.py 常駐（巡回・data_sync・live_blocks ワーカー）",
           "kind": "nas_service",
-          "measured_at": "2026-12-10T15:15:30.772561+00:00",
+          "measured_at": "2026-12-10T15:20:50.130862+00:00",
           "online": false,
           "status": null,
           "error": "URLError: <urlopen error [Errno 111] Connection refused>",
@@ -378,7 +378,7 @@
           "id": "X600 (採掘リグ)",
           "role": "LAN 192.168.2.14 — TCP 到達性のみ実測（認証情報なし）",
           "kind": "rig",
-          "measured_at": "2026-12-10T15:15:30.793258+00:00",
+          "measured_at": "2026-12-10T15:20:50.182049+00:00",
           "identityStatus": "確定",
           "identityEvidence": "X600",
           "identitySource": "rdp certificate CN",
@@ -434,7 +434,7 @@
             3389,
             22
           ],
-          "latencyMs": 0.6,
+          "latencyMs": 4.2,
           "tailnetWindowsPeers": [],
           "mac": "00-15-5D-12-B2-E8",
           "wolReady": true,
@@ -455,7 +455,7 @@
             "os": "windows",
             "lastSeen": "0001-01-01T00:00:00Z",
             "dnsName": "x600.tail8fffd8.ts.net.",
-            "pingMs": 1.0,
+            "pingMs": 7.0,
             "sshPortOpen": true
           },
           "tailnetError": null,
@@ -1238,19 +1238,19 @@
   },
   "tls": {
     "note": "verified:/home/miner/.hermes/installs/038ed06eef7b7db5/environments/5f7ed3f8110142af819e5ef2951def82/venv/lib/python3.14/site-packages/certifi/cacert.pem",
-    "measured_at": "2026-12-10T15:16:09.332721+00:00"
+    "measured_at": "2026-12-10T15:22:08.187660+00:00"
   },
   "staleness": {
     "articles_newest_age_days": null,
     "archive_newest_date_age_days": 0.64,
-    "watcher_last_run_age_days": 0.06,
+    "watcher_last_run_age_days": 0.07,
     "db_last_sync_age_days": null,
     "db_file_age_days": null,
-    "last_payout_age_minutes": 146461
+    "last_payout_age_minutes": 203
   },
   "deployGate": {
     "minIntervalMin": 120,
     "deployFlag": false
   },
-  "signature": "273eb917c529bb9d"
+  "signature": "ebae4b2127ef9acf"
 }

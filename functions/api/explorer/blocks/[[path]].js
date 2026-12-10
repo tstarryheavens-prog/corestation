@@ -4,7 +4,7 @@
 //   (a) チェーンヘッド (backend.blocks / backend.bestBlockHash / blockbook.lastBlockTime)
 //   (b) このウォレットの取引が載ったブロックの blockHash / blockHeight / blockTime (address 照合)
 // の2種類だけ。 miner / coinbase reward は公開 API が無いため null（UI は未取得表示）。
-const WALLET_ADDRESS = "0xcb2524c6c2bf93bc156f0c5cb8e21b600a3545e83a69";
+const WALLET_ADDRESS = "0xcb57b88d24678c2091332971e3a38cca472dd8aac0cd";
 const DEFAULT_BLOCK_LIMIT = 10;
 
 async function fetchBlockindex(url, timeoutMs = 20000) {

@@ -45,7 +45,7 @@ LAN_IDENTITIES_FILE = os.path.join(DATA_DIR, "lan_identities.json")
 LOCK_FILE = os.path.join(DATA_DIR, ".dashboard_live.lock")
 
 JST = timezone(timedelta(hours=9))
-DEFAULT_WALLET = "cb2524c6c2bf93bc156f0c5cb8e21b600a3545e83a69"
+DEFAULT_WALLET = "cb57b88d24678c2091332971e3a38cca472dd8aac0cd"
 BLOCKINDEX = "https://blockindex.net"
 BLOCK_REWARD_XCB = 1.65  # Core のブロック報酬（台帳の実測値と照合可能な定数）
 
