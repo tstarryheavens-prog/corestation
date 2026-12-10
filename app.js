@@ -12,7 +12,7 @@
   "use strict";
 
   // --- Configuration ---
-  const DEFAULT_WALLET = "cb57b88d24678c2091332971e3a38cca472dd8aac0cd";
+  const DEFAULT_WALLET = "cb2524c6c2bf93bc156f0c5cb8e21b600a3545e83a69";
   const LOCAL_API = "/api";
   const REMOTE_API = "https://api2.core-geeks.com/api";
   const LIMIT_DAYS = 30;
@@ -2809,8 +2809,8 @@
   // --- View 4.5: CoreMiner WSL2 Setup Guide Generator ---
   function renderGuideView() {
     const walletInput = document.getElementById("guideWalletInput");
-    if (walletInput && (!walletInput.value || walletInput.value === "cb57b88d24678c2091332971e3a38cca472dd8aac0cd")) {
-      walletInput.value = state.walletAddress || "cb57b88d24678c2091332971e3a38cca472dd8aac0cd";
+    if (walletInput && (!walletInput.value || walletInput.value === "cb2524c6c2bf93bc156f0c5cb8e21b600a3545e83a69")) {
+      walletInput.value = state.walletAddress || "cb2524c6c2bf93bc156f0c5cb8e21b600a3545e83a69";
     }
     window.updateGeneratedGuideCmd();
   }
@@ -2824,7 +2824,7 @@
 
     if (!outputPre) return;
 
-    const wallet = (walletInput && walletInput.value.trim()) ? walletInput.value.trim() : (state.walletAddress || "cb57b88d24678c2091332971e3a38cca472dd8aac0cd");
+    const wallet = (walletInput && walletInput.value.trim()) ? walletInput.value.trim() : (state.walletAddress || "cb2524c6c2bf93bc156f0c5cb8e21b600a3545e83a69");
     const worker = (workerInput && workerInput.value.trim()) ? workerInput.value.trim() : "WinWSL01";
     const pool = (poolSelect && poolSelect.value) ? poolSelect.value : "sg.catchthatrabbit.com:8008";
     const threads = (threadInput && threadInput.value) ? threadInput.value.trim() : "16";

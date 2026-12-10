@@ -1,7 +1,7 @@
 // Cloudflare Pages Function: Live Address & Transactions
 export async function onRequest(context) {
   const url = new URL(context.request.url);
-  const wallet = url.searchParams.get("wallet") || "cb57b88d24678c2091332971e3a38cca472dd8aac0cd";
+  const wallet = url.searchParams.get("wallet") || "cb2524c6c2bf93bc156f0c5cb8e21b600a3545e83a69";
   const pageSize = url.searchParams.get("pageSize") || "50";
 
   const targetUrl = `https://blockindex.net/api/v2/address/${wallet}?details=txs&pageSize=${pageSize}`;

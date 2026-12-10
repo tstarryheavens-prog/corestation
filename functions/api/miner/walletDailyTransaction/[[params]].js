@@ -3,7 +3,7 @@ export async function onRequest(context) {
   const url = new URL(context.request.url);
   const pathParts = url.pathname.split("/").filter(Boolean);
   // Route: /api/miner/walletDailyTransaction/:wallet/:limit
-  const wallet = pathParts[3] || "cb57b88d24678c2091332971e3a38cca472dd8aac0cd";
+  const wallet = pathParts[3] || "cb2524c6c2bf93bc156f0c5cb8e21b600a3545e83a69";
   const limit = parseInt(pathParts[4], 10) || 60;
 
   // 1. Fetch initial_data.js from Pages static assets to get baseline history
