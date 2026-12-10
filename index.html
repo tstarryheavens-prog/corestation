@@ -171,6 +171,7 @@ footer.bot .spacer{flex:1}
         <dt>ストラタム <span class="en">Stratum</span></dt><dd id="pool-stratum">CatchThatRabbit :8008</dd>
       </dl>
       <p class="muted" id="pool-note" style="margin:8px 0 0"></p>
+      <p class="muted" style="margin:4px 0 0">統計API障害時も採掘・着金は継続します。H/sはリグ実測を表示。 <span class="en">Mining &amp; payouts continue during stats-API outages; H/s is rig-measured.</span></p>
     </div>
   </section>
 
@@ -314,6 +315,7 @@ function render(ls, net, workersApi, watcher){
   else if(pool.ok === true){ poolEl.textContent = "応答あり OK"; poolEl.className = "state-ok"; }
   else { poolEl.textContent = "—"; }
   $("pool-measured").textContent = pool.measured_at ? String(pool.measured_at).slice(0,19).replace("T"," ") + " UTC" : "";
+  $("pool-stratum").textContent = ((repHr && repHr.pool) || "CatchThatRabbit") + " :8008";
   $("pool-note").textContent = (poolApi && poolApi.reason) || pool.reason || "H/s はリグ実測を表示します。H/s shows rig-measured values.";
 
   // ---- watcher panel
