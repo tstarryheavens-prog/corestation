@@ -3,8 +3,9 @@ export async function onRequest(context) {
   const url = new URL(context.request.url);
   const wallet = url.searchParams.get("wallet") || "cb57b88d24678c2091332971e3a38cca472dd8aac0cd";
   const pageSize = url.searchParams.get("pageSize") || "50";
+  const page = url.searchParams.get("page") || "1";
 
-  const targetUrl = `https://blockindex.net/api/v2/address/${wallet}?details=txs&pageSize=${pageSize}`;
+  const targetUrl = `https://blockindex.net/api/v2/address/${wallet}?details=txs&pageSize=${pageSize}&page=${page}`;
 
   try {
     const signal = typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined;

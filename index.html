@@ -32,7 +32,7 @@ body{
 .app{
   block-size:100dvb; inline-size:100%;
   display:grid; gap:10px; padding:10px;
-  grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr) auto;
+  grid-template-rows:auto auto minmax(0,1fr) minmax(0,1.08fr) auto;
   grid-template-columns:repeat(12, minmax(0,1fr));
   grid-template-areas:
     "head head head head head head head head head head head head"
@@ -86,6 +86,8 @@ footer.bot{grid-area:foot; display:flex; flex-wrap:wrap; gap:6px 18px; align-ite
 footer.bot .spacer{flex:1}
 .muted{color:var(--muted)} .en{color:#0369a1}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.85em; overflow-wrap:anywhere}
+.chart-head{display:flex; justify-content:space-between; gap:8px; font-size:.82em; color:var(--muted); margin-top:8px}
+#daily-chart svg{width:100%; height:auto; display:block}
 @media (max-width:1100px), (max-height:700px){
   body{overflow:auto}
   .app{block-size:auto; min-block-size:100dvb; grid-template-rows:auto auto auto auto auto auto;
@@ -175,7 +177,9 @@ footer.bot .spacer{flex:1}
         <dt>ストラタム <span class="en">Stratum</span></dt><dd id="pool-stratum">CatchThatRabbit :8008</dd>
       </dl>
       <p class="muted" id="pool-note" style="margin:8px 0 0"></p>
-      <p class="muted" style="margin:4px 0 0">統計API障害時も採掘・着金は継続します。H/sはリグ実測を表示。 <span class="en">Mining &amp; payouts continue during stats-API outages; H/s is rig-measured.</span></p>
+      <p class="muted" style="margin:4px 0 0">API障害時も採掘・着金は継続 / <span class="en">Mining continues</span></p>
+      <div class="chart-head"><span>日別着金（14日） <span class="en">Daily XCB Received</span></span><span id="daily-total"></span></div>
+      <div id="daily-chart"><span class="muted">読込中 Loading…</span></div>
     </div>
   </section>
 
@@ -390,13 +394,98 @@ async function loadAll(){
   render(ls, net, wk, wat);
 }
 
+const WALLET = "cb57b88d24678c2091332971e3a38cca472dd8aac0cd";
+async function fetchDailyTxs(){
+  const seen = new Set(); const events = [];
+  const cutoff = Date.now()/1000 - 15*86400;
+  for(let page=1; page<=3; page++){
+    let data = null;
+    try{
+      const r2 = await fetch(`/api/address?wallet=${WALLET}&pageSize=100&page=${page}`, {cache:"no-store"});
+      if(r2.ok){ const j2 = await r2.json(); data = j2.data || j2; }
+    }catch(e){}
+    if(!data){
+      try{
+        const r = await fetch(`https://blockindex.net/api/v2/address/${WALLET}?details=txs&pageSize=100&page=${page}`, {cache:"no-store"});
+        if(r.ok) data = await r.json();
+      }catch(e){}
+    }
+    if(!data){
+      if(page === 1) throw new Error("address fetch failed");
+      break;
+    }
+    const txs = (data && data.transactions) || [];
+    if(!txs.length) break;
+    let oldest = Infinity;
+    for(const t of txs){
+      const bt = t.blockTime; if(!bt) continue;
+      oldest = Math.min(oldest, bt);
+      const txid = t.txid || "";
+      if(txid){ if(seen.has(txid)) continue; seen.add(txid); }
+      let inbound = 0;
+      for(const v of (t.vout || [])){
+        if((v.addresses||[]).includes(WALLET)){
+          const val = parseFloat(v.value || "0") / 1e18;
+          if(isFinite(val)) inbound += val;
+        }
+      }
+      if(inbound > 0) events.push({bt, inbound});
+    }
+    if(oldest < cutoff) break;
+  }
+  return events;
+}
+function renderDaily(events){
+  const el = $("daily-chart"); if(!el) return;
+  const dayFmt = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"});
+  const days = [];
+  const now = Date.now();
+  for(let i=13;i>=0;i--) days.push(dayFmt.format(new Date(now - i*86400000)));
+  const sums = new Map(days.map(d=>[d,0]));
+  for(const ev of events){
+    const key = dayFmt.format(new Date(ev.bt*1000));
+    if(sums.has(key)) sums.set(key, sums.get(key) + ev.inbound);
+  }
+  const vals = days.map(d=>sums.get(d)||0);
+  const total = vals.reduce((a,b)=>a+b,0);
+  const max = Math.max.apply(null, vals.concat([0.0001]));
+  $("daily-total").textContent = events.length ? `合計 Total ${fmtXcb(total)} XCB` : "";
+  const W=320, H=68, base=50, top=4, bw=W/14;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily XCB received bar chart">`;
+  vals.forEach((v,i)=>{
+    const h = Math.max(1, (v/max)*(base-top));
+    const x = i*bw+2, w = bw-4, y = base-h;
+    const isToday = i === vals.length-1;
+    const fill = v<=0 ? "#e7d6b5" : (isToday ? "#b45309" : "#0369a1");
+    svg += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${fill}"><title>${days[i]}: ${fmtXcb(v)} XCB</title></rect>`;
+    if(i%2===0 || isToday){
+      svg += `<text x="${(i*bw+bw/2).toFixed(1)}" y="${base+10}" font-size="7" fill="#6e5a3e" text-anchor="middle">${days[i].slice(5)}</text>`;
+    }
+  });
+  svg += `<line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="#e7d6b5" stroke-width="1"/></svg>`;
+  svg += `<div class="muted" style="font-size:.72em">JST日別・受取vout合計 / per JST day, inbound vout sum</div>`;
+  el.innerHTML = svg;
+}
+async function loadDaily(){
+  try{
+    const events = await fetchDailyTxs();
+    if(!events.length) throw new Error("no events");
+    renderDaily(events);
+  }catch(e){
+    const el = $("daily-chart");
+    if(el) el.innerHTML = `<span class="muted">日別データ取得失敗 · Daily data unavailable</span>`;
+  }
+}
+
 function tickClock(){
   const d = new Date();
   $("clock").textContent = d.toLocaleTimeString("ja-JP", {timeZone:"Asia/Tokyo", hour12:false}) + " JST";
 }
 tickClock(); setInterval(tickClock, 1000);
 loadAll();
+loadDaily();
 setInterval(loadAll, 60000);
+setInterval(loadDaily, 300000);
 </script>
 </body>
 </html>
