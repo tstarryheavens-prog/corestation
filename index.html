@@ -87,8 +87,11 @@ footer.bot .spacer{flex:1}
 .muted{color:var(--muted)} .en{color:#0369a1}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.85em; overflow-wrap:anywhere}
 .chart-head{display:flex; justify-content:space-between; gap:8px; font-size:.82em; color:var(--muted); margin-top:4px}
-#daily-chart{position:relative}
-#daily-chart svg{width:100%; height:auto; display:block}
+#daily-chart{position:relative; flex:1 1 auto; min-height:48px; display:flex}
+#daily-chart svg{width:100%; height:100%; min-height:0}
+#p-pool .body{display:flex; flex-direction:column}
+#p-pool .body>*{flex:none}
+#p-pool #daily-chart{flex:1 1 auto}
 #daily-chart .bar{cursor:pointer}
 #daily-chart .bar:hover{filter:brightness(1.3)}
 .chart-tip{position:absolute; pointer-events:none; background:#fffdf6; border:1px solid #e7d6b5; border-radius:8px;
@@ -462,8 +465,8 @@ function renderDaily(events){
   const total = vals.reduce((a,b)=>a+b,0);
   const max = Math.max.apply(null, vals.concat([0.0001]));
   $("daily-total").textContent = events.length ? `合計 Total ${fmtXcb(total)} XCB` : "";
-  const W=320, H=48, base=34, top=8, bw=W/14;
-  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily XCB received bar chart">`;
+  const W=320, H=80, base=60, top=10, bw=W/14;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Daily XCB received bar chart">`;
   for(let g=1; g<=4; g++){
     const gy = base - (base-top)*g/4;
     svg += `<line x1="0" y1="${gy.toFixed(1)}" x2="${W}" y2="${gy.toFixed(1)}" stroke="#f3e7cb" stroke-width="1"/>`;
