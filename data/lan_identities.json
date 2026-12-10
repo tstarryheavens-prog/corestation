@@ -1,6 +1,6 @@
 {
  "schema": "corestation-lan/1",
- "measuredAt": "2026-11-21T01:57:58.414284+00:00",
+ "measuredAt": "2026-11-22T10:02:01.248175+00:00",
  "subnet": "192.168.2.0/24",
  "aliveCount": 44,
  "hosts": [
@@ -10,6 +10,14 @@
    "openPorts": [
     80
    ],
+   "tailnet": null,
+   "identity": null,
+   "identitySource": null
+  },
+  {
+   "ip": "192.168.2.10",
+   "pingMs": null,
+   "openPorts": [],
    "tailnet": null,
    "identity": null,
    "identitySource": null
@@ -45,37 +53,7 @@
    "sshBanner": "SSH-2.0-OpenSSH_7.9"
   },
   {
-   "ip": "192.168.2.102",
-   "pingMs": null,
-   "openPorts": [
-    22,
-    139,
-    445,
-    631
-   ],
-   "tailnet": null,
-   "identity": "Not Found - CUPS v2.3.3",
-   "identitySource": "http:631 title",
-   "sshBanner": "SSH-2.0-OpenSSH_9.8"
-  },
-  {
    "ip": "192.168.2.103",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
-  },
-  {
-   "ip": "192.168.2.104",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
-  },
-  {
-   "ip": "192.168.2.105",
    "pingMs": null,
    "openPorts": [],
    "tailnet": null,
@@ -91,14 +69,6 @@
    "identitySource": null
   },
   {
-   "ip": "192.168.2.108",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
-  },
-  {
    "ip": "192.168.2.11",
    "pingMs": null,
    "openPorts": [
@@ -107,23 +77,56 @@
     5900,
     47832
    ],
-   "tailnet": {
-    "tailnetName": "z790-al",
-    "source": "tailscale ping via endpoint"
-   },
+   "tailnet": null,
    "identity": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20",
    "identitySource": "ssh banner",
    "sshBanner": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20"
   },
   {
-   "ip": "192.168.2.114",
+   "ip": "192.168.2.111",
    "pingMs": null,
    "openPorts": [
-    80
+    22,
+    139,
+    445,
+    631
    ],
    "tailnet": null,
-   "identity": "NEC クイック設定Web | Aterm",
-   "identitySource": "http:80 title"
+   "identity": "Not Found - CUPS v2.3.3",
+   "identitySource": "http:631 title",
+   "sshBanner": "SSH-2.0-OpenSSH_9.8"
+  },
+  {
+   "ip": "192.168.2.113",
+   "pingMs": null,
+   "openPorts": [],
+   "tailnet": null,
+   "identity": null,
+   "identitySource": null
+  },
+  {
+   "ip": "192.168.2.115",
+   "pingMs": null,
+   "openPorts": [],
+   "tailnet": null,
+   "identity": null,
+   "identitySource": null
+  },
+  {
+   "ip": "192.168.2.117",
+   "pingMs": null,
+   "openPorts": [],
+   "tailnet": null,
+   "identity": null,
+   "identitySource": null
+  },
+  {
+   "ip": "192.168.2.118",
+   "pingMs": null,
+   "openPorts": [],
+   "tailnet": null,
+   "identity": null,
+   "identitySource": null
   },
   {
    "ip": "192.168.2.12",
@@ -134,19 +137,14 @@
     3389,
     8080
    ],
-   "tailnet": {
-    "tailnetName": "z790",
-    "source": "tailscale ping via endpoint"
-   },
+   "tailnet": null,
    "identity": "Z790",
    "identitySource": "rdp certificate CN"
   },
   {
-   "ip": "192.168.2.121",
+   "ip": "192.168.2.120",
    "pingMs": null,
-   "openPorts": [
-    80
-   ],
+   "openPorts": [],
    "tailnet": null,
    "identity": null,
    "identitySource": null
@@ -162,6 +160,16 @@
    "identitySource": null
   },
   {
+   "ip": "192.168.2.125",
+   "pingMs": null,
+   "openPorts": [
+    80
+   ],
+   "tailnet": null,
+   "identity": "NEC クイック設定Web | Aterm",
+   "identitySource": "http:80 title"
+  },
+  {
    "ip": "192.168.2.126",
    "pingMs": null,
    "openPorts": [],
@@ -170,9 +178,11 @@
    "identitySource": null
   },
   {
-   "ip": "192.168.2.129",
+   "ip": "192.168.2.130",
    "pingMs": null,
-   "openPorts": [],
+   "openPorts": [
+    80
+   ],
    "tailnet": null,
    "identity": null,
    "identitySource": null
@@ -186,16 +196,18 @@
    "identitySource": null
   },
   {
-   "ip": "192.168.2.136",
+   "ip": "192.168.2.135",
    "pingMs": null,
    "openPorts": [
+    22,
     139,
     445,
     631
    ],
    "tailnet": null,
-   "identity": null,
-   "identitySource": null
+   "identity": "Not Found - CUPS v2.3.3",
+   "identitySource": "http:631 title",
+   "sshBanner": "SSH-2.0-OpenSSH_9.8"
   },
   {
    "ip": "192.168.2.137",
@@ -216,6 +228,21 @@
    "identitySource": null
   },
   {
+   "ip": "192.168.2.14",
+   "pingMs": null,
+   "openPorts": [
+    22,
+    135,
+    139,
+    445,
+    3389
+   ],
+   "tailnet": null,
+   "identity": "X600",
+   "identitySource": "rdp certificate CN",
+   "sshBanner": "SSH-2.0-OpenSSH_for_Windows_9.5"
+  },
+  {
    "ip": "192.168.2.140",
    "pingMs": null,
    "openPorts": [],
@@ -232,27 +259,11 @@
    "identitySource": null
   },
   {
-   "ip": "192.168.2.144",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
-  },
-  {
    "ip": "192.168.2.146",
    "pingMs": null,
    "openPorts": [
     80
    ],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
-  },
-  {
-   "ip": "192.168.2.147",
-   "pingMs": null,
-   "openPorts": [],
    "tailnet": null,
    "identity": null,
    "identitySource": null
@@ -299,10 +310,7 @@
     8080,
     9090
    ],
-   "tailnet": {
-    "tailnetName": "bc250-1",
-    "source": "tailscale ping via endpoint"
-   },
+   "tailnet": null,
    "identity": "SSH-2.0-OpenSSH_10.6",
    "identitySource": "ssh banner",
    "sshBanner": "SSH-2.0-OpenSSH_10.6"
@@ -318,7 +326,7 @@
    "tailnet": null,
    "identity": "ATOMCam Hack Setup",
    "identitySource": "http:80 title",
-   "sshBanner": null
+   "sshBanner": "SSH-2.0-OpenSSH_7.1"
   },
   {
    "ip": "192.168.2.157",
@@ -329,17 +337,12 @@
    "identitySource": null
   },
   {
-   "ip": "192.168.2.158",
+   "ip": "192.168.2.165",
    "pingMs": null,
-   "openPorts": [
-    22,
-    80,
-    8080
-   ],
+   "openPorts": [],
    "tailnet": null,
-   "identity": "ATOMCam Hack Setup",
-   "identitySource": "http:80 title",
-   "sshBanner": "SSH-2.0-OpenSSH_7.1"
+   "identity": null,
+   "identitySource": null
   },
   {
    "ip": "192.168.2.167",
@@ -368,32 +371,6 @@
    "identitySource": null
   },
   {
-   "ip": "192.168.2.184",
-   "pingMs": null,
-   "openPorts": [
-    22,
-    445,
-    5900
-   ],
-   "tailnet": null,
-   "identity": "SSH-2.0-OpenSSH_10.5",
-   "identitySource": "ssh banner",
-   "sshBanner": "SSH-2.0-OpenSSH_10.5"
-  },
-  {
-   "ip": "192.168.2.185",
-   "pingMs": null,
-   "openPorts": [
-    22,
-    445,
-    5900
-   ],
-   "tailnet": null,
-   "identity": "SSH-2.0-OpenSSH_10.5",
-   "identitySource": "ssh banner",
-   "sshBanner": "SSH-2.0-OpenSSH_10.5"
-  },
-  {
    "ip": "192.168.2.188",
    "pingMs": null,
    "openPorts": [
@@ -404,6 +381,20 @@
    "tailnet": null,
    "identity": "SSH-2.0-OpenSSH_10.5",
    "identitySource": "ssh banner",
+   "sshBanner": "SSH-2.0-OpenSSH_10.5"
+  },
+  {
+   "ip": "192.168.2.20",
+   "pingMs": null,
+   "openPorts": [
+    22,
+    445,
+    5900,
+    8520
+   ],
+   "tailnet": null,
+   "identity": "Motor Engineering Research Workbench — 電動機学術文献・技術体系データベース",
+   "identitySource": "http:8520 title",
    "sshBanner": "SSH-2.0-OpenSSH_10.5"
   },
   {

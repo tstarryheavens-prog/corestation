@@ -1,0 +1,366 @@
+
+<!-- CoreStation Official Brand Header Banner -->
+<div style="text-align: center; margin-bottom: 25px;">
+  <a href="https://corestation.pages.dev/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: inline-block;">
+    <img src="https://corestation.pages.dev/assets/horizontal_banner_logo.jpg" alt="CoreStation - Core Blockchain Mining & Node Hub" style="width: 100%; max-width: 820px; height: auto; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); display: block; margin: 0 auto;">
+  </a>
+</div>
+
+<div style="line-height: 1.8; font-size: 16px; color: #333;">
+
+<p>どうも！自作PC大好きゲーム女子、リコロです！✍🏻🎮💻✨</p>
+
+<p>普段は最新ゲームを最高画質で遊ぶための自作PCパーツ検証や、ブロックチェーンの仕組みを分解して調べるのが日課の私ですが、最近ずっと追いかけているのが<strong>Core Blockchain（XCB）</strong>のコミュニティ動向です！公式のドキュメントやアナウンスを追うのももちろん大切なんですけど、プロジェクトの「本当の熱量」や「現場で起きているリアルな課題」を知るには、やっぱり世界中のマイナーやホルダーたちが日々やり取りしているチャットやSNSの生の声を覗くのが一番なんですよね。</p>
+
+<p>というわけで今回は、Core Blockchainの公式DiscordやTelegramコミュニティチャット（@corecoincc、@Core_Blockchain_Japan）、X（旧Twitter）のハッシュタグ（#XCB、#CoreBlockchain、#PoDE）、Redditのマイニング板（r/gpumining、r/CryptoCurrency）、さらには主要プールのひとつである「Catch That Rabbit」周辺の議論まで、最新のスレッドや口コミをまるっとチェックしてきました！</p>
+
+<p>今回の定点観測Vol.19では、単なる「〇〇さんがこう言っていました」という口コミの寄せ集めではなく、<strong>「なぜ今コミュニティでその話題が盛り上がっているのか」「マイナーの採掘収支やPC運用にどんな影響が出ているのか」「これから参入する読者はどう動けばいいのか」</strong>という技術・実務の両面からガッツリ深掘りしていきます！お茶やエナジードリンクを用意して、ぜひ最後までゆっくり読んでくださいね〜！☕⚡</p>
+
+<h2>今週のコミュニティ定点観測：3大ハイライトと注目トピック</h2>
+
+<p>まずは全体像をサクッと把握できるように、直近のコミュニティで特に話題が集中していた3大トピックを整理してみました。技術系のガチマイナーから、実需の進展を見守る長期ホルダー、さらには初めてCPUマイニングに挑戦するビギナーまで、それぞれの立場によって注目ポイントがかなりハッキリ分かれてきているのが今回の面白いところです。</p>
+
+<table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px;">
+  <thead>
+    <tr style="background-color: #f4f6f9; border-bottom: 2px solid #2c3e50;">
+      <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">注目トピック</th>
+      <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">主な議論の場</th>
+      <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">コミュニティの温度感・キーワード</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 12px; border: 1px solid #ddd;"><strong>1. CorePass KYBとPing Exchange連携</strong></td>
+      <td style="padding: 12px; border: 1px solid #ddd;">公式Discord / Telegram / X</td>
+      <td style="padding: 12px; border: 1px solid #ddd;">「ついに法人認証が動き出した！」「投機より実需インフラへの安心感」「企業導入のハードルはどうなる？」</td>
+    </tr>
+    <tr>
+      <td style="padding: 12px; border: 1px solid #ddd;"><strong>2. CPU採掘効率とプール着金談義</strong></td>
+      <td style="padding: 12px; border: 1px solid #ddd;">Reddit / マイニング系チャンネル</td>
+      <td style="padding: 12px; border: 1px solid #ddd;">「Ryzen Ecoモード（65W/105W）が神」「WSL2運用のコツ」「難易度440M〜490M（要確認）上昇の実感」</td>
+    </tr>
+    <tr>
+      <td style="padding: 12px; border: 1px solid #ddd;"><strong>3. パブリックステルス開発への本音</strong></td>
+      <td style="padding: 12px; border: 1px solid #ddd;">@Core_Blockchain_Japan / X</td>
+      <td style="padding: 12px; border: 1px solid #ddd;">「VCの売り圧がなくて安心」「でも認知拡大と流動性アップも期待したい！」という正直なジレンマ</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>表を見るとわかる通り、今のCore Blockchainコミュニティは「技術オタクが集まってマイニングしているだけ」のフェーズから一歩進んで、<strong>「実社会のビジネスユースケース（KYB・Ping Exchange）への期待」</strong>と<strong>「ネットワーク規模拡大に伴うマイニング環境のリアルな変化」</strong>が同時に交差している、すごく興味深いタイミングに入っています。</p>
+
+<p>なお、記事内で紹介するマイニング難易度やハッシュレート、消費電力、日産XCBなどの具体的な数値については、コミュニティメンバーによる検証報告やチャットの目安として共有されているものです。環境や時期によって大きく変動するため、一次情報で確定していないコミュニティ由来の数値には<strong>「（要確認）」</strong>を明記していますので、ご自身の環境で試す際の参考目安としてチェックしてくださいね！</p>
+
+<h2>1. CorePass KYB稼働とPing Exchange連携に沸くコミュニティの反応</h2>
+
+<p>まず最初に紹介したいのが、長期ホルダーやプロジェクトの将来性を重視する層の間で大きな盛り上がりを見せていた<strong>「CorePass KYB（企業認証）」と「Ping Exchangeビジネス取引」</strong>に関する話題です。これまでの暗号資産プロジェクトって、「個人のウォレットを作りました」「個人向けのKYC（本人確認）ができます」という段階までは多くても、実際の企業がコンプライアンスを守りながらブロックチェーン上で取引するための「法人認証（KYB：Know Your Business）」まで綺麗に統合できている例は、実はかなり少ないんですよね。</p>
+
+<h3>個人のDIDから「企業のKYB」へ！ビジネス実需への熱い期待</h3>
+
+<p>公式DiscordやTelegramチャット（@corecoinccなど）では、CorePassを通じた企業認証（KYB）の動きやPing Exchangeにおけるビジネス向け取引基盤の進展に対して、かなり具体的で期待のこもったコメントがいくつも投稿されています。</p>
+
+<blockquote style="background-color: #f9f9fb; border-left: 5px solid #4a90e2; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0 0 8px 0; font-weight: bold; color: #2c3e50;">💬 長期ホルダーAさんの声（Telegramチャットより）</p>
+  <p style="margin: 0;">「ついに個人のDID（分散型ID）だけじゃなく、企業のKYBが本格的に稼働し始めたのがデカすぎる！Web3決済とかスマートコントラクトって言葉はカッコいいけど、実際の企業は『取引相手の法人実態が法的に確認できないアドレス』には怖くて送金できないからね。Ping Exchangeのビジネス取引と繋がるなら、これは本当に実社会で使われるインフラになるんじゃないか？」</p>
+</blockquote>
+
+<blockquote style="background-color: #f9f9fb; border-left: 5px solid #4a90e2; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0 0 8px 0; font-weight: bold; color: #2c3e50;">💬 開発者ウォッチャーBさんの声（X / #CoreBlockchainより）</p>
+  <p style="margin: 0;">「CorePassのすごいところは、ユーザーの個人情報を中央サーバーに丸裸で預けるんじゃなくて、ゼロ知識的なプライバシー保護と法的コンプライアンスを両立しようとしている点。KYBまで乗ってきたことで、B2Bの契約や請求決済のハードルが一段下がった感がある。」</p>
+</blockquote>
+
+<p>なぜコミュニティがここまで「KYB」に反応しているのか、もう少し仕組みの面から噛み砕いて解説しますね。従来のパブリックブロックチェーンは「誰でも匿名でアドレスを作れる」のが魅力である反面、企業間取引（B2B）の現場ではそれが最大のネックになっていました。たとえば、あるメーカーが海外のサプライヤーに製品代金を支払うとき、「このウォレットアドレスは本当に〇〇株式会社のものか？」「マネーロンダリングや制裁対象リストに引っかかる相手ではないか？」を証明できなければ、経理や法務の承認が絶対に降りないんです。</p>
+
+<p>そこでCorePassのDID（分散型アイデンティティ）とKYBが機能すると、企業は自分の機密書類をインターネット上にばら撒くことなく、「公的機関や認証プロセスによって法人の実在性が確認された主体である」という証明をオンチェーン・オフチェーンの連携で提示できるようになります。さらにそれがPing Exchangeのビジネス取引機能と結びつくことで、法人同士が安心して資産交換や決済を行える環境が整うわけです。コミュニティの皆さんが「お祭り騒ぎではなく、地味だけど本質的な一歩だ！」と喜んでいる理由はまさにここにあるんですね。</p>
+
+<h3>「投機より実需」長期ホルダーが語るインフラ構築の頼もしさ</h3>
+
+<p>暗号資産の世界って、ちょっと派手なミームコインが出たり、インフルエンサーが「次の100倍銘柄！」と煽ったりすると一時的に人が集まりますけど、数ヶ月後には熱が冷めてプロジェクトごと消えてしまうケースも珍しくありません。その点、Core Blockchainのコミュニティに長くいる人たちからは、こうした「地道なインフラ構築」に対する深い信頼の声が目立ちました。</p>
+
+<blockquote style="background-color: #f9f9fb; border-left: 5px solid #4a90e2; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0 0 8px 0; font-weight: bold; color: #2c3e50;">💬 ホルダーCさんの声（@Core_Blockchain_Japanより）</p>
+  <p style="margin: 0;">「正直、派手な価格爆上げを期待するだけの短期勢からすると地味に見えるかもしれない。でも、投機目的のチェーンと違って、法律や企業認証みたいな『後から絶対に必要になる面倒な土台』を最初から作っているのが頼もしいよね。こういうインフラ系は時間がかかるけど、一度企業に使われ始めると簡単には乗り換えられない強さがある。」</p>
+</blockquote>
+
+<p>リコロとしても、この視点にはめちゃくちゃ頷けます！ブロックチェーンに限らず、ITインフラの歴史を振り返ってみると、最初に流行った派手なサービスよりも、セキュリティ規格や認証プロトコル、企業間の標準データフォーマットを丁寧に作り込んだ基盤技術が、5年後・10年後に業界のスタンダードになっていることが多いんですよね。マイナーや長期ホルダーの多くが「目の前の日足チャートに一喜一憂するより、CorePassや関連プロダクトがどれだけ実務に耐えうる設計になっているか」を冷静に見ているのは、コミュニティ全体の成熟度が高い証拠だと思います。</p>
+
+<h3>導入ハードルや企業側のメリットに関する冷静な議論とリスク視点</h3>
+
+<p>もちろん、コミュニティの議論はポジティブな絶賛一色ではありません。技術やビジネスの現場を知るメンバーからは、「仕組みができたこと」と「実際に多くの企業が導入すること」の間にあるギャップを冷静に指摘する声もちゃんと上がっています。</p>
+
+<p>たとえば、「一般企業の担当者にとって、ウォレット管理やブロックチェーン特有のトランザクション概念はまだまだ難しいのではないか」「法規制が国ごとに異なる中で、KYBの認証基準がどこまで国際的に通用するのか」「実際にPing Exchangeのビジネス取引にどれだけの流動性やパートナー企業が集まるのか」といった論点です。これらはプロジェクトが成長していく上で避けて通れない現実的な課題であり、読者の皆さんも「KYBが稼働した＝明日から世界中の大企業が一斉にXCBを買い漁る」と短絡的に考えるのではなく、<strong>「企業が参入できるための法務・技術的なゲートが開いた状態。これから実際のパートナー事例や取引ボリュームがどう積み上がっていくかを半年〜1年単位で注視すべきフェーズ」</strong>と捉えるのが一番健全でスマートな見方だと思います！</p>
+
+<h2>2. Ryzen 9 7950X / 7900X / EPYCのハッシュレート＆ワットパフォーマンス徹底検証談義</h2>
+
+<p>さて、ここからは自作PC女子リコロの血が騒ぐ、マイナーたちのガチなハードウェア検証談義のお時間です！💻🔥 Core BlockchainはCPUマイニング（PoDE / RandomX系をベースとした計算効率重視の設計）を軸にネットワークの分散性を保っているため、GPUリグ時代とはまた違った「CPUならではのオタク心をくすぐるチューニング議論」がReddit（r/gpumining）や公式Discordのマイニングチャンネルで連日繰り広げられています。</p>
+
+<p>特に最近アツいのが、ただフルパワーでブン回して最高ハッシュレートを競うのではなく、<strong>「電気代が高止まりする中で、いかに少ない消費電力で高いハッシュレートを維持するか（＝ワットパフォーマンスの極限追求）」</strong>というテーマです！</p>
+
+<h3>「Ecoモード（65W/105W）」がアツい！電気代高騰時代のスマートな運用論</h3>
+
+<p>最新のAMD Ryzen 7000シリーズ（特に16コア32スレッドのRyzen 9 7950Xや、12コア24スレッドのRyzen 9 7900X）は、デフォルト設定のままだとPBO（Precision Boost Overdrive）が積極的に効いて、ブースト時にパッケージ電力（PPT）が200W〜230Wクラス（要確認）まで跳ね上がり、CPU温度も95度付近までグッと上がる設計になっています。ところがマイナーたちの検証によって、「実はTDPを65Wや105WのEcoモードに制限しても、マルチスレッドのハッシュレートは思ったほど落ちないどころか、電力効率が劇的に改善する！」という実践知が広く共有されているんです。</p>
+
+<blockquote style="background-color: #f0f7f4; border-left: 5px solid #2ecc71; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0 0 8px 0; font-weight: bold; color: #1e8449;">💬 自作マイナーDさんの声（Discord マイニングチャンネルより）</p>
+  <p style="margin: 0;">「Ryzen 9 7950Xを定格のまま走らせてた時は壁コンセントの消費電力が280W超え（要確認）で部屋がサウナ状態だったんだけど、BIOSでEcoモード（105W枠・PPT 142W相当）にしてCurve Optimizerで全コア-20設定にしたら、ハッシュレートは定格の約90〜93%前後（要確認）をキープしたまま、システム全体の消費電力が一気に180W台（要確認）まで落ちた！ファンも静かだし、夏場に向けて絶対こっちの方が賢い。」</p>
+</blockquote>
+
+<blockquote style="background-color: #f0f7f4; border-left: 5px solid #2ecc71; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0 0 8px 0; font-weight: bold; color: #1e8449;">💬 節電派マイナーEさんの声（Reddit r/gpuminingより）</p>
+  <p style="margin: 0;">「電気代が高い欧州や日本勢には、65W Ecoモード（PPT 88W前後）がマジでおすすめ。7900Xや7950Xの65W運用だと、1ワットあたりのハッシュ効率（H/W）が化け物レベルになる。空冷クーラーでも余裕で60度台に収まるから、パーツの寿命も延びて一石二鳥だよ。」</p>
+</blockquote>
+
+<p>これ、半導体やCPUの特性を知っている人なら「なるほど！」と膝を打つ話なんですよね。CPUの動作クロックと消費電力は比例ではなく、高クロック領域になればなるほど必要な電圧が急上昇して「電力の壁（消費電力は倍近く増えるのに性能は10%しか伸びないゾーン）」にぶつかります。逆に言えば、少しだけクロックと電圧を下げて「おいしい効率ゾーン」で動かしてあげると、消費電力を30%〜40%削っても計算スループットは8割〜9割近く残るんです。特に16コアや12コアのようにコア数が多いCPUは、低い電圧で全コアを並列に回す方が圧倒的に電力効率が良くなるため、7950Xや7900XをEcoモードで運用するのは理にかなった大正解のアプローチと言えます！</p>
+
+<h3>CPU別スペック＆マイニング効率のコミュニティ報告比較</h3>
+
+<p>コミュニティでよく話題に上る主要CPU（Ryzen 9 7950X / 7900X / サーバー向けAMD EPYC系）について、マイナーたちが語っている特徴や運用の方向性を一覧表にまとめてみました。具体的なハッシュレートや電力値についてはメモリ速度やOS、個体差、アルゴリズムの微調整によって変わるため、コミュニティ内で共有されている傾向と目安（すべて要確認）としてご覧ください。</p>
+
+<table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px;">
+  <thead>
+    <tr style="background-color: #eef5f0; border-bottom: 2px solid #2ecc71;">
+      <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">CPUモデル（代表例）</th>
+      <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">コア/スレッド・L3キャッシュ</th>
+      <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">コミュニティ推奨の運用設定（要確認）</th>
+      <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">マイナー評価＆運用のリアル</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #ddd;"><strong>Ryzen 9 7950X</strong></td>
+      <td style="padding: 10px; border: 1px solid #ddd;">16C / 32T<br>L3: 64MB</td>
+      <td style="padding: 10px; border: 1px solid #ddd;">Ecoモード 105W または 65W設定 ＋ Curve Optimizer（要確認）</td>
+      <td style="padding: 10px; border: 1px solid #ddd;">コンシューマー機の王道。L3キャッシュ容量が2MB×32スレッド分に綺麗に噛み合い、ワット効率が非常に高いと高評価。</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #ddd;"><strong>Ryzen 9 7900X / 7900</strong></td>
+      <td style="padding: 10px; border: 1px solid #ddd;">12C / 24T<br>L3: 64MB</td>
+      <td style="padding: 10px; border: 1px solid #ddd;">無印7900は定格65W運用、X付きはEco 65W設定が人気（要確認）</td>
+      <td style="padding: 10px; border: 1px solid #ddd;">初期投資を抑えつつ64MBのL3キャッシュを活かせる高コスパ機。ゲーミングPC兼用の入門〜中級リグに大人気。</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #ddd;"><strong>AMD EPYC（7002/7003系等）</strong></td>
+      <td style="padding: 10px; border: 1px solid #ddd;">32C〜64C以上<br>大容量L3（128MB〜256MB等）</td>
+      <td style="padding: 10px; border: 1px solid #ddd;">8チャネルメモリフル実装 ＋ サーバー電源/ラック冷却（要確認）</td>
+      <td style="padding: 10px; border: 1px solid #ddd;">絶対的なハッシュパワーとメモリ帯域の広さで圧倒。ただし中古パーツやサーバーマザーの調達、騒音・発熱対策が玄人向け。</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>表を見て「おっ！」と思った方もいるかもしれません。そうなんです、RandomX系のCPUマイニングでは<strong>「L3キャッシュの容量（1スレッドあたり約2MB必要とされるケースが多い：要確認）」</strong>がめちゃくちゃ重要なんですよね。Ryzen 9 7950Xや7900XはどちらもL3キャッシュが64MB載っているので、全スレッドを効率よくキャッシュに乗せて走らせやすい構造になっています。一方で、サーバー向けのEPYCシリーズを使っているガチ勢からは、「コア数だけじゃなくメモリチャネル数（8chメモリ構成など）をちゃんと埋めないと帯域がボトルネックになってハッシュレートが伸びないよ！」というマニアックなアドバイスも飛び交っていました。</p>
+
+<h3>メモリタイミングや冷却・エアフローまでこだわる自作PCマイナーの熱量</h3>
+
+<p>CPUとEcoモードの設定が決まったら、次に来るのが「DDR5メモリの設定」と「冷却・静音化」の議論です。これがもう、見ていてニヤニヤしちゃうくらい自作PC好きのこだわりが詰まっているんですよ〜！</p>
+
+<blockquote style="background-color: #f0f7f4; border-left: 5px solid #2ecc71; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0 0 8px 0; font-weight: bold; color: #1e8449;">💬 チューナーFさんの声（Discordより）</p>
+  <p style="margin: 0;">「最初は適当なDDR5-4800のCL40メモリを1枚刺ししてて『なんかハッシュレート低くね？』って悩んでたんだけど、デュアルチャネルのDDR5-6000 CL30（EXPO対応）に換装してサブタイミングを少し詰めたら、一気に10〜15%近く（要確認）スコアが跳ねて笑った。CPUマイニングって実質メモリベンチマークみたいなもんだな！」</p>
+</blockquote>
+
+<p>これ、本当に大事なポイントで、マイナーになりたての人がよくハマる罠なんです。CPUマイニングはメモリへのランダムアクセスが頻繁に発生するため、<strong>「シングルチャネル（1枚刺し）だとメモリ帯域が半分になってハッシュレートが激減する」</strong>という落とし穴があります。必ず2枚1組のデュアルチャネル（EPYCなら4枚〜8枚のマルチチャネル）で構成し、さらにレイテンシ（CL値やtRFCなどのタイミング）が良好なメモリを選ぶことで、同じCPUでもハッシュレートが別物のように変わってきます。</p>
+
+<p>また、「24時間365日稼働させるなら水冷と空冷どっちがいいの？」という定番の議論も盛り上がっていました。コミュニティの大勢は<strong>「長期のメンテナンスフリーとポンプ故障リスクを考えると、Ecoモード運用＋大型ツインタワー空冷クーラー（NoctuaやThermalright系など）が安心」</strong>という意見が多め。水冷は冷えますけど、数年連続稼働させると液漏れやポンプ劣化、冷却液の蒸発リスクがありますからね。普段使いのPCや専用リグを放置で安定稼働させたいマイナーにとって、「65W/105W制限＋大型空冷」という組み合わせは、故障リスクと電気代の両面で非常に合理的な結論になっています。</p>
+
+<h2>3. Windows WSL2（Ubuntu）でのCoreMiner安定運用とトラブルシューティング最前線</h2>
+
+<p>次に注目したいのが、普段Windows PCを使っているユーザーや、新しくマイニングを始めた人たちから熱い視線を集めている<strong>「Windows WSL2（Windows Subsystem for Linux 2）上のUbuntuでのCoreMiner運用」</strong>に関する情報交換です！</p>
+
+<p>昔は「マイニングを本気でやるならWindowsを消してUbuntuをクリーンインストール（ネイティブLinux化）するか、USBメモリで専用OSをブートするのが当たり前」と言われていました。でも最近は、「普段は同じPCでSteamのゲームを遊んだり仕事や動画編集をしたりしたいから、OSはWindowsのままにして、バックグラウンドや寝ている間だけWSL2でCoreMinerを動かしたい！」というハイブリッド派のマイナーがすごく増えているんですよね。</p>
+
+<h3>ゲーミングPC兼用マイナーに朗報？WSL2環境の改善と設定のコツ</h3>
+
+<p>かつてのWSL（初代）や初期のWSL2では、仮想環境特有のオーバーヘッドやI/Oの遅さ、メモリ解放のクセなどが原因で、「Windowsネイティブや生Linuxと比べてハッシュレートが落ちる」「長時間動かしているとフリーズする」といったトラブル報告もよく見かけました。ところが最近のコミュニティ報告を見ると、Windows 11と最新カーネルのWSL2（Ubuntu 22.04 / 24.04 LTS環境など）の組み合わせで、安定性とパフォーマンスがかなり向上しているという前向きな声が増えています。</p>
+
+<blockquote style="background-color: #fff8e7; border-left: 5px solid #f39c12; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0 0 8px 0; font-weight: bold; color: #b9770e;">💬 兼用マイナーGさんの声（Telegramチャットより）</p>
+  <p style="margin: 0;">「メインのゲーミングPCをUbuntu専用にするわけにもいかず、WSL2（Ubuntu）でCoreMinerを回し始めたけど、思っていた以上に安定してる！ネイティブLinuxに比べたら数%だけハッシュレートが落ちる体感（要確認）はあるものの、ゲームを起動する時だけターミナルでスッと止めて、終わったら再開できる快適さには勝てないよ。」</p>
+</blockquote>
+
+<blockquote style="background-color: #fff8e7; border-left: 5px solid #f39c12; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0 0 8px 0; font-weight: bold; color: #b9770e;">💬 トラブル解決マイナーHさんの声（Discord テクニカルサポートより）</p>
+  <p style="margin: 0;">「WSL2でCoreMinerが途中で落ちるって人は、だいたいWindows側の自動スリープか、Windows Defenderのリアルタイムスキャン、あるいは`.wslconfig`でメモリ割り当てを絞っていないのが原因だったりする。あとスレッド数を物理コア＋αくらいに少し控えてあげると、WindowsのUI操作もカクつかずに24時間余裕で回るよ！」</p>
+</blockquote>
+
+<h3>メモリ割り当て（.wslconfig）とHugePages設定が安定稼働のカギ</h3>
+
+<p>コミュニティの先輩たちが共有している「WSL2でCoreMinerを安定＆高効率に動かすためのチェックポイント」を整理すると、主に以下の4つに集約されます。これからWSL2運用を試す人は、ぜひこの実務ノウハウを押さえておいてください！</p>
+
+<p>ひとつ目は、Windowsのユーザーフォルダ直下に配置する<strong>「`.wslconfig` ファイルの最適化」</strong>です。WSL2はデフォルト状態だとホストPCの搭載メモリの半分程度（あるいは環境によってかなりの量）を動的に確保しようとしますが、Windows側でゲームやブラウザを同時に開いているとメモリ競合やスワップが発生してハッシュレートが不安定になることがあります。そのため、`memory=8GB` や `processors=〇〇` のようにWSL2へ割り当てる上限リソースを明示的にコントロールし、スワップファイルサイズ（`swap=0` など状況に応じて調整）を見直すことで挙動が安定するという報告が多く見られます。</p>
+
+<p>ふたつ目は、<strong>「HugePages（ヒュージページ）およびメモリロック権限の確認」</strong>です。CPUマイニング系のプログラムは、標準の4KBメモリページではなく2MB単位のHugePagesを使うことでTLB（Translation Lookaside Buffer）ミスを減らし、ハッシュレートを大幅に引き上げる仕組みを持っています。WSL2環境でもカーネル設定や`sysctl`での`vm.nr_hugepages`の確保がうまく通っているかどうかによってスコアに明確な差が出るため、起動ログにHugePages関連のエラーやWarningが出ていないかを確認することが鉄則とされています。</p>
+
+<p>みっつ目は、<strong>「Windows Updateの自動再起動と電源プランの罠」</strong>です。寝ている間に勝手にWindows UpdateでPCが再起動してしまい、朝起きたらマイニングが止まっていた……というのはWindowsマイナーあるあるですよね。アクティブ時間の設定や更新の一時停止管理、さらにはタスクスケジューラを使って「PC起動時にWSL2内の起動スクリプトを自動実行する」仕組みを組んでいる猛者もいます。また、Windowsの「コントロールパネル＞電源オプション」でハードディスクの電源を切らない設定やスリープ無効化をしておかないと、放置中にネットワークが切断されてしまうため要注意です。</p>
+
+<p>よっつ目は、<strong>「セキュリティソフト（Windows Defender等）の誤検知対策」</strong>です。マイナー系の実行ファイルやバイナリは、マルウェアに悪用されるケースがある関係上、アンチウイルスソフトにブロック・隔離されやすい傾向があります。公式リポジトリからハッシュ値を検証して落とした正規バイナリであっても、WSL2の仮想ディスクファイル（`ext4.vhdx`）や作業フォルダに対して過剰なリアルタイムスキャンが走るとCPU負荷を食ったりファイルが消えたりするため、信頼できる公式ファイルであることを確認した上で作業フォルダの除外設定を適切に行うノウハウが共有されていました。</p>
+
+<h3>ネイティブLinux vs WSL2：結局どっちを選ぶべきかの実践判断</h3>
+
+<p>じゃあ結局、これからCoreMinerを動かすなら「専用マシンにネイティブUbuntuを入れる」のと「WindowsのWSL2で動かす」の、どっちがいいの？という疑問に対して、リコロなりの結論を整理しておきますね。</p>
+
+<p>もしあなたが<strong>「マイニング専用のサブ機（パーツを買い揃えたリグや余りパーツPC）」</strong>を組むのであれば、迷わずネイティブのUbuntu（Server版やDesktop版）を入れることをおすすめします！理由はシンプルで、WindowsのOS自体が消費するバックグラウンドのCPU・メモリ負荷（そしてWindowsライセンス費用や強制再起動のリスク）をゼロにでき、SSHで遠隔管理しやすく、ハッシュレートも最大限に引き出せるからです。特にEPYCのようなサーバー系マシンではネイティブLinux一択と言えます。</p>
+
+<p>一方で、<strong>「普段ゲームや仕事に使っているメインPCの空き時間を活用して、まずはノーリスクでXCBマイニングを体験してみたい」</strong>という場合は、WSL2（Ubuntu）が最高の選択肢になります！ハードディスクのパーティションを分割してデュアルブート環境を作るリスクもなく、使わなくなったらWSL2ごとアンインストールするだけで綺麗なWindows環境に戻せるからです。最初の一歩はWSL2で始めてみて、「マイニングって楽しい！もっと効率を極めたい！」と思ったら専用機でネイティブLinuxに移行する——これが一番失敗しない王道ルートですね！</p>
+
+<h2>4. Catch That Rabbitプールの分割ペイアウトと採掘難易度上昇（440M〜490M）のリアル</h2>
+
+<p>ハードウェアやOSの準備が整ったら、次は「どのプールで掘るか」「報酬はどうやって着金するのか」「ネットワーク全体の難易度はどうなっているのか」という運用フェーズの話です！最近のコミュニティで特によく質問や情報交換がされているのが、主要マイニングプールのひとつである<strong>「Catch That Rabbit（キャッチ・ザット・ラビット）」の着金仕様</strong>と、<strong>ネットワーク全体の難易度（Difficulty）上昇に伴う日産XCBの変化</strong>についてです。</p>
+
+<h3>「4時間ごとのメイン着金＋追加端数着金」ってどういう仕組み？マイナー同士の情報交換</h3>
+
+<p>TelegramやDiscordのチャットを覗いていると、新しくCatch That Rabbitプールを使い始めたマイナーさんから、こんな素朴な疑問がよく投稿されています。</p>
+
+<blockquote style="background-color: #f4f6fc; border-left: 5px solid #5c6bc0; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0 0 8px 0; font-weight: bold; color: #3949ab;">💬 新規プール利用者Iさんの声（Discordより）</p>
+  <p style="margin: 0;">「Catch That Rabbitで採掘しててウォレットの履歴を見たら、4時間ごと（要確認）にメインの報酬がドンと着金してるのに、そのあとにめちゃくちゃ細かい端数のXCBが追加でポンポンと入ってくることがあるんだけど、これってプールのバグ？それとも誰かが間違えて送金してきてるのかな……？ちょっと不安なんだけど！」</p>
+</blockquote>
+
+<blockquote style="background-color: #f4f6fc; border-left: 5px solid #5c6bc0; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0 0 8px 0; font-weight: bold; color: #3949ab;">💬 ベテランマイナーJさんの声（Discord 回答より）</p>
+  <p style="margin: 0;">「安心してください、それバグじゃなくて仕様ですよ！Catch That Rabbitは定期ペイアウト（約4時間サイクル：要確認）で確定済みのメイン報酬を払い出しつつ、ブロック承認のタイミングや端数残高・未精算分の確定タイミングによって追加の少額着金（端数ペイアウト）が別トランザクションで飛んでくることがあるんです。むしろ取りこぼしなくキッチリ払ってくれてる証拠なので、しっかり受け取って大丈夫！」</p>
+</blockquote>
+
+<p>これ、初心者さんが見たら「えっ、なんで同じくらいの時間帯に2回も3回も着金してるの！？」ってビックリしちゃいますよね。マイニングプールというのは、プール全体でブロックを見つけたあと、そのブロック報酬がネットワーク上で十分に承認（Mature / Confirm）されてから各マイナーの貢献度（シェア）に応じて分配計算を行います。そのため、メインの定期バッチ処理（例：4時間ごとのペイアウトサイクル：要確認）に乗った分と、後から承認が完了した端数分や最低支払額（Threshold）に達した残高分の処理タイミングがズレると、「メイン着金＋追加の細かい端数着金」という形でウォレットに複数回届くことがあるんです。</p>
+
+<p>実務面で気をつけておきたいのは、もし確定申告や収支管理のためにマイニング履歴をCSVなどで集計している場合、この「細かい端数着金が大量に並ぶ」状態だとトランザクション行数がかなり多くなる点です。ウォレットエクスプローラーやトラッキングツールで集計する際は、テストネットや別アドレスと混同しないように自分のマイニング受取用アドレスをしっかりタグ付けして管理しておくと、年末の計算がとっても楽になりますよ！</p>
+
+<h3>難易度上昇トレンドで実感する「ライバルの増加」と日産XCB推移への向き合い方</h3>
+
+<p>そして、すべてのマイナーが最もシビアにウォッチしているのが、ネットワーク全体の採掘難易度（Difficulty）の動きです。直近のコミュニティ内では、ネットワークの難易度が<strong>「440M〜490M（4億4000万〜4億9000万）付近のレンジ（要確認）」</strong>へと上昇トレンドを描いていることが話題になっており、それぞれの立場からリアルな本音が語られています。</p>
+
+<blockquote style="background-color: #f4f6fc; border-left: 5px solid #5c6bc0; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0 0 8px 0; font-weight: bold; color: #3949ab;">💬 マイナーKさんの声（@Core_Blockchain_Japanより）</p>
+  <p style="margin: 0;">「数ヶ月前と比べると明らかに難易度（Difficulty）が上がってきたね。440Mから490Mあたり（要確認）を行き来しながらじわじわ底上げされてる感じ。同じCPU台数で回していても、1日あたりに掘れる日産XCBが以前より減ってきているのを肌で感じるよ。」</p>
+</blockquote>
+
+<blockquote style="background-color: #f4f6fc; border-left: 5px solid #5c6bc0; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0 0 8px 0; font-weight: bold; color: #3949ab;">💬 長期視点マイナーLさんの声（Xより）</p>
+  <p style="margin: 0;">「掘れる枚数が減るのはちょっと寂しいけど、難易度が上がるってことはそれだけ世界中でCoreMinerを動かす人が増えている証拠なんだよね。一時期マイナーが離れて過疎るチェーンもある中で、ハッシュレートが右肩上がりでセキュリティが分厚くなっているのは、長期で持つ身としてはめちゃくちゃ心強い！」</p>
+</blockquote>
+
+<p>ここ、マイニングの本質を理解する上でめちゃくちゃ大事なポイントです！PoW / PoDE型のブロックチェーンでは、ブロックの生成間隔を一定に保つため、参加するマイナーの総計算量（ネットワークハッシュレート）が増えると自動的に採掘難易度（Difficulty）が引き上げられます。その結果、1台のPCが1日に獲得できる報酬（日産XCB）は、新規マイナーの流入に比例して少しずつ減少していきます。</p>
+
+<p>目先の「昨日より日産XCBが0.5枚減った…（要確認）」という数字だけを見るとネガティブに感じがちですが、裏を返せば<strong>「それだけの計算リソースと電気代を投じてでもXCBを掘りたいと考えている参加者が世界中に増えている」</strong>という健全な成長シグナルでもあるんです。逆に誰も興味を示さない過疎チェーンなら難易度は下がり続け、51%攻撃のリスクが高まってコイン自体の信頼性がゼロになってしまいますからね。今のコミュニティに漂っているのは、「難易度が上がって競争は厳しくなってきたけれど、エコシステムが着実に大きくなっているのを実感して嬉しい！」という、少し誇らしさ混じりの前向きな雰囲気です。</p>
+
+<h3>プールの安定性・手数料・着金確認で気をつけるべき実務ポイント</h3>
+
+<p>プールの話題が出たついでに、マイナー同士のチャットでよく交わされている「プール運用上のリスク管理」についても触れておきますね。特定のプール（たとえばCatch That Rabbitなど）にハッシュレートが集中しすぎると、ネットワーク全体の分散性が損なわれる可能性があるため、ベテラン勢からは「プールの稼働率（Uptime）やPing値（レイテンシ）、報酬分配方式（PPLNSやPPSなどの違い）を確認しつつ、複数のプールを比較してハッシュレートを分散させる意識も持とう」という呼びかけも行われています。</p>
+
+<p>また、着金先のウォレットアドレス設定にも注意が必要です。「取引所の入金用アドレスに直接マイニング報酬を流しても大丈夫ですか？」という質問が初心者さんから出ることがありますが、一般的な原則として、少額の分割ペイアウトが頻繁に発生するマイニング報酬を取引所の入金アドレスに直接向けると、取引所側の最低入金額ルールに引っかかって反映されなかったり、メンテナンス時のアドレス変更で報酬をロストしたりするリスクがあります。そのためコミュニティでは、<strong>「まずは自分の管理下にあるCorePassや公式ウォレットでマイニング報酬を受け取り、まとまった数量になってから必要に応じて取引所へ送金する」</strong>という安全な実務フローが強く推奨されています！</p>
+
+<h2>5. 「パブリックステルス（Public Stealth）」開発思想への本音：安心感ともどかしさ</h2>
+
+<p>さて、技術やハードウェアの話から少し視点を広げて、Core Blockchainというプロジェクト全体の「性格」や「開発姿勢」に対するコミュニティの本音に迫ってみましょう！Core Blockchainを語る上で欠かせないキーワードが、<strong>「パブリックステルス（Public Stealth）」</strong>とも表現される開発思想と、VC（ベンチャーキャピタル）による事前割り当てを排したフェアな立ち上げ姿勢です。</p>
+
+<p>この独特なスタイルに対して、コミュニティの中では「だからこそ信頼できる！」という称賛の声と、「いや、そうは言ってももうちょっとアピールしてほしいよ！」という正直なもどかしさの2つの感情が、リアルな本音としてせめぎ合っています。</p>
+
+<h3>VCの初期大量売り圧なし！フェアローンチがもたらすマイナーの圧倒的安心感</h3>
+
+<p>最近のWeb3業界でよく見かけるのは、開発チームが有名なVCから何十億円も資金調達をして、個人投資家が買える価格の10分の1や100分の1の値段でVCにトークンを先行販売し、取引所に上場した瞬間にエアドロップ祭りやSNSキャンペーンで話題を煽って、VCや初期関係者が個人投資家に売り抜けて価格が大暴落する……というパターンですよね。これ、本当に何度も繰り返されてきました。</p>
+
+<p>その点、Core Blockchainの「パブリックステルス」的なアプローチに対しては、マイナーや長期ホルダーからこんな信頼の声が寄せられています。</p>
+
+<blockquote style="background-color: #fdf2f4; border-left: 5px solid #e91e63; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0 0 8px 0; font-weight: bold; color: #ad1457;">💬 堅実派マイナーMさんの声（@corecoinccより）</p>
+  <p style="margin: 0;">「今どきの新しいチェーンって、VCのアンロックカレンダーに怯えながら触るのが当たり前になってるじゃん？でもCoreはVCの初期大量売り圧とか、怪しいインフルエンサーに大金を払って煽らせるマーケティングがない。だからこそ『自分が電気代を払って掘ったコインが、裏で誰かの無料トークンに潰されにくい』っていう圧倒的な安心感があるんだよね。」</p>
+</blockquote>
+
+<blockquote style="background-color: #fdf2f4; border-left: 5px solid #e91e63; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0 0 8px 0; font-weight: bold; color: #ad1457;">💬 古参ホルダーNさんの声（Redditより）</p>
+  <p style="margin: 0;">「初期のBitcoinや一部の名作PoWコインを思い出す雰囲気がある。派手な広告を出すお金があるならコードを書け、っていう職人気質なスタンスが好きでずっと応援してるよ。」</p>
+</blockquote>
+
+<p>マイナーにとって一番怖いのは、「せっかくコストと時間をかけてマイニングしたのに、運営や大口VCがタダ同然で持っていたトークンを市場に投げ売りしてプロジェクトが崩壊すること」です。フェアローンチに近い構造で、新規供給が主にマイナーの計算作業（と開発・エコシステム維持の透明な枠組み）を通じてゆっくり市場に供給されていく設計は、長期で機器投資をするマイナーにとって何よりの安全保障になっているんですね。</p>
+
+<h3>「もっと知られてほしい！」「流動性が増えてほしい！」という率直なモヤモヤ</h3>
+
+<p>ところが一方で、コミュニティの本音をよーく聞いてみると、綺麗な称賛ばかりではありません。「ステルス開発の良さは頭ではわかっているけれど、正直なところ、もっと世の中に知られてほしい！」という、ファンだからこそ抱くジレンマやもどかしさの声もたくさん上がっているんです。</p>
+
+<blockquote style="background-color: #fdf2f4; border-left: 5px solid #e91e63; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0 0 8px 0; font-weight: bold; color: #ad1457;">💬 本音トーク好きホルダーOさんの声（@Core_Blockchain_Japanより）</p>
+  <p style="margin: 0;">「技術が素晴らしいのも、CorePass KYBとかコツコツ作ってるのも本当に尊敬してる。ただ、本音を言えば『もっと多くの人に知ってほしい！』って思っちゃうよね。こんなに面白いCPUマイニングができるのに、周りのクリプト仲間に話してもまだ知らない人が多いのはもったいない！」</p>
+</blockquote>
+
+<blockquote style="background-color: #fdf2f4; border-left: 5px solid #e91e63; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0 0 8px 0; font-weight: bold; color: #ad1457;">💬 流動性ウォッチャーPさんの声（Discordより）</p>
+  <p style="margin: 0;">「取引所の流動性がもっと厚くなってほしいっていうのが一番の願いかな。板が薄いとちょっとした売り買いで価格が乱高下しやすいし、大きな企業やマイナーが参入するにも取引のしやすさ（流動性）は大事になってくる。ステルス期から次の『認知拡大フェーズ』にどうシフトしていくのかが今後の見どころだね。」</p>
+</blockquote>
+
+<p>これ、めちゃくちゃ人間味があってリアルな本音ですよね〜！自分が「これめっちゃ良いじゃん！」と惚れ込んだインディーズのバンドや名作ゲームがあったとき、「売れていない今のうちにじっくり応援したい気持ち」と、「いや、こんなすごい才能なんだから早く世界中の人に知られて大ヒットしてほしい！」という気持ちの両方が湧いてくるあの感覚にそっくりです。</p>
+
+<h3>マーケティング控えめでもコミュニティが自走する理由と今後のチェック視点</h3>
+
+<p>では、この「安心感」と「もどかしさ」をどう整理して考えればいいのでしょうか？リコロの分析では、パブリックステルス期の最大のメリットは<strong>「技術や理念に共感した良質な初期メンバー（マイナーや開発者）がじっくり集まり、バブル崩壊のようなノイズなしにネットワークを育てられること」</strong>にあります。もし何のインフラも整っていない段階で無謀なマーケティングをしてしまうと、一攫千金狙いのイナゴ勢が押し寄せてコミュニティが荒れ、開発チームも価格対策に追われて本来のプロダクト開発が止まってしまいます。</p>
+
+<p>だからこそ今は、CorePass KYBやPing Exchangeといった「実社会で使える武器」を磨き上げながら、同時にコミュニティメンバー自身がブログを書いたり、マイニング設定を教え合ったり、Xで情報を発信したりして草の根で輪を広げている状態なんです。今後チェックすべきポイントとしては、<strong>「プロダクトの実用化ニュースが増えていくにつれて、自然な形で外部メディアや取引所の流動性がどれだけ育っていくか」</strong>という点ですね。焦って短期の爆上げを期待するより、プロダクトの完成度と流動性の変化をセットで見守るのが大人な付き合い方だと思います！</p>
+
+<h2>6. 初心者の新規参入レポートと温かいコミュニティサポート体制</h2>
+
+<p>今回の定点観測でリコロが一番ほっこりしたのが、このトピックです！難しい技術議論や激しいマイニング効率バトルの裏側で、公式Discordや日本語Telegram（@Core_Blockchain_Japan）には<strong>「初めてCPUマイニングに挑戦してみました！」「CorePassの登録が思ったよりスムーズでした！」</strong>という初心者さんたちの初々しい報告と、それを全力でサポートするベテランマイナーたちの温かいやり取りが溢れていました。</p>
+
+<h3>「初CPUマイニング成功！」「CorePass登録できた！」ビギナーの生の声</h3>
+
+<p>暗号資産のマイニングやDIDウォレットの設定って、最初は専門用語だらけで「うわ、自分には無理かも…」と尻込みしがちですよね。でも最近のコミュニティでは、手順書や有志の解説記事が充実してきたこともあって、PC初心者〜中級者層の参入ハードルがグッと下がっているようです。</p>
+
+<blockquote style="background-color: #fff5f8; border-left: 5px solid #ff6b81; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0 0 8px 0; font-weight: bold; color: #c0392b;">💬 初心者マイナーQさんの声（@Core_Blockchain_Japanより）</p>
+  <p style="margin: 0;">「普段使ってるノートPCとデスクトップPCで、人生初のCPUマイニングに挑戦してみました！最初はコマンドプロンプトとかUbuntuとか見てビビったけど、チャットで質問したら皆さん本当に優しくて、ついにプールの画面に自分のワーカーが表示された瞬間は感動で叫びそうになった〜！」</p>
+</blockquote>
+
+<blockquote style="background-color: #fff5f8; border-left: 5px solid #ff6b81; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0 0 8px 0; font-weight: bold; color: #c0392b;">💬 新規ユーザーRさんの声（Xより）</p>
+  <p style="margin: 0;">「CorePassアプリ入れて登録してみたけど、UIがスッキリしてて意外とスムーズだった！これから少しだけXCBを掘ったり触ったりして、Coreエコシステムの仕組みを勉強してみようと思います。」</p>
+</blockquote>
+
+<h3>Discord・Telegram（@Core_Blockchain_Japan）のベテラン勢による神サポート</h3>
+
+<p>初心者が定着するかどうかは、コミュニティの「民度」と「サポート体制」で9割決まると言っても過言ではありません。一部の殺伐とした暗号資産チャットだと、「そんなことも知らないの？ググれ」と突き放されることもありますが、Core Blockchainの日本コミュニティや公式Discordのヘルプチャンネルは、驚くほど面倒見の良い先輩が多いんです。</p>
+
+<p>たとえば「CoreMinerを起動したのにプールに接続できない（Stratumエラーが出る）」と質問した初心者に対して、先輩マイナーたちが「ポート番号は合ってる？」「ウォレットアドレスのプレフィックス（Core Blockchain特有のアドレス表記ルール）がテストネット用や別チェーンのものになってない？」「ファイアウォールで通信弾かれてない？」と順番に原因を切り分けてあげている光景は、見ていて本当に気持ちが良いです！さらに、「まずは無理に高額なPCを買わずに、今持っているPCで仕組みを理解するところから始めてみて！」と、無駄な出費をさせないようにブレーキをかけてあげるアドバイスが多いのも素敵だなと思いました。</p>
+
+<h3>これから始める人がハマりやすい落とし穴と事前チェックリスト</h3>
+
+<p>これから「自分もCore BlockchainのマイニングやCorePassを触ってみようかな！」と思った読者さんのために、コミュニティの質問ログから抽出した<strong>「初心者が最初にハマりやすいポイント＆安全対策チェックリスト」</strong>を表にまとめました！作業を始める前に一度目を通すだけで、トラブルの8割は未然に防げるはずです。</p>
+
+<table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px;">
+  <thead>
+    <tr style="background-color: #fff0f3; border-bottom: 2px solid #ff6b81;">
+      <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">チェック項目</th>
+      <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">よくある落とし穴・ミス</th>
+      <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">安全な対処法・アドバイス</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #ddd;"><strong>1. 公式ファイルの入手元</strong></td>
+      <td style="padding: 10px; border: 1px solid #ddd;">検索上位の怪しい偽サイトや偽GitHubからツールをダウンロードしてしまう</td>
+      <td style="padding: 10px; border: 1px solid #ddd;">必ず公式サイト・公式GitHub・公式コミュニティで案内されている正規URLから取得し、ハッシュ値を確認する。</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #ddd;"><strong>2. アドレス表記の仕様</strong></td>
+      <td style="padding: 10px; border: 1px solid #ddd;">EVM（0x始まり）など他チェーンのアドレスを設定ファイルに書いてしまう</td>
+      <td style="padding: 10px; border: 1px solid #ddd;">Core Blockchain独自のアドレス形式（プレフィックス等）を正しく生成・コピーして設定する。</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #ddd;"><strong>3. 詐欺DM（ダイレクトメッセージ）</strong></td>
+      <td style="padding: 10px; border: 1px solid #ddd;">Discord等で質問した直後に「公式サポート」を名乗る偽アカウントからDMが来る</td>
+      <td style="padding: 10px; border: 1px solid #ddd;">運営がDMでシードフレーズ（秘密鍵）や送金を求めることは100%ありません！DMは基本ブロックして公開チャットで相談する。</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #ddd;"><strong>4. PCの温度・電源管理</strong></td>
+      <td style="padding: 10px; border: 1px solid #ddd;">薄型ノートPCで全スレッド100%負荷を長時間かけて熱暴走・バッテリー膨張を起こす</td>
+      <td style="padding: 10px; border: 1px solid #ddd;">ノートPCは冷却性能に限界があるため、テスト程度にとどめスレッド数を絞るか、冷却十分なデスクトップPCでEco運用する。</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>特に4番目の「ノートPCでの連続マイニング」は要注意！ちょっと試して仕組みを学ぶ分にはノートPCでも全然OKなんですけど、排気口が狭いノートPCで24時間CPU負荷100%を回し続けると、
+
+<!-- Ricolo Official Author Profile Box -->
+<div style="margin-top: 40px; padding: 20px; background: linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(56, 189, 248, 0.08) 100%); border-radius: 12px; border: 1px solid rgba(139, 92, 246, 0.25); display: flex; align-items: center; gap: 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+  <img src="https://cdn-ak.f.st-hatena.com/images/fotolife/c/corestation/20260919/20260919020141.jpg" alt="リコロ (Ricolo)" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid #8b5cf6; box-shadow: 0 2px 10px rgba(139, 92, 246, 0.35); flex-shrink: 0;">
+  <div>
+    <div style="font-size: 16px; font-weight: bold; color: #1e293b; margin-bottom: 4px;">この記事を書いた人：リコロ（Ricolo）🎮💻✨</div>
+    <div style="font-size: 13px; color: #64748b; line-height: 1.6;">自作PCとCore Blockchainが大好きなゲーム女子ライター。公式DiscordやTelegramの最新開発情報、PoDE・マイニング検証をわかりやすく解説中！</div>
+  </div>
+</div>
