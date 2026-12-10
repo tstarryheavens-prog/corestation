@@ -196,7 +196,13 @@ footer.bot .spacer{flex:1}
     <span id="refresh-note">自動更新 <span class="en">Auto-refresh</span>: 60s</span>
     <span class="spacer"></span>
     <span><a href="https://blockindex.net/api/v2/address/cb57b88d24678c2091332971e3a38cca472dd8aac0cd" target="_blank" rel="noopener">ウォレット照会 <span class="en">Wallet Explorer</span></a></span>
-    <span><a href="/articles/">記事 <span class="en">Articles</span></a></span>
+    <span><a href="/full.html">フル版 <span class="en">Full Dashboard</span></a></span>
+    <span><a href="/full.html#articles">記事 <span class="en">Articles</span></a></span>
+    <span><a href="/en/articles/coreminer-linux-wsl2-tuning-guide.html">英語記事 <span class="en">EN Articles</span></a></span>
+    <span><a href="https://www.youtube.com/@PotoRuthege" target="_blank" rel="noopener">YouTube <span class="en">Shorts</span></a></span>
+    <span><a href="https://eosinophilicgastroenteritis-ege.pages.dev/ai-living-lab" target="_blank" rel="noopener">EmDash <span class="en">Posts</span></a></span>
+    <span><a href="/privacy.html">プライバシー <span class="en">Privacy</span></a></span>
+    <span><a href="/disclaimer.html">免責 <span class="en">Disclaimer</span></a></span>
     <span>CoreStation · 日英併記ダッシュボード <span class="en">Bilingual Dashboard</span></span>
   </footer>
 </div>
@@ -325,7 +331,7 @@ function render(ls, net, workersApi, watcher){
   $("w-status").className = wat.status === "healthy" ? "state-ok" : "";
   $("w-lastpub").textContent = wat.last_published || wdata.lastHubOutputAtJst || "—";
   $("wat-measured").textContent = (ls && ls.watcher && ls.watcher.measured_at) ? String(ls.watcher.measured_at).slice(0,19).replace("T"," ") + " UTC" : "";
-  const maxArts = window.matchMedia("(max-height: 760px)").matches ? 3 : 4;
+  const maxArts = window.matchMedia("(max-height: 760px)").matches ? 2 : 4;
   const arts = ((((ls && ls.content) || {}).data || {}).articlesNewest || []).slice(0, maxArts);
   $("w-articles").innerHTML = arts.length ? arts.map(a => {
     const f = a.file || ""; const href = "/" + f.replace(/^\.\//,"");
