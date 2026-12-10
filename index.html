@@ -178,8 +178,8 @@ footer.bot .spacer{flex:1}
       </dl>
       <p class="muted" id="pool-note" style="margin:8px 0 0"></p>
       <p class="muted" style="margin:4px 0 0">API障害時も採掘・着金は継続 / <span class="en">Mining continues</span></p>
-      <div class="chart-head"><span>日別着金（14日） <span class="en">Daily XCB Received</span></span><span id="daily-total"></span></div>
-      <div id="daily-chart"><span class="muted">読込中 Loading…</span></div>
+      <div class="chart-head"><span>日別着金 14日 <span class="en">Daily XCB (14d)</span></span><span id="daily-total"></span></div>
+      <div id="daily-chart" title="JST日別・受取vout合計 / per JST day, inbound vout sum"><span class="muted">読込中 Loading…</span></div>
     </div>
   </section>
 
@@ -450,7 +450,7 @@ function renderDaily(events){
   const total = vals.reduce((a,b)=>a+b,0);
   const max = Math.max.apply(null, vals.concat([0.0001]));
   $("daily-total").textContent = events.length ? `合計 Total ${fmtXcb(total)} XCB` : "";
-  const W=320, H=68, base=50, top=4, bw=W/14;
+  const W=320, H=56, base=40, top=3, bw=W/14;
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily XCB received bar chart">`;
   vals.forEach((v,i)=>{
     const h = Math.max(1, (v/max)*(base-top));
@@ -463,7 +463,6 @@ function renderDaily(events){
     }
   });
   svg += `<line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="#e7d6b5" stroke-width="1"/></svg>`;
-  svg += `<div class="muted" style="font-size:.72em">JST日別・受取vout合計 / per JST day, inbound vout sum</div>`;
   el.innerHTML = svg;
 }
 async function loadDaily(){
