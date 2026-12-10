@@ -480,7 +480,7 @@ function renderDaily(events){
     const fill = v<=0 ? "#e7d6b5" : (isToday ? "#b45309" : "#0369a1");
     const cx = (i*bw+bw/2).toFixed(1);
     svg += `<rect class="bar" data-date="${days[i]}" data-val="${v}" data-count="${counts.get(days[i])||0}" data-cx="${cx}" data-top="${y.toFixed(1)}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${fill}"/>`;
-    svg += `<text x="${cx}" y="${base+9}" font-size="6.2" fill="#6e5a3e" text-anchor="middle">${days[i].slice(5)}</text>`;
+    svg += `<text x="${cx}" y="${base+9}" font-size="7.2" fill="#6e5a3e" text-anchor="middle">${days[i].slice(5)}</text>`;
   });
   svg += `<line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="#e7d6b5" stroke-width="1"/>`;
   svg += `<line id="cg-guide" x1="0" y1="${top}" x2="0" y2="${base}" stroke="#b45309" stroke-width="1" stroke-dasharray="3 2" opacity="0"/>`;
