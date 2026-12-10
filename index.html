@@ -465,7 +465,7 @@ function renderDaily(events){
   const total = vals.reduce((a,b)=>a+b,0);
   const max = Math.max.apply(null, vals.concat([0.0001]));
   $("daily-total").textContent = events.length ? `合計 Total ${fmtXcb(total)} XCB` : "";
-  const W=320, H=80, base=60, top=10, bw=W/14;
+  const W=320, H=104, base=84, top=10, bw=W/14;
   let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Daily XCB received bar chart">`;
   for(let g=1; g<=4; g++){
     const gy = base - (base-top)*g/4;
