@@ -13,12 +13,12 @@
 set -uo pipefail
 
 TS="$(command -v tailscale || echo /usr/local/bin/tailscale)"
-REPO="${REPO:-/Volumes/Docker/CoreGeeksEXp}"
+REPO="${REPO:-/home/miner/apps/CoreGeeksEXp}"
 OUT_DIR="$REPO/data/machine_metrics"
 CONF="$REPO/data/x600_ssh.json"
 KEY="${X600_SSH_KEY:-$HOME/.ssh/x600_collector_ed25519}"
 REMOTE_PATH='C:/corestation/corestation_metrics.json'
-PY=/Library/Frameworks/Python.framework/Versions/3.12/bin/python3
+PY="$( [ -x "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3" ] && echo "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3" || command -v python3 )"
 mkdir -p "$OUT_DIR"
 
 USER_NAME="${X600_SSH_USER:-}"
@@ -62,7 +62,7 @@ done
 
 OPEN=""
 for t in "${TARGETS[@]}"; do
-  if nc -G 5 -z -w 4 "$t" 22 2>/dev/null; then
+  if nc -z -w 4 "$t" 22 2>/dev/null; then
     echo "[pull] TCP 22 OPEN: $t"
     OPEN="$t"
     break

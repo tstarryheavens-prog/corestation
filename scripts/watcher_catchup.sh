@@ -2,8 +2,8 @@
 # MacBook はスリープするため cron は飛ぶ。起きてきたときに「走り忘れていた巡回」を 1 回だけ追撃する。
 # 公開ゲート（純テキスト 10,000 字以上）は watcher 側で守られているので、ここでは実行判定だけを行う。
 set -u
-REPO="/Volumes/Docker/CoreGeeksEXp"
-PY="/Library/Frameworks/Python.framework/Versions/3.12/bin/python3"
+REPO="/home/miner/apps/CoreGeeksEXp"
+PY="$( [ -x "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3" ] && echo "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3" || command -v python3 )"
 LOG="$REPO/logs/watcher_catchup.log"
 cd "$REPO" || { echo "[catchup] repo が見つからない $(date '+%F %T')"; exit 0; }
 mkdir -p logs

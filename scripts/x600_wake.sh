@@ -3,7 +3,7 @@
 #   bash scripts/x600_wake.sh            # 生存確認 + ARP から MAC を控える
 #   bash scripts/x600_wake.sh --wake     # magic packet を送る（BIOS/OS 側で WoL 有効が必要）
 set -uo pipefail
-REPO="${REPO:-/Volumes/Docker/CoreGeeksEXp}"
+REPO="${REPO:-/home/miner/apps/CoreGeeksEXp}"
 # WoL の対象 IP も思い込まない（192.168.2.13 は RDP 証明書 CN 実測で Z690）
 HOST="${X600_HOST:-}"
 if [ -z "$HOST" ]; then
@@ -29,7 +29,7 @@ if [ "${1:-}" = "--wake" ]; then
     exit 1
   fi
   echo "[wake] magic packet -> $MAC via $BCAST:7 / :9"
-  /Library/Frameworks/Python.framework/Versions/3.12/bin/python3 - "$MAC" "$BCAST" <<'PY'
+  python3 - "$MAC" "$BCAST" <<'PY'
 import socket, re, sys, time
 mac = re.sub(r'[^0-9a-fA-F]', '', sys.argv[1]).upper()
 bcast = sys.argv[2]

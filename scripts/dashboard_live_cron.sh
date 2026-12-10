@@ -2,8 +2,8 @@
 # CoreStation 実測コレクターの実行ラッパー（launchd / cron 両対応）
 # 通常実行は軽く（probe なし）。3時間に1度だけ推論 probe 込みのフル計測 + Pages デプロイ判定を行う。
 set -u
-REPO="/Volumes/Docker/CoreGeeksEXp"
-PY="/Library/Frameworks/Python.framework/Versions/3.12/bin/python3"
+REPO="/home/miner/apps/CoreGeeksEXp"
+PY="$( [ -x "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3" ] && echo "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3" || command -v python3 )"
 LOG="$REPO/logs/dashboard_live.log"
 STAMP="$REPO/data/.last_full_run"
 FULL_INTERVAL=10800   # 3時間
