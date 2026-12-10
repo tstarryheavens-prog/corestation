@@ -402,15 +402,18 @@ async function fetchDailyTxs(){
   const cutoff = Date.now()/1000 - 15*86400;
   for(let page=1; page<=3; page++){
     let data = null;
-    try{
-      const r2 = await fetch(`/api/address?wallet=${WALLET}&pageSize=100&page=${page}`, {cache:"no-store"});
-      if(r2.ok){ const j2 = await r2.json(); data = j2.data || j2; }
-    }catch(e){}
-    if(!data){
+    for(let attempt=0; attempt<2 && !data; attempt++){
       try{
-        const r = await fetch(`https://blockindex.net/api/v2/address/${WALLET}?details=txs&pageSize=100&page=${page}`, {cache:"no-store"});
-        if(r.ok) data = await r.json();
+        const r2 = await fetch(`/api/address?wallet=${WALLET}&pageSize=100&page=${page}`, {cache:"no-store"});
+        if(r2.ok){ const j2 = await r2.json(); data = j2.data || j2; }
       }catch(e){}
+      if(!data){
+        try{
+          const r = await fetch(`https://blockindex.net/api/v2/address/${WALLET}?details=txs&pageSize=100&page=${page}`, {cache:"no-store"});
+          if(r.ok) data = await r.json();
+        }catch(e){}
+      }
+      if(!data && attempt === 0) await new Promise(res => setTimeout(res, 800));
     }
     if(!data){
       if(page === 1) throw new Error("address fetch failed");
@@ -449,12 +452,14 @@ function renderDaily(events){
     if(sums.has(key)) sums.set(key, sums.get(key) + ev.inbound);
   }
   const vals = days.map(d=>sums.get(d)||0);
+  const coveredFrom = events.length ? dayFmt.format(new Date(Math.min.apply(null, events.map(e=>e.bt))*1000)) : days[0];
   const total = vals.reduce((a,b)=>a+b,0);
   const max = Math.max.apply(null, vals.concat([0.0001]));
   $("daily-total").textContent = events.length ? `合計 Total ${fmtXcb(total)} XCB` : "";
   const W=320, H=48, base=34, top=3, bw=W/14;
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily XCB received bar chart">`;
   vals.forEach((v,i)=>{
+    if(days[i] < coveredFrom) return;
     const h = Math.max(1, (v/max)*(base-top));
     const x = i*bw+2, w = bw-4, y = base-h;
     const isToday = i === vals.length-1;
