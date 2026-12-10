@@ -35,6 +35,8 @@ METRICS_DIR = os.path.join(REPO, "data", "machine_metrics")
 
 # coreminer / xmr-stak 系の常见的な出力行
 PATTERNS = [
+    # coreminer (WSL) 標準出力: "m 00:59:20 <unknown> 0:04 A0 15.47 Kh - cp0 0.51, ..."
+    (re.compile(r"\bA\d+\s+([\d.]+)\s*Kh\b"), "hashrateKh"),
     # "h/s: 2361.4  (2.36 kh/s)"  /  "Hashrate: 2361.4 h/s"
     (re.compile(r"(?:hashrate|h/s|speed)[^\d]{0,12}([\d][\d,\.]*)\s*(?:h/s|hs|kh/s|mh/s)?", re.I), "hashrateHs"),
     # "accepted: 1452 (99.7%)" / "share: 12.3%"
@@ -56,9 +58,11 @@ def now_iso() -> str:
 def parse_stream(lines) -> dict:
     """ログ/ストリーム行から数値を拾う。見つからNone のまま返す（埋めない）。"""
     found: dict = {}
+    ansi_re = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
     for line in lines:
+        line = ansi_re.sub("", line)
         for pat, key in PATTERNS:
-            if key in found:
+            if key in found and key not in ("hashrateHs", "hashrateKh"):
                 continue
             m = pat.search(line)
             if not m:
@@ -68,6 +72,8 @@ def parse_stream(lines) -> dict:
             except ValueError:
                 continue
             found[key] = val
+    if "hashrateKh" in found:
+        found["hashrateHs"] = found.pop("hashrateKh") * 1000.0
     return found
 
 

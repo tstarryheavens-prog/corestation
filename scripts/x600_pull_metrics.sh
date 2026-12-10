@@ -132,3 +132,21 @@ print(f"[pull] hashrate={data.get('hashrate')} (source={data.get('hashrateSource
       f"pool={[m.get('poolHost') for m in miners]} stratumSessions={data.get('stratumSessionCount')} "
       f"unmeasured={data.get('unmeasured') or data.get('reasons')}")
 PY
+
+# --- stage 2: WSL coreminer log -> hashrate report ---
+# worker_reporter.ps1 (Windows) cannot see WSL miners (minerCount=0), so tail the
+# WSL miner log over SSH and parse it on the hub with worker_reporter.py.
+WLOG="/mnt/c/coreapp/miner-autostart.log"
+TMPLOG="$(mktemp)"
+if timeout 60 ssh -i "$KEY" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=8 \
+    -o StrictHostKeyChecking=accept-new "$USER_NAME@$OPEN" \
+    wsl.exe -d Ubuntu -u miner -- tail -c 262144 "$WLOG" > "$TMPLOG" 2>/dev/null && [ -s "$TMPLOG" ]; then
+  if "$PY" "$REPO/scripts/worker_reporter.py" --log "$TMPLOG" --host 7950X --pool sg.catchthatrabbit.com > /dev/null 2>&1; then
+    echo "[pull] coreminer log -> data/machine_metrics/7950X.json updated"
+  else
+    echo "[pull] worker_reporter parse failed"
+  fi
+else
+  echo "[pull] miner log tail failed (continuing)"
+fi
+rm -f "$TMPLOG"

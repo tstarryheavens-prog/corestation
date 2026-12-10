@@ -1029,8 +1029,12 @@ def collect_machines() -> dict:
                 node["hasRigReport"] = True
                 # 採掘が走っているかどうかは「マイナープロセス数 + stratum 張数 + CPU 負荷」で実測判定する
                 if (metrics.get("minerProcessCount") == 0 and metrics.get("stratumSessions") == 0):
-                    node["miningState"] = ("採掘プロセス無し（マイナー 0・stratum 接続 0・"
-                                           f"CPU 負荷 {metrics.get('cpuLoadPercent')}%）")
+                    if node.get("hashrate"):
+                        node["miningState"] = (f"採掘中（ハッシュレート実測 {node['hashrate']:.0f} H/s・"
+                                               f"WSL coreminer ログ実測）")
+                    else:
+                        node["miningState"] = ("採掘プロセス無し（マイナー 0・stratum 接続 0・"
+                                               f"CPU 負荷 {metrics.get('cpuLoadPercent')}%）")
                 elif (metrics.get("minerProcessCount") or 0) > 0:
                     node["miningState"] = f"マイナー {metrics.get('minerProcessCount')} プロセス検出"
                 break
