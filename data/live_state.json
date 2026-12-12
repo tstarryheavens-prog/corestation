@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-12T20:39:24.705138+00:00",
-  "generated_at_jst": "2026-12-13 05:39:24 JST",
+  "generated_at": "2026-12-12T20:55:24.822812+00:00",
+  "generated_at_jst": "2026-12-13 05:55:24 JST",
   "schema": "corestation-live/1",
   "chain": {
     "ok": true,
     "source": "https://blockindex.net/api/v2",
-    "measured_at": "2026-12-12T20:39:52.680511+00:00",
+    "measured_at": "2026-12-12T20:55:29.878052+00:00",
     "data": {
-      "blockHeight": 20064836,
-      "difficulty": "407417474",
-      "difficulty_display": "407.42 M",
-      "lastBlockTime": "2026-12-12T20:39:19.864827631Z",
+      "blockHeight": 20064973,
+      "difficulty": "409001042",
+      "difficulty_display": "409.00 M",
+      "lastBlockTime": "2026-12-12T20:55:24.150702766Z",
       "inSync": true,
       "coin": "Core Coin",
       "backendVersion": "Gocore/v2.2.2-a091fe2d-20260116/linux-amd64/go1.25.6",
@@ -21,10 +21,10 @@
       "txWindowOldestAtJst": "2026-11-02 00:10 JST",
       "earnedWindowLabel": "ローリング実測 (24h/7d/30d, epoch 基準)",
       "payoutIntervalMeasuredH": 2.78,
-      "payoutGapNowH": 25.16,
+      "payoutGapNowH": 25.42,
       "payoutGapExceedsCadence": true,
       "lastPayoutAtJst": "2026-12-12 04:30 JST",
-      "lastPayoutAgeMin": 1509,
+      "lastPayoutAgeMin": 1525,
       "earnedXcb24h": 0,
       "earnedXcb7d": 81.4611,
       "earnedXcb30d": 402.2626,
@@ -32,21 +32,21 @@
       "blocksFoundPerDay7dEstimate": 7.053,
       "addressFetchError": null,
       "circulatingSupplyRaw": null,
-      "bestBlockHash": "0xace1a4c0869afbd7a8748a0cf276000a70b47edd6eca2361177295f934c44700",
+      "bestBlockHash": "0xd27f618185c37bd3ac56e5ae2927364de1f563d45201d0c7b4bb41c518afa6bc",
       "freshness": {
-        "lastBlockAgeSeconds": 32,
-        "lastBlockAgeLabel": "32秒前",
-        "ownTxMeasuredAgoMinutes": 1509.6,
-        "ownTxMeasuredAgoLabel": "25.2時間前",
-        "blockIntervalMeasuredAgoMinutes": 1509.6,
-        "blockIntervalMeasuredAgoLabel": "25.2時間前"
+        "lastBlockAgeSeconds": 5,
+        "lastBlockAgeLabel": "5秒前",
+        "ownTxMeasuredAgoMinutes": 1525.2,
+        "ownTxMeasuredAgoLabel": "25.4時間前",
+        "blockIntervalMeasuredAgoMinutes": 1525.2,
+        "blockIntervalMeasuredAgoLabel": "25.4時間前"
       }
     }
   },
   "pool": {
     "ok": false,
     "source": "https://api.catchthatrabbit.com/api/v2",
-    "measured_at": "2026-12-12T20:39:31.987878+00:00",
+    "measured_at": "2026-12-12T20:55:32.117410+00:00",
     "reason": "プール API が応答しない（522/404・TLS 証明期限切れの実測）",
     "attempts": [
       {
@@ -70,7 +70,7 @@
   "db": {
     "ok": true,
     "source": "/home/miner/apps/CoreGeeksEXp/data/wallet.db",
-    "measured_at": "2026-12-12T20:39:24.745800+00:00",
+    "measured_at": "2026-12-12T20:55:24.849081+00:00",
     "data": {
       "dbPath": "/volume1/Docker/CoreGeeksEXp/data/wallet.db",
       "fileSizeBytes": 11116544,
@@ -82,7 +82,7 @@
       "minDate": "2023-08-20T00:00:00.000Z",
       "maxDate": "2026-12-11T00:00:00.000Z",
       "lastTxAtJst": "2026-12-12 04:30 JST",
-      "dbDataAgeDays": 1.0,
+      "dbDataAgeDays": 1.1,
       "dbStaleNote": null,
       "lastSyncAtJst": "2026-12-12 04:30 JST",
       "latestRates": [
@@ -199,7 +199,7 @@
   "content": {
     "ok": true,
     "source": "articles/, hub/output/, hub/config/last_seen_*.json, data/local_articles.js",
-    "measured_at": "2026-12-12T20:39:24.772853+00:00",
+    "measured_at": "2026-12-12T20:55:24.866758+00:00",
     "data": {
       "articlesDirCount": 111,
       "articlesNewest": [
@@ -311,13 +311,13 @@
           "mtimeJst": "2026-12-11 10:56 JST"
         }
       ],
-      "gitLastCommit": "5a84744 2026-12-13 05:23 chore(live): dashboard 実測スナップショット 2acdebfc575d"
+      "gitLastCommit": "11aa818 2026-12-13 05:39 chore(live): dashboard 実測スナップショット 93e89c7da91d"
     }
   },
   "watcher": {
     "ok": true,
     "source": "hub/config/last_seen_*.json + hub/output mtime + NAS crontab (if readable)",
-    "measured_at": "2026-12-12T20:39:24.745721+00:00",
+    "measured_at": "2026-12-12T20:55:24.848916+00:00",
     "data": {
       "lastHubOutputAtJst": "2026-12-13 02:53 JST",
       "crontabEntriesVisibleToCollector": [],
@@ -327,7 +327,7 @@
   "machines": {
     "ok": true,
     "source": "local proc + inference HTTP probes + NAS HUD + tailnet + machine_metrics/*.json",
-    "measured_at": "2026-12-12T20:39:27.800128+00:00",
+    "measured_at": "2026-12-12T20:55:27.900541+00:00",
     "data": {
       "nodes": [
         {
@@ -337,17 +337,17 @@
             "hostname": "Z790-AL",
             "os": "Linux 7.0.0-44-generic",
             "cpuLogical": 32,
-            "measured_at": "2026-12-12T20:39:24.747530+00:00",
+            "measured_at": "2026-12-12T20:55:24.850529+00:00",
             "loadAvg": [
+              3.79,
               3.48,
-              2.6,
-              2.71
+              3.11
             ],
             "ramBytes": 84103749632,
-            "ramUsedBytes": 31860547584,
-            "ramFreeBytes": 52243202048,
-            "uptimeSeconds": 24713,
-            "diskFreeBytes": 123439308800,
+            "ramUsedBytes": 29701144576,
+            "ramFreeBytes": 54402605056,
+            "uptimeSeconds": 25673,
+            "diskFreeBytes": 123055415296,
             "diskTotalBytes": 381172338688,
             "topProcesses": []
           },
@@ -357,7 +357,7 @@
           "id": "NAS (Asustor) HUD",
           "role": "運用 HUD / wallet.db ホスト",
           "kind": "nas",
-          "measured_at": "2026-12-12T20:39:26.279862+00:00",
+          "measured_at": "2026-12-12T20:55:26.373243+00:00",
           "online": false,
           "status": null,
           "error": "URLError: <urlopen error [Errno 111] Connection refused>",
@@ -367,7 +367,7 @@
           "id": "CoreStation NAS サーバー (8088)",
           "role": "server.py 常駐（巡回・data_sync・live_blocks ワーカー）",
           "kind": "nas_service",
-          "measured_at": "2026-12-12T20:39:27.786356+00:00",
+          "measured_at": "2026-12-12T20:55:27.876921+00:00",
           "online": false,
           "status": null,
           "error": "URLError: <urlopen error [Errno 111] Connection refused>",
@@ -378,7 +378,7 @@
           "id": "X600 (採掘リグ)",
           "role": "LAN 192.168.2.14 — TCP 到達性のみ実測（認証情報なし）",
           "kind": "rig",
-          "measured_at": "2026-12-12T20:39:27.799951+00:00",
+          "measured_at": "2026-12-12T20:55:27.900344+00:00",
           "identityStatus": "確定",
           "identityEvidence": "X600",
           "identitySource": "rdp certificate CN",
@@ -434,7 +434,7 @@
             3389,
             22
           ],
-          "latencyMs": 0.9,
+          "latencyMs": 0.4,
           "tailnetWindowsPeers": [],
           "mac": "9C-6B-00-65-F8-61",
           "wolReady": true,
@@ -463,7 +463,7 @@
           "note": "身元実測: X600 (取得元: rdp certificate CN) / tailnet=None",
           "minerProcessCount": 0,
           "minerWorkerNames": [],
-          "rigMeasuredAt": "2026-12-12T20:35:01.359Z",
+          "rigMeasuredAt": "2026-12-12T20:55:01.390Z",
           "rigSource": "worker_reporter.ps1 (read-only: CIM + nvidia-smi + WMI + logs + TCP + NetAdapter)",
           "rigLanIps": [
             "169.254.50.3",
@@ -487,9 +487,9 @@
             "WMI thermal zone が無い/読めない（CPU 温度 null。正確に測るなら HWiNFO/LibreHardwareMonitor 側が必要）"
           ],
           "computerName": "X600",
-          "uptimeHours": 5.08,
+          "uptimeHours": 5.41,
           "cpuName": "AMD Ryzen 9 7950X 16-Core Processor",
-          "cpuLoadPercent": 4,
+          "cpuLoadPercent": 3,
           "cpuCores": 16,
           "lanIdentityVerified": true,
           "lanIdentitySource": "worker_reporter が報告した IPv4 ['169.254.50.3', '169.254.2.214', '100.123.199.109', '192.168.2.14', '192.168.64.1'] に 192.168.2.14 が含まれる（リグ側実測）",
@@ -512,13 +512,13 @@
           "acceptedShares": 189.0,
           "schema": "corestation-rig/1",
           "host": "7950X",
-          "measured_at": "2026-12-12T20:39:24.632431+00:00"
+          "measured_at": "2026-12-12T20:55:24.766459+00:00"
         },
         {
           "schema": "corestation-rig/1",
           "machine_id": "X600",
           "computer_name": "X600",
-          "measured_at": "2026-12-12T20:35:01.359Z",
+          "measured_at": "2026-12-12T20:55:01.390Z",
           "source": "worker_reporter.ps1 (read-only: CIM + nvidia-smi + WMI + logs + TCP + NetAdapter)",
           "miners": [],
           "minerCount": 0,
@@ -529,7 +529,7 @@
           "gpus": [],
           "cpu": {
             "name": "AMD Ryzen 9 7950X 16-Core Processor            ",
-            "loadPercent": 4,
+            "loadPercent": 3,
             "temperatureC": null,
             "cores": 16
           },
@@ -633,14 +633,14 @@
             "9C-6B-00-65-F8-61",
             "00-15-5D-CA-98-C2"
           ],
-          "uptimeHours": 5.08,
+          "uptimeHours": 5.41,
           "unavailable_reason": [
             "マイナープロセスが見つからない（採掘が走っていない or 別名で実行中）",
             "ログから H/s を見つけられない（null のまま）",
             "WMI thermal zone が無い/読めない（CPU 温度 null。正確に測るなら HWiNFO/LibreHardwareMonitor 側が必要）"
           ],
           "remoteEncoding": "utf-8-sig",
-          "pulledAt": "2026-12-12T20:39:15.054765+00:00",
+          "pulledAt": "2026-12-12T20:55:14.764254+00:00",
           "pulledVia": "OpenSSH over 192.168.2.14 (kazukimacbook-air -> X600)",
           "pulledSource": "C:/corestation/corestation_metrics.json"
         }
@@ -1203,20 +1203,20 @@
     }
   },
   "tls": {
-    "note": "verified:/home/miner/.hermes/installs/038ed06eef7b7db5/environments/128f9f7150584bcb9e419a9de4fb1596/venv/lib/python3.14/site-packages/certifi/cacert.pem",
-    "measured_at": "2026-12-12T20:39:52.684272+00:00"
+    "note": "unverified(requested)",
+    "measured_at": "2026-12-12T20:55:32.121653+00:00"
   },
   "staleness": {
     "articles_newest_age_days": null,
-    "archive_newest_date_age_days": -0.14,
-    "watcher_last_run_age_days": 0.12,
+    "archive_newest_date_age_days": -0.13,
+    "watcher_last_run_age_days": 0.13,
     "db_last_sync_age_days": null,
     "db_file_age_days": null,
-    "last_payout_age_minutes": 1509
+    "last_payout_age_minutes": 1525
   },
   "deployGate": {
     "minIntervalMin": 15,
     "deployFlag": true
   },
-  "signature": "93e89c7da91d688d"
+  "signature": "296311ed4697999c"
 }
