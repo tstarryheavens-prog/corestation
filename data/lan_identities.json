@@ -1,8 +1,8 @@
 {
  "schema": "corestation-lan/1",
- "measuredAt": "2026-12-11T22:03:11.378251+00:00",
+ "measuredAt": "2026-12-12T04:18:02.778540+00:00",
  "subnet": "192.168.2.0/24",
- "aliveCount": 48,
+ "aliveCount": 51,
  "hosts": [
   {
    "ip": "192.168.2.1",
@@ -98,12 +98,23 @@
    "ip": "192.168.2.106",
    "pingMs": null,
    "openPorts": [],
-   "tailnet": null,
+   "tailnet": {
+    "tailnetName": "iphone182",
+    "source": "tailscale ping via endpoint"
+   },
    "identity": null,
    "identitySource": null
   },
   {
    "ip": "192.168.2.107",
+   "pingMs": null,
+   "openPorts": [],
+   "tailnet": null,
+   "identity": null,
+   "identitySource": null
+  },
+  {
+   "ip": "192.168.2.108",
    "pingMs": null,
    "openPorts": [],
    "tailnet": null,
@@ -169,7 +180,10 @@
     3389,
     8080
    ],
-   "tailnet": null,
+   "tailnet": {
+    "tailnetName": "z790",
+    "source": "tailscale ping via endpoint"
+   },
    "identity": "Z790",
    "identitySource": "rdp certificate CN",
    "sshBanner": "SSH-2.0-OpenSSH_for_Windows_9.5"
@@ -201,6 +215,27 @@
    "tailnet": null,
    "identity": "NEC クイック設定Web | Aterm",
    "identitySource": "http:80 title"
+  },
+  {
+   "ip": "192.168.2.126",
+   "pingMs": null,
+   "openPorts": [],
+   "tailnet": null,
+   "identity": null,
+   "identitySource": null
+  },
+  {
+   "ip": "192.168.2.13",
+   "pingMs": null,
+   "openPorts": [
+    135,
+    139,
+    445,
+    3389
+   ],
+   "tailnet": null,
+   "identity": "Z690",
+   "identitySource": "rdp certificate CN"
   },
   {
    "ip": "192.168.2.133",
