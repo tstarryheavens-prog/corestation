@@ -48,3 +48,6 @@ data/.dashboard_live.lock
 data/*.tmp
 data/.deploy_gate.json
 data/machine_metrics/
+
+# OneComp ARC archive (private tool-output store, do not commit)
+.onecomp/

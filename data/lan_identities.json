@@ -1,8 +1,8 @@
 {
  "schema": "corestation-lan/1",
- "measuredAt": "2026-12-10T21:16:43.629039+00:00",
+ "measuredAt": "2026-12-11T22:03:11.378251+00:00",
  "subnet": "192.168.2.0/24",
- "aliveCount": 51,
+ "aliveCount": 48,
  "hosts": [
   {
    "ip": "192.168.2.1",
@@ -98,10 +98,7 @@
    "ip": "192.168.2.106",
    "pingMs": null,
    "openPorts": [],
-   "tailnet": {
-    "tailnetName": "iphone182",
-    "source": "tailscale ping via endpoint"
-   },
+   "tailnet": null,
    "identity": null,
    "identitySource": null
   },
@@ -172,10 +169,7 @@
     3389,
     8080
    ],
-   "tailnet": {
-    "tailnetName": "z790",
-    "source": "tailscale ping via endpoint"
-   },
+   "tailnet": null,
    "identity": "Z790",
    "identitySource": "rdp certificate CN",
    "sshBanner": "SSH-2.0-OpenSSH_for_Windows_9.5"
@@ -199,24 +193,6 @@
    "identitySource": null
   },
   {
-   "ip": "192.168.2.123",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
-  },
-  {
-   "ip": "192.168.2.124",
-   "pingMs": null,
-   "openPorts": [
-    80
-   ],
-   "tailnet": null,
-   "identity": "404 Not Found",
-   "identitySource": "http:80 title"
-  },
-  {
    "ip": "192.168.2.125",
    "pingMs": null,
    "openPorts": [
@@ -225,14 +201,6 @@
    "tailnet": null,
    "identity": "NEC クイック設定Web | Aterm",
    "identitySource": "http:80 title"
-  },
-  {
-   "ip": "192.168.2.126",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
   },
   {
    "ip": "192.168.2.133",
@@ -284,7 +252,10 @@
     445,
     3389
    ],
-   "tailnet": null,
+   "tailnet": {
+    "tailnetName": "x600",
+    "source": "tailscale ping via endpoint"
+   },
    "identity": "X600",
    "identitySource": "rdp certificate CN",
    "sshBanner": "SSH-2.0-OpenSSH_for_Windows_9.5"
@@ -357,7 +328,10 @@
     8080,
     9090
    ],
-   "tailnet": null,
+   "tailnet": {
+    "tailnetName": "bc250-1",
+    "source": "tailscale ping via endpoint"
+   },
    "identity": "SSH-2.0-OpenSSH_10.6",
    "identitySource": "ssh banner",
    "sshBanner": "SSH-2.0-OpenSSH_10.6"
