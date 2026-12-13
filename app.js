@@ -422,6 +422,44 @@
     }
   }
 
+  // エッジ実測 (/api/live): 読み込み時に blockindex を直接引き、残高・獲得窓・最終着金を上書きする。
+  // スナップショット（collector＋デプロイゲートで最大約2時間遅れ得る）より新しい場合だけ採用する。
+  async function applyEdgeLive() {
+    try {
+      const res = await fetch(`/api/live?_t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) return;
+      const j = await res.json();
+      const d = j.data || j;
+      if (!d || !d.measuredAt) return;
+      const t = Date.parse(d.measuredAt);
+      if (!isFinite(t)) return;
+      if (state.liveBalanceMeasuredAt && state.liveBalanceMeasuredAt > t) return;
+      state.liveBalanceMeasuredAt = t;
+      if (d.walletBalanceXcb != null) state.liveBalanceXcb = d.walletBalanceXcb;
+      state.onchainEvidence = Object.assign({}, state.onchainEvidence || {}, {
+        earnedXcb24h: d.earnedXcb24h,
+        earnedXcb7d: d.earnedXcb7d,
+        earnedXcb30d: d.earnedXcb30d,
+        lastPayoutAtJst: d.lastPayoutAtJst,
+        balanceXcb: d.walletBalanceXcb,
+        payoutIntervalMeasuredH: d.payoutIntervalMeasuredH,
+        payoutGapNowH: d.payoutGapNowH,
+        payoutGapExceedsCadence: d.payoutGapExceedsCadence
+      });
+      state.networkStats = Object.assign({}, state.networkStats || {}, {
+        blockHeight: d.blockHeight,
+        difficulty: d.difficulty,
+        lastBlockTime: d.lastBlockTime,
+        measuredAt: d.measuredAt,
+        inSync: d.inSync,
+        source: "edge /api/live (blockindex live)"
+      });
+      renderNetworkView();
+      renderWalletOverview();
+      renderMiningView();
+    } catch (e) {}
+  }
+
   function formatTimeAgoOrCountdown(seconds) {
     if (seconds <= 0) return "まもなく巡回実行...";
     const h = Math.floor(seconds / 3600);
@@ -1170,6 +1208,7 @@
         renderDailyTable();
         renderWalletOverview();
         renderMiningView();
+        applyEdgeLive();
         const w = (snap.watcher && snap.watcher.data) ? watcherStatusFromSnapshot(snap) : null;
         if (w) updateWatcherUI(w);
       });
@@ -3663,7 +3702,8 @@
         const wallet = state.walletAddress;
         const [liveNet, liveTxs] = await Promise.all([
           fetchLiveNetworkStats().catch(() => null),
-          fetchLiveTransactions(wallet).catch(() => null)
+          fetchLiveTransactions(wallet).catch(() => null),
+          applyEdgeLive().catch(() => null)
         ]);
         if (liveNet) {
           if (!state.networkStats) state.networkStats = {};
