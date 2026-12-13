@@ -244,7 +244,7 @@ async function fetchJson(url){
   return r.json();
 }
 
-function render(ls, net, workersApi, watcher){
+function render(ls, net, workersApi, watcher, live){
   const chain = ((ls && ls.chain) || {}).data || {};
   const genAt = ls && ls.generated_at;
   // ---- freshness badge
@@ -254,19 +254,25 @@ function render(ls, net, workersApi, watcher){
   else if(age != null && age > 120){ setBadge(false,false,`鮮度低下 Stale (${ageLabel(age)})`); }
   else if(age != null && age > 30){ setBadge(true,true,`約${age}分前の実測 (${age}m old)`); }
   else { setBadge(true,false,`実測 ${genTxt}`); }
+  if(live && live.measuredAt && agoMin(live.measuredAt) != null && agoMin(live.measuredAt) <= 5){
+    setBadge(true,false,`実測 ${String(live.measuredAt).slice(0,19).replace("T"," ")} UTC · edge live`);
+  }
 
   // ---- chain values (edge network overrides height/difficulty when newer)
-  const height = (net && net.blockHeight) || chain.blockHeight;
-  const diff = (net && net.difficulty) || chain.difficulty_display || chain.difficulty;
-  const netAt = (net && net.measuredAt) || ((ls.chain||{}).measured_at) || genAt;
+  const height = (live && live.blockHeight) || (net && net.blockHeight) || chain.blockHeight;
+  const diff = (live && live.difficulty) || (net && net.difficulty) || chain.difficulty_display || chain.difficulty;
+  const netAt = (live && live.measuredAt) || (net && net.measuredAt) || ((ls.chain||{}).measured_at) || genAt;
   $("k-height").textContent = fmtInt(height);
   $("k-height-note").textContent = netAt ? `計測 ${String(netAt).slice(0,19).replace("T"," ")} UTC` : "";
   $("k-diff").textContent = diff ? fmtInt(String(diff).replace(/[^0-9.]/g,"")) || diff : "—";
   $("k-diff-note").textContent = chain.difficulty ? "" : "難易度は取得次第表示";
-  $("k-balance").innerHTML = `${fmtXcb(chain.walletBalanceXcb)}<span class="unit">XCB</span>`;
+  const balVal = (live && live.walletBalanceXcb != null) ? live.walletBalanceXcb : chain.walletBalanceXcb;
+  const earn24 = (live && live.earnedXcb24h != null) ? live.earnedXcb24h : chain.earnedXcb24h;
+  const earn7d = (live && live.earnedXcb7d != null) ? live.earnedXcb7d : chain.earnedXcb7d;
+  $("k-balance").innerHTML = `${fmtXcb(balVal)}<span class="unit">XCB</span>`;
   $("k-wallet").textContent = "cb57b88d…9aac0cd";
-  $("k-earned24").innerHTML = `${fmtXcb(chain.earnedXcb24h)}<span class="unit">XCB</span>`;
-  $("k-earned-note").textContent = `7日 ${fmtXcb(chain.earnedXcb7d)} XCB`;
+  $("k-earned24").innerHTML = `${fmtXcb(earn24)}<span class="unit">XCB</span>`;
+  $("k-earned-note").textContent = `7日 ${fmtXcb(earn7d)} XCB`;
 
   // ---- rig / hashrate (workers API first, live_state fallback)
   const wList = (workersApi && workersApi.workers) || [];
@@ -283,17 +289,18 @@ function render(ls, net, workersApi, watcher){
   $("kpi-hash").classList.toggle("alert", !hr || (hrAge != null && hrAge > 30));
 
   // ---- payout KPI
-  const lastPay = chain.lastPayoutAtJst || (workersApi && workersApi.onChainEvidence && workersApi.onChainEvidence.lastPayoutAtJst);
-  const gapH = chain.payoutGapNowH;
-  const cadence = chain.payoutIntervalMeasuredH;
+  const lastPay = (live && live.lastPayoutAtJst) || chain.lastPayoutAtJst || (workersApi && workersApi.onChainEvidence && workersApi.onChainEvidence.lastPayoutAtJst);
+  const gapH = (live && live.payoutGapNowH != null) ? live.payoutGapNowH : chain.payoutGapNowH;
+  const cadence = (live && live.payoutIntervalMeasuredH != null) ? live.payoutIntervalMeasuredH : chain.payoutIntervalMeasuredH;
+  const gapExceeds = (live && live.payoutGapExceedsCadence != null) ? live.payoutGapExceedsCadence : chain.payoutGapExceedsCadence;
   $("k-payout").textContent = lastPay ? String(lastPay).replace(/\s*JST$/,"").replace(/^20\d\d-/,"") : "—";
   $("k-payout-note").textContent = (gapH != null ? `${Number(gapH).toFixed(1)}時間前の着金 (${Number(gapH).toFixed(1)}h ago)` : "") +
-    (chain.payoutGapExceedsCadence ? " · 周期超過 Overdue" : "");
-  $("kpi-payout").classList.toggle("alert", !!chain.payoutGapExceedsCadence);
+    (gapExceeds ? " · 周期超過 Overdue" : "");
+  $("kpi-payout").classList.toggle("alert", !!gapExceeds);
 
   // ---- Rikoro status line (header)
   const rk = $("rikoro-line");
-  if(chain.payoutGapExceedsCadence){
+  if(gapExceeds){
     rk.innerHTML = `リコロ：着金間隔が長めかも…プールとリグを確認して！ <span class="en">Ricolo: payout gap is long — checking pool &amp; rig.</span>`;
   } else if(hr && (hrAge == null || hrAge <= 30)){
     rk.innerHTML = `リコロ：X600快走中！${fmtHs(hr)} H/sでLEVEL UP！ <span class="en">Ricolo: X600 is flying at ${fmtHs(hr)} H/s!</span>`;
@@ -391,17 +398,19 @@ function render(ls, net, workersApi, watcher){
 }
 
 async function loadAll(){
-  const [lsR, netR, wkR, watR] = await Promise.allSettled([
+  const [lsR, netR, wkR, watR, liveR] = await Promise.allSettled([
     fetchJson("/data/live_state.json?_t=" + Date.now()),
     fetchJson("/api/network?_t=" + Date.now()),
     fetchJson("/api/workers?_t=" + Date.now()),
-    fetchJson("/api/watcher/status?_t=" + Date.now())
+    fetchJson("/api/watcher/status?_t=" + Date.now()),
+    fetchJson("/api/live?_t=" + Date.now())
   ]);
   const ls = lsR.status === "fulfilled" ? lsR.value : null;
   const net = netR.status === "fulfilled" ? (netR.value.data || netR.value) : null;
   const wk = wkR.status === "fulfilled" ? (wkR.value.data || wkR.value) : null;
   const wat = watR.status === "fulfilled" ? (watR.value.data || watR.value) : null;
-  render(ls, net, wk, wat);
+  const live = liveR.status === "fulfilled" ? (liveR.value.data || liveR.value) : null;
+  render(ls, net, wk, wat, live);
 }
 
 const WALLET = "cb57b88d24678c2091332971e3a38cca472dd8aac0cd";

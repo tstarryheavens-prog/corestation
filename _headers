@@ -1,0 +1,9 @@
+# CoreStation: 実測JSONとトップHTMLは常に再検証（ブラウザ/edgeの古いキャッシュを避ける）
+/data/live_state.json
+  Cache-Control: no-store
+/data/*.json
+  Cache-Control: no-cache, must-revalidate
+/
+  Cache-Control: no-cache, must-revalidate
+/index.html
+  Cache-Control: no-cache, must-revalidate
