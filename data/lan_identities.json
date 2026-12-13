@@ -1,8 +1,8 @@
 {
  "schema": "corestation-lan/1",
- "measuredAt": "2026-12-12T22:48:57.540093+00:00",
+ "measuredAt": "2026-12-13T04:58:07.300225+00:00",
  "subnet": "192.168.2.0/24",
- "aliveCount": 50,
+ "aliveCount": 52,
  "hosts": [
   {
    "ip": "192.168.2.1",
@@ -162,6 +162,14 @@
    "identitySource": null
   },
   {
+   "ip": "192.168.2.117",
+   "pingMs": null,
+   "openPorts": [],
+   "tailnet": null,
+   "identity": null,
+   "identitySource": null
+  },
+  {
    "ip": "192.168.2.12",
    "pingMs": null,
    "openPorts": [
@@ -181,14 +189,6 @@
    "sshBanner": "SSH-2.0-OpenSSH_for_Windows_9.5"
   },
   {
-   "ip": "192.168.2.120",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
-  },
-  {
    "ip": "192.168.2.122",
    "pingMs": null,
    "openPorts": [
@@ -197,6 +197,16 @@
    "tailnet": null,
    "identity": null,
    "identitySource": null
+  },
+  {
+   "ip": "192.168.2.124",
+   "pingMs": null,
+   "openPorts": [
+    80
+   ],
+   "tailnet": null,
+   "identity": "404 Not Found",
+   "identitySource": "http:80 title"
   },
   {
    "ip": "192.168.2.125",
@@ -209,7 +219,7 @@
    "identitySource": "http:80 title"
   },
   {
-   "ip": "192.168.2.126",
+   "ip": "192.168.2.133",
    "pingMs": null,
    "openPorts": [],
    "tailnet": null,
@@ -217,20 +227,7 @@
    "identitySource": null
   },
   {
-   "ip": "192.168.2.13",
-   "pingMs": null,
-   "openPorts": [
-    135,
-    139,
-    445,
-    3389
-   ],
-   "tailnet": null,
-   "identity": "Z690",
-   "identitySource": "rdp certificate CN"
-  },
-  {
-   "ip": "192.168.2.133",
+   "ip": "192.168.2.135",
    "pingMs": null,
    "openPorts": [],
    "tailnet": null,
@@ -252,11 +249,9 @@
    "identitySource": null
   },
   {
-   "ip": "192.168.2.137",
+   "ip": "192.168.2.138",
    "pingMs": null,
-   "openPorts": [
-    80
-   ],
+   "openPorts": [],
    "tailnet": null,
    "identity": null,
    "identitySource": null
@@ -297,6 +292,22 @@
   },
   {
    "ip": "192.168.2.141",
+   "pingMs": null,
+   "openPorts": [],
+   "tailnet": null,
+   "identity": null,
+   "identitySource": null
+  },
+  {
+   "ip": "192.168.2.142",
+   "pingMs": null,
+   "openPorts": [],
+   "tailnet": null,
+   "identity": null,
+   "identitySource": null
+  },
+  {
+   "ip": "192.168.2.143",
    "pingMs": null,
    "openPorts": [],
    "tailnet": null,
@@ -392,7 +403,7 @@
    "tailnet": null,
    "identity": "ATOMCam Hack Setup",
    "identitySource": "http:80 title",
-   "sshBanner": "SSH-2.0-OpenSSH_7.1"
+   "sshBanner": null
   },
   {
    "ip": "192.168.2.165",
