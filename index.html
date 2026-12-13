@@ -398,19 +398,21 @@ function render(ls, net, workersApi, watcher, live){
 }
 
 async function loadAll(){
-  const [lsR, netR, wkR, watR, liveR] = await Promise.allSettled([
+  const liveP = fetchJson("/api/live?_t=" + Date.now())
+    .then(v => v.data || v).catch(() => null);
+  const [lsR, netR, wkR, watR] = await Promise.allSettled([
     fetchJson("/data/live_state.json?_t=" + Date.now()),
     fetchJson("/api/network?_t=" + Date.now()),
     fetchJson("/api/workers?_t=" + Date.now()),
-    fetchJson("/api/watcher/status?_t=" + Date.now()),
-    fetchJson("/api/live?_t=" + Date.now())
+    fetchJson("/api/watcher/status?_t=" + Date.now())
   ]);
   const ls = lsR.status === "fulfilled" ? lsR.value : null;
   const net = netR.status === "fulfilled" ? (netR.value.data || netR.value) : null;
   const wk = wkR.status === "fulfilled" ? (wkR.value.data || wkR.value) : null;
   const wat = watR.status === "fulfilled" ? (watR.value.data || watR.value) : null;
-  const live = liveR.status === "fulfilled" ? (liveR.value.data || liveR.value) : null;
-  render(ls, net, wk, wat, live);
+  render(ls, net, wk, wat, null);
+  const live = await liveP;
+  if(live) render(ls, net, wk, wat, live);
 }
 
 const WALLET = "cb57b88d24678c2091332971e3a38cca472dd8aac0cd";
