@@ -28,7 +28,12 @@ function jst(ms) {
 
 async function computeLive() {
   const netP = fetchJson("https://blockindex.net/api/v2", 8000).catch(() => null);
-  const first = await fetchJson(`https://blockindex.net/api/v2/address/${WALLET}?details=txs&pageSize=100&page=1`, 10000);
+  let first;
+  try {
+    first = await fetchJson(`https://blockindex.net/api/v2/address/${WALLET}?details=txs&pageSize=100&page=1`, 10000);
+  } catch (e) {
+    first = await fetchJson(`https://blockindex.net/api/v2/address/${WALLET}?details=txs&pageSize=100&page=1`, 10000);
+  }
   const net = await netP;
 
   const balance = first && first.balance != null && isFinite(Number(first.balance))
