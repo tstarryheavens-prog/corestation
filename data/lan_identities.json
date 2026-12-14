@@ -1,8 +1,8 @@
 {
  "schema": "corestation-lan/1",
- "measuredAt": "2026-12-13T23:30:49.344544+00:00",
+ "measuredAt": "2026-12-14T05:40:18.700642+00:00",
  "subnet": "192.168.2.0/24",
- "aliveCount": 51,
+ "aliveCount": 48,
  "hosts": [
   {
    "ip": "192.168.2.1",
@@ -114,14 +114,6 @@
    "identitySource": null
   },
   {
-   "ip": "192.168.2.108",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
-  },
-  {
    "ip": "192.168.2.111",
    "pingMs": null,
    "openPorts": [
@@ -190,7 +182,7 @@
    ],
    "tailnet": {
     "tailnetName": "z790",
-    "source": "tailscale ping via endpoint"
+    "source": "tailscale status direct endpoint"
    },
    "identity": "Z790",
    "identitySource": "rdp certificate CN",
@@ -218,14 +210,6 @@
   },
   {
    "ip": "192.168.2.126",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
-  },
-  {
-   "ip": "192.168.2.133",
    "pingMs": null,
    "openPorts": [],
    "tailnet": null,
@@ -274,10 +258,7 @@
     445,
     3389
    ],
-   "tailnet": {
-    "tailnetName": "x600",
-    "source": "tailscale ping via endpoint"
-   },
+   "tailnet": null,
    "identity": "X600",
    "identitySource": "rdp certificate CN",
    "sshBanner": "SSH-2.0-OpenSSH_for_Windows_9.5"
@@ -291,19 +272,19 @@
    "identitySource": null
   },
   {
-   "ip": "192.168.2.141",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
-  },
-  {
    "ip": "192.168.2.146",
    "pingMs": null,
    "openPorts": [
     80
    ],
+   "tailnet": null,
+   "identity": null,
+   "identitySource": null
+  },
+  {
+   "ip": "192.168.2.149",
+   "pingMs": null,
+   "openPorts": [],
    "tailnet": null,
    "identity": null,
    "identitySource": null
@@ -399,14 +380,6 @@
    "identity": "ATOMCam Hack Setup",
    "identitySource": "http:80 title",
    "sshBanner": "SSH-2.0-OpenSSH_7.1"
-  },
-  {
-   "ip": "192.168.2.165",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
   },
   {
    "ip": "192.168.2.167",
