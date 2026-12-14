@@ -1,8 +1,8 @@
 {
  "schema": "corestation-lan/1",
- "measuredAt": "2026-12-14T05:40:18.700642+00:00",
+ "measuredAt": "2026-12-14T11:49:31.049450+00:00",
  "subnet": "192.168.2.0/24",
- "aliveCount": 48,
+ "aliveCount": 54,
  "hosts": [
   {
    "ip": "192.168.2.1",
@@ -114,18 +114,12 @@
    "identitySource": null
   },
   {
-   "ip": "192.168.2.111",
+   "ip": "192.168.2.108",
    "pingMs": null,
-   "openPorts": [
-    22,
-    139,
-    445,
-    631
-   ],
+   "openPorts": [],
    "tailnet": null,
-   "identity": "Not Found - CUPS v2.3.3",
-   "identitySource": "http:631 title",
-   "sshBanner": "SSH-2.0-OpenSSH_9.8"
+   "identity": null,
+   "identitySource": null
   },
   {
    "ip": "192.168.2.112",
@@ -182,11 +176,19 @@
    ],
    "tailnet": {
     "tailnetName": "z790",
-    "source": "tailscale status direct endpoint"
+    "source": "tailscale ping via endpoint"
    },
    "identity": "Z790",
    "identitySource": "rdp certificate CN",
    "sshBanner": "SSH-2.0-OpenSSH_for_Windows_9.5"
+  },
+  {
+   "ip": "192.168.2.120",
+   "pingMs": null,
+   "openPorts": [],
+   "tailnet": null,
+   "identity": null,
+   "identitySource": null
   },
   {
    "ip": "192.168.2.122",
@@ -197,6 +199,16 @@
    "tailnet": null,
    "identity": null,
    "identitySource": null
+  },
+  {
+   "ip": "192.168.2.124",
+   "pingMs": null,
+   "openPorts": [
+    80
+   ],
+   "tailnet": null,
+   "identity": "404 Not Found",
+   "identitySource": "http:80 title"
   },
   {
    "ip": "192.168.2.125",
@@ -210,6 +222,27 @@
   },
   {
    "ip": "192.168.2.126",
+   "pingMs": null,
+   "openPorts": [],
+   "tailnet": null,
+   "identity": null,
+   "identitySource": null
+  },
+  {
+   "ip": "192.168.2.13",
+   "pingMs": null,
+   "openPorts": [
+    135,
+    139,
+    445,
+    3389
+   ],
+   "tailnet": null,
+   "identity": "Z690",
+   "identitySource": "rdp certificate CN"
+  },
+  {
+   "ip": "192.168.2.133",
    "pingMs": null,
    "openPorts": [],
    "tailnet": null,
@@ -258,7 +291,10 @@
     445,
     3389
    ],
-   "tailnet": null,
+   "tailnet": {
+    "tailnetName": "x600",
+    "source": "tailscale ping via endpoint"
+   },
    "identity": "X600",
    "identitySource": "rdp certificate CN",
    "sshBanner": "SSH-2.0-OpenSSH_for_Windows_9.5"
@@ -272,19 +308,35 @@
    "identitySource": null
   },
   {
-   "ip": "192.168.2.146",
+   "ip": "192.168.2.141",
    "pingMs": null,
-   "openPorts": [
-    80
-   ],
+   "openPorts": [],
    "tailnet": null,
    "identity": null,
    "identitySource": null
   },
   {
-   "ip": "192.168.2.149",
+   "ip": "192.168.2.142",
    "pingMs": null,
    "openPorts": [],
+   "tailnet": null,
+   "identity": null,
+   "identitySource": null
+  },
+  {
+   "ip": "192.168.2.143",
+   "pingMs": null,
+   "openPorts": [],
+   "tailnet": null,
+   "identity": null,
+   "identitySource": null
+  },
+  {
+   "ip": "192.168.2.146",
+   "pingMs": null,
+   "openPorts": [
+    80
+   ],
    "tailnet": null,
    "identity": null,
    "identitySource": null
@@ -314,14 +366,6 @@
    "identitySource": null
   },
   {
-   "ip": "192.168.2.153",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
-  },
-  {
    "ip": "192.168.2.154",
    "pingMs": null,
    "openPorts": [
@@ -339,10 +383,7 @@
     8080,
     9090
    ],
-   "tailnet": {
-    "tailnetName": "bc250-1",
-    "source": "tailscale ping via endpoint"
-   },
+   "tailnet": null,
    "identity": "SSH-2.0-OpenSSH_10.6",
    "identitySource": "ssh banner",
    "sshBanner": "SSH-2.0-OpenSSH_10.6"
@@ -380,6 +421,14 @@
    "identity": "ATOMCam Hack Setup",
    "identitySource": "http:80 title",
    "sshBanner": "SSH-2.0-OpenSSH_7.1"
+  },
+  {
+   "ip": "192.168.2.165",
+   "pingMs": null,
+   "openPorts": [],
+   "tailnet": null,
+   "identity": null,
+   "identitySource": null
   },
   {
    "ip": "192.168.2.167",
