@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-14T23:50:19.265614+00:00",
-  "generated_at_jst": "2026-12-15 08:50:19 JST",
+  "generated_at": "2026-12-15T00:06:18.989142+00:00",
+  "generated_at_jst": "2026-12-15 09:06:18 JST",
   "schema": "corestation-live/1",
   "chain": {
     "ok": true,
     "source": "https://blockindex.net/api/v2",
-    "measured_at": "2026-12-14T23:50:22.495695+00:00",
+    "measured_at": "2026-12-15T00:06:21.583694+00:00",
     "data": {
-      "blockHeight": 20090228,
-      "difficulty": "430336310",
-      "difficulty_display": "430.34 M",
-      "lastBlockTime": "2026-12-14T23:50:17.922241857Z",
+      "blockHeight": 20090356,
+      "difficulty": "428857161",
+      "difficulty_display": "428.86 M",
+      "lastBlockTime": "2026-12-15T00:06:09.949457493Z",
       "inSync": true,
       "coin": "Core Coin",
       "backendVersion": "Gocore/v2.2.2-a091fe2d-20260116/linux-amd64/go1.25.6",
@@ -21,10 +21,10 @@
       "txWindowOldestAtJst": "2026-11-03 20:12 JST",
       "earnedWindowLabel": "ローリング実測 (24h/7d/30d, epoch 基準)",
       "payoutIntervalMeasuredH": 4.0,
-      "payoutGapNowH": 0.28,
+      "payoutGapNowH": 0.55,
       "payoutGapExceedsCadence": false,
       "lastPayoutAtJst": "2026-12-15 08:33 JST",
-      "lastPayoutAgeMin": 17,
+      "lastPayoutAgeMin": 33,
       "earnedXcb24h": 15.9142,
       "earnedXcb7d": 78.4389,
       "earnedXcb30d": 403.0672,
@@ -32,21 +32,21 @@
       "blocksFoundPerDay7dEstimate": 6.791,
       "addressFetchError": null,
       "circulatingSupplyRaw": null,
-      "bestBlockHash": "0xbef9de9cdb03de2c2fe8b3f39f6473e104a999b2cca57cadef72c6739534855c",
+      "bestBlockHash": "0xfa424022251050eb820b0f489e7b038c88fd6909c16fbe21a0b1b43ffdcc3b68",
       "freshness": {
-        "lastBlockAgeSeconds": 4,
-        "lastBlockAgeLabel": "4秒前",
-        "ownTxMeasuredAgoMinutes": 17.1,
-        "ownTxMeasuredAgoLabel": "17分前",
-        "blockIntervalMeasuredAgoMinutes": 17.1,
-        "blockIntervalMeasuredAgoLabel": "17分前"
+        "lastBlockAgeSeconds": 11,
+        "lastBlockAgeLabel": "11秒前",
+        "ownTxMeasuredAgoMinutes": 33.1,
+        "ownTxMeasuredAgoLabel": "33分前",
+        "blockIntervalMeasuredAgoMinutes": 33.1,
+        "blockIntervalMeasuredAgoLabel": "33分前"
       }
     }
   },
   "pool": {
     "ok": false,
     "source": "https://api.catchthatrabbit.com/api/v2",
-    "measured_at": "2026-12-14T23:50:26.536305+00:00",
+    "measured_at": "2026-12-15T00:06:26.332585+00:00",
     "reason": "プール API が応答しない（522/404・TLS 証明期限切れの実測）",
     "attempts": [
       {
@@ -70,7 +70,7 @@
   "db": {
     "ok": true,
     "source": "/home/miner/apps/CoreGeeksEXp/data/wallet.db",
-    "measured_at": "2026-12-14T23:50:19.293808+00:00",
+    "measured_at": "2026-12-15T00:06:19.014675+00:00",
     "data": {
       "dbPath": "/volume1/Docker/CoreGeeksEXp/data/wallet.db",
       "fileSizeBytes": 11120640,
@@ -199,7 +199,7 @@
   "content": {
     "ok": true,
     "source": "articles/, hub/output/, hub/config/last_seen_*.json, data/local_articles.js",
-    "measured_at": "2026-12-14T23:50:19.310987+00:00",
+    "measured_at": "2026-12-15T00:06:19.042487+00:00",
     "data": {
       "articlesDirCount": 117,
       "articlesNewest": [
@@ -311,13 +311,13 @@
           "mtimeJst": "2026-12-12 15:14 JST"
         }
       ],
-      "gitLastCommit": "f57f60f 2026-12-15 08:34 chore(live): dashboard 実測スナップショット a1a9d3d00f29"
+      "gitLastCommit": "fbb2b28 2026-12-15 08:50 chore(live): dashboard 実測スナップショット 7dbdb048f3b8"
     }
   },
   "watcher": {
     "ok": true,
     "source": "hub/config/last_seen_*.json + hub/output mtime + NAS crontab (if readable)",
-    "measured_at": "2026-12-14T23:50:19.292048+00:00",
+    "measured_at": "2026-12-15T00:06:19.013951+00:00",
     "data": {
       "lastHubOutputAtJst": "2026-12-15 01:06 JST",
       "crontabEntriesVisibleToCollector": [],
@@ -327,7 +327,7 @@
   "machines": {
     "ok": true,
     "source": "local proc + inference HTTP probes + NAS HUD + tailnet + machine_metrics/*.json",
-    "measured_at": "2026-12-14T23:50:22.335799+00:00",
+    "measured_at": "2026-12-15T00:07:39.664991+00:00",
     "data": {
       "nodes": [
         {
@@ -337,17 +337,17 @@
             "hostname": "Z790-AL",
             "os": "Linux 7.0.0-44-generic",
             "cpuLogical": 32,
-            "measured_at": "2026-12-14T23:50:19.292196+00:00",
+            "measured_at": "2026-12-15T00:06:19.016332+00:00",
             "loadAvg": [
-              2.68,
-              2.69,
-              2.9
+              2.7,
+              2.9,
+              2.88
             ],
             "ramBytes": 84103749632,
-            "ramUsedBytes": 30461661184,
-            "ramFreeBytes": 53642088448,
-            "uptimeSeconds": 85569,
-            "diskFreeBytes": 7093555200,
+            "ramUsedBytes": 29723385856,
+            "ramFreeBytes": 54380363776,
+            "uptimeSeconds": 86528,
+            "diskFreeBytes": 5510881280,
             "diskTotalBytes": 381172338688,
             "topProcesses": []
           },
@@ -357,7 +357,7 @@
           "id": "NAS (Asustor) HUD",
           "role": "運用 HUD / wallet.db ホスト",
           "kind": "nas",
-          "measured_at": "2026-12-14T23:50:20.811296+00:00",
+          "measured_at": "2026-12-15T00:06:20.542731+00:00",
           "online": false,
           "status": null,
           "error": "URLError: <urlopen error [Errno 111] Connection refused>",
@@ -367,7 +367,7 @@
           "id": "CoreStation NAS サーバー (8088)",
           "role": "server.py 常駐（巡回・data_sync・live_blocks ワーカー）",
           "kind": "nas_service",
-          "measured_at": "2026-12-14T23:50:22.314917+00:00",
+          "measured_at": "2026-12-15T00:06:22.050503+00:00",
           "online": false,
           "status": null,
           "error": "URLError: <urlopen error [Errno 111] Connection refused>",
@@ -378,14 +378,14 @@
           "id": "X600 (採掘リグ)",
           "role": "LAN 192.168.2.14 — TCP 到達性のみ実測（認証情報なし）",
           "kind": "rig",
-          "measured_at": "2026-12-14T23:50:22.335513+00:00",
+          "measured_at": "2026-12-15T00:07:39.664802+00:00",
           "identityStatus": "確定",
           "identityEvidence": "X600",
           "identitySource": "rdp certificate CN",
           "lanIP": "192.168.2.14",
           "lanScan": {
-            "measuredAt": "2026-12-14T17:58:53.828911+00:00",
-            "aliveCount": 48,
+            "measuredAt": "2026-12-15T00:07:39.638609+00:00",
+            "aliveCount": 51,
             "error": null
           },
           "windowsCandidates": [
@@ -434,11 +434,11 @@
             3389,
             22
           ],
-          "latencyMs": 0.5,
+          "latencyMs": 0.6,
           "tailnetWindowsPeers": [],
           "mac": "9C-6B-00-65-F8-61",
           "wolReady": true,
-          "hashrate": 15470.0,
+          "hashrate": 15730.0,
           "temperature": null,
           "power": null,
           "poolWorkers": [
@@ -455,7 +455,7 @@
             "os": "windows",
             "lastSeen": "0001-01-01T00:00:00Z",
             "dnsName": "x600.tail8fffd8.ts.net.",
-            "pingMs": 3.0,
+            "pingMs": null,
             "sshPortOpen": true
           },
           "tailnetError": null,
@@ -463,7 +463,7 @@
           "note": "身元実測: X600 (取得元: rdp certificate CN) / tailnet=None",
           "minerProcessCount": 0,
           "minerWorkerNames": [],
-          "rigMeasuredAt": "2026-12-14T23:50:02.335Z",
+          "rigMeasuredAt": "2026-12-15T00:05:02.395Z",
           "rigSource": "worker_reporter.ps1 (read-only: CIM + nvidia-smi + WMI + logs + TCP + NetAdapter)",
           "rigLanIps": [
             "169.254.50.3",
@@ -487,21 +487,21 @@
             "WMI thermal zone が無い/読めない（CPU 温度 null。正確に測るなら HWiNFO/LibreHardwareMonitor 側が必要）"
           ],
           "computerName": "X600",
-          "uptimeHours": 56.33,
+          "uptimeHours": 56.58,
           "cpuName": "AMD Ryzen 9 7950X 16-Core Processor",
           "cpuLoadPercent": 100,
           "cpuCores": 16,
           "lanIdentityVerified": true,
           "lanIdentitySource": "worker_reporter が報告した IPv4 ['169.254.50.3', '169.254.2.214', '100.123.199.109', '192.168.2.14', '192.168.64.1'] に 192.168.2.14 が含まれる（リグ側実測）",
           "macSource": "worker_reporter (Get-NetAdapter) 実測 — NIC イーサネット（候補: 9C-6B-00-65-F8-61, 00-15-5D-CA-98-C2, FC-70-2E-88-58-CB, FC-70-2E-88-58-CC）",
-          "miningState": "採掘中（ハッシュレート実測 15470 H/s・WSL coreminer ログ実測）"
+          "miningState": "採掘中（ハッシュレート実測 15730 H/s・WSL coreminer ログ実測）"
         }
       ],
       "rigReporters": [
         {
           "worker": "7950X",
           "pool": "sg.catchthatrabbit.com",
-          "hashrateHs": 15470.0,
+          "hashrateHs": 15730.0,
           "threads": null,
           "temperatureC": null,
           "powerW": null,
@@ -509,16 +509,16 @@
           "online": true,
           "statusDesc": "実測報告中",
           "source": "worker_reporter",
-          "acceptedShares": 172.0,
+          "acceptedShares": 185.0,
           "schema": "corestation-rig/1",
           "host": "7950X",
-          "measured_at": "2026-12-14T23:50:19.206037+00:00"
+          "measured_at": "2026-12-15T00:06:18.927056+00:00"
         },
         {
           "schema": "corestation-rig/1",
           "machine_id": "X600",
           "computer_name": "X600",
-          "measured_at": "2026-12-14T23:50:02.335Z",
+          "measured_at": "2026-12-15T00:05:02.395Z",
           "source": "worker_reporter.ps1 (read-only: CIM + nvidia-smi + WMI + logs + TCP + NetAdapter)",
           "miners": [],
           "minerCount": 0,
@@ -633,14 +633,14 @@
             "9C-6B-00-65-F8-61",
             "00-15-5D-CA-98-C2"
           ],
-          "uptimeHours": 56.33,
+          "uptimeHours": 56.58,
           "unavailable_reason": [
             "マイナープロセスが見つからない（採掘が走っていない or 別名で実行中）",
             "ログから H/s を見つけられない（null のまま）",
             "WMI thermal zone が無い/読めない（CPU 温度 null。正確に測るなら HWiNFO/LibreHardwareMonitor 側が必要）"
           ],
           "remoteEncoding": "utf-8-sig",
-          "pulledAt": "2026-12-14T23:50:18.640401+00:00",
+          "pulledAt": "2026-12-15T00:06:18.363927+00:00",
           "pulledVia": "OpenSSH over 192.168.2.14 (kazukimacbook-air -> X600)",
           "pulledSource": "C:/corestation/corestation_metrics.json"
         }
@@ -670,14 +670,14 @@
           "lan": "192.168.2.14",
           "status": "X600（リグ報告で身元実測）",
           "verifiedByRigReport": true,
-          "miningOnX600": "採掘中（ハッシュレート実測 15470 H/s・WSL coreminer ログ実測）",
+          "miningOnX600": "採掘中（ハッシュレート実測 15730 H/s・WSL coreminer ログ実測）",
           "source": "wallet.db workers 実測（worker 7950X @ as.catchthatrabbit.com / status 0 / 0 H/s / 2026-11-07 22:00:49）。どの物理 PC かの対応は実測で確定できていない。2026-11-08 の「192.168.2.13 = X600」申告は 2026-11-09 に本人が取り下げ（192.168.2.13 = RDP 証明書 CN 実測で Z690、192.168.2.11 = tailscale direct endpoint 実測で z790-al） + worker_reporter が 192.168.2.14 を自マシンの IPv4 として報告（実測で確定） + X600 のリグ報告で CPU 名 = AMD Ryzen 9 7950X 16-Core Processor を実測（プール worker 名 7950X と同名）"
         }
       },
       "lanIdentities": {
-        "measuredAt": "2026-12-14T17:58:53.828911+00:00",
+        "measuredAt": "2026-12-15T00:07:39.638609+00:00",
         "subnet": "192.168.2.0/24",
-        "aliveCount": 48,
+        "aliveCount": 51,
         "hosts": [
           {
             "ip": "192.168.2.1",
@@ -774,6 +774,15 @@
             "tailnetName": null
           },
           {
+            "ip": "192.168.2.106",
+            "pingMs": null,
+            "openPorts": [],
+            "identity": null,
+            "identitySource": null,
+            "sshBanner": null,
+            "tailnetName": null
+          },
+          {
             "ip": "192.168.2.107",
             "pingMs": null,
             "openPorts": [],
@@ -835,6 +844,15 @@
             "tailnetName": null
           },
           {
+            "ip": "192.168.2.117",
+            "pingMs": null,
+            "openPorts": [],
+            "identity": null,
+            "identitySource": null,
+            "sshBanner": null,
+            "tailnetName": null
+          },
+          {
             "ip": "192.168.2.12",
             "pingMs": null,
             "openPorts": [
@@ -851,6 +869,15 @@
             "tailnetName": "z790"
           },
           {
+            "ip": "192.168.2.120",
+            "pingMs": null,
+            "openPorts": [],
+            "identity": null,
+            "identitySource": null,
+            "sshBanner": null,
+            "tailnetName": null
+          },
+          {
             "ip": "192.168.2.122",
             "pingMs": null,
             "openPorts": [
@@ -858,17 +885,6 @@
             ],
             "identity": null,
             "identitySource": null,
-            "sshBanner": null,
-            "tailnetName": null
-          },
-          {
-            "ip": "192.168.2.124",
-            "pingMs": null,
-            "openPorts": [
-              80
-            ],
-            "identity": "404 Not Found",
-            "identitySource": "http:80 title",
             "sshBanner": null,
             "tailnetName": null
           },
@@ -981,15 +997,6 @@
             "tailnetName": null
           },
           {
-            "ip": "192.168.2.149",
-            "pingMs": null,
-            "openPorts": [],
-            "identity": null,
-            "identitySource": null,
-            "sshBanner": null,
-            "tailnetName": null
-          },
-          {
             "ip": "192.168.2.150",
             "pingMs": null,
             "openPorts": [],
@@ -1047,6 +1054,19 @@
             "identity": null,
             "identitySource": null,
             "sshBanner": null,
+            "tailnetName": null
+          },
+          {
+            "ip": "192.168.2.158",
+            "pingMs": null,
+            "openPorts": [
+              22,
+              80,
+              8080
+            ],
+            "identity": "ATOMCam Hack Setup",
+            "identitySource": "http:80 title",
+            "sshBanner": "SSH-2.0-OpenSSH_7.1",
             "tailnetName": null
           },
           {
@@ -1161,6 +1181,17 @@
             "tailnetName": null
           },
           {
+            "ip": "192.168.2.250",
+            "pingMs": null,
+            "openPorts": [
+              80
+            ],
+            "identity": "ZX310S-4T2XT",
+            "identitySource": "http:80 title",
+            "sshBanner": null,
+            "tailnetName": null
+          },
+          {
             "ip": "192.168.2.3",
             "pingMs": null,
             "openPorts": [
@@ -1214,19 +1245,19 @@
   },
   "tls": {
     "note": "unverified(requested)",
-    "measured_at": "2026-12-14T23:50:26.540777+00:00"
+    "measured_at": "2026-12-15T00:07:39.669548+00:00"
   },
   "staleness": {
     "articles_newest_age_days": null,
-    "archive_newest_date_age_days": 0.99,
-    "watcher_last_run_age_days": 0.15,
+    "archive_newest_date_age_days": 1.01,
+    "watcher_last_run_age_days": 0.17,
     "db_last_sync_age_days": null,
     "db_file_age_days": null,
-    "last_payout_age_minutes": 17
+    "last_payout_age_minutes": 33
   },
   "deployGate": {
     "minIntervalMin": 15,
     "deployFlag": true
   },
-  "signature": "7dbdb048f3b8948c"
+  "signature": "c046da3f293fae46"
 }
