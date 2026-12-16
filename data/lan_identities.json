@@ -1,8 +1,8 @@
 {
  "schema": "corestation-lan/1",
- "measuredAt": "2026-12-15T18:39:35.641286+00:00",
+ "measuredAt": "2026-12-16T06:57:33.371421+00:00",
  "subnet": "192.168.2.0/24",
- "aliveCount": 50,
+ "aliveCount": 54,
  "hosts": [
   {
    "ip": "192.168.2.1",
@@ -162,6 +162,14 @@
    "identitySource": null
   },
   {
+   "ip": "192.168.2.117",
+   "pingMs": null,
+   "openPorts": [],
+   "tailnet": null,
+   "identity": null,
+   "identitySource": null
+  },
+  {
    "ip": "192.168.2.12",
    "pingMs": null,
    "openPorts": [
@@ -191,6 +199,16 @@
    "identitySource": null
   },
   {
+   "ip": "192.168.2.124",
+   "pingMs": null,
+   "openPorts": [
+    80
+   ],
+   "tailnet": null,
+   "identity": "404 Not Found",
+   "identitySource": "http:80 title"
+  },
+  {
    "ip": "192.168.2.125",
    "pingMs": null,
    "openPorts": [
@@ -207,6 +225,19 @@
    "tailnet": null,
    "identity": null,
    "identitySource": null
+  },
+  {
+   "ip": "192.168.2.13",
+   "pingMs": null,
+   "openPorts": [
+    135,
+    139,
+    445,
+    3389
+   ],
+   "tailnet": null,
+   "identity": "Z690",
+   "identitySource": "rdp certificate CN"
   },
   {
    "ip": "192.168.2.133",
@@ -258,7 +289,10 @@
     445,
     3389
    ],
-   "tailnet": null,
+   "tailnet": {
+    "tailnetName": "x600",
+    "source": "tailscale ping via endpoint"
+   },
    "identity": "X600",
    "identitySource": "rdp certificate CN",
    "sshBanner": "SSH-2.0-OpenSSH_for_Windows_9.5"
@@ -331,7 +365,10 @@
     8080,
     9090
    ],
-   "tailnet": null,
+   "tailnet": {
+    "tailnetName": "bc250-1",
+    "source": "tailscale ping via endpoint"
+   },
    "identity": "SSH-2.0-OpenSSH_10.6",
    "identitySource": "ssh banner",
    "sshBanner": "SSH-2.0-OpenSSH_10.6"
@@ -368,7 +405,7 @@
    "tailnet": null,
    "identity": "ATOMCam Hack Setup",
    "identitySource": "http:80 title",
-   "sshBanner": "SSH-2.0-OpenSSH_7.1"
+   "sshBanner": null
   },
   {
    "ip": "192.168.2.165",
@@ -438,6 +475,20 @@
    "sshBanner": "SSH-2.0-OpenSSH_10.6"
   },
   {
+   "ip": "192.168.2.178",
+   "pingMs": null,
+   "openPorts": [
+    22,
+    139,
+    445,
+    631
+   ],
+   "tailnet": null,
+   "identity": "Not Found - CUPS v2.4.7",
+   "identitySource": "http:631 title",
+   "sshBanner": "SSH-2.0-OpenSSH_10.6"
+  },
+  {
    "ip": "192.168.2.188",
    "pingMs": null,
    "openPorts": [
@@ -465,9 +516,9 @@
     "tailnetName": "kazukinomacbook-pro",
     "source": "tailscale status direct endpoint"
    },
-   "identity": "SSH-2.0-OpenSSH_10.5",
+   "identity": "SSH-2.0-OpenSSH_10.6",
    "identitySource": "ssh banner",
-   "sshBanner": "SSH-2.0-OpenSSH_10.5"
+   "sshBanner": "SSH-2.0-OpenSSH_10.6"
   },
   {
    "ip": "192.168.2.22",
