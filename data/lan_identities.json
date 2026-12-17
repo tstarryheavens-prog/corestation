@@ -1,8 +1,8 @@
 {
  "schema": "corestation-lan/1",
- "measuredAt": "2026-12-16T19:15:34.303696+00:00",
+ "measuredAt": "2026-12-17T01:24:37.086883+00:00",
  "subnet": "192.168.2.0/24",
- "aliveCount": 54,
+ "aliveCount": 52,
  "hosts": [
   {
    "ip": "192.168.2.1",
@@ -93,17 +93,6 @@
    "identity": "Not Found - CUPS v2.3.3",
    "identitySource": "http:631 title",
    "sshBanner": "SSH-2.0-OpenSSH_9.8"
-  },
-  {
-   "ip": "192.168.2.106",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": {
-    "tailnetName": "iphone182",
-    "source": "tailscale ping via endpoint"
-   },
-   "identity": null,
-   "identitySource": null
   },
   {
    "ip": "192.168.2.107",
@@ -422,14 +411,6 @@
    "identity": "ATOMCam Hack Setup",
    "identitySource": "http:80 title",
    "sshBanner": "SSH-2.0-OpenSSH_7.1"
-  },
-  {
-   "ip": "192.168.2.165",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
   },
   {
    "ip": "192.168.2.167",
