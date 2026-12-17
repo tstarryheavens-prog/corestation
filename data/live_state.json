@@ -1344,5 +1344,11 @@
     "minIntervalMin": 15,
     "deployFlag": true
   },
-  "signature": "9d746859d458dd48"
+  "signature": "9d746859d458dd48",
+  "deploy": {
+    "pushed": true,
+    "commitMessage": "chore(live): dashboard 実測スナップショット 9d746859d458",
+    "signature": "9d746859d458dd48",
+    "at": "2026-12-17T11:33:24.749217+00:00"
+  }
 }
