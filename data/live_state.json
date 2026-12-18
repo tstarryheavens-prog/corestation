@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-18T23:19:08.776705+00:00",
-  "generated_at_jst": "2026-12-19 08:19:08 JST",
+  "generated_at": "2026-12-18T23:35:15.331150+00:00",
+  "generated_at_jst": "2026-12-19 08:35:15 JST",
   "schema": "corestation-live/1",
   "chain": {
     "ok": true,
     "source": "https://blockindex.net/api/v2",
-    "measured_at": "2026-12-18T23:19:12.698757+00:00",
+    "measured_at": "2026-12-18T23:35:18.564231+00:00",
     "data": {
-      "blockHeight": 20137632,
-      "difficulty": "395970554",
-      "difficulty_display": "395.97 M",
-      "lastBlockTime": "2026-12-18T23:19:08.448576013Z",
+      "blockHeight": 20137766,
+      "difficulty": "395184820",
+      "difficulty_display": "395.18 M",
+      "lastBlockTime": "2026-12-18T23:35:07.566215725Z",
       "inSync": true,
       "coin": "Core Coin",
       "backendVersion": "Gocore/v2.2.2-a091fe2d-20260116/linux-amd64/go1.25.6",
@@ -21,32 +21,32 @@
       "txWindowOldestAtJst": "2026-11-10 11:49 JST",
       "earnedWindowLabel": "ローリング実測 (24h/7d/30d, epoch 基準)",
       "payoutIntervalMeasuredH": 4.0,
-      "payoutGapNowH": 3.68,
+      "payoutGapNowH": 3.94,
       "payoutGapExceedsCadence": false,
       "lastPayoutAtJst": "2026-12-19 04:38 JST",
-      "lastPayoutAgeMin": 220,
+      "lastPayoutAgeMin": 236,
       "earnedXcb24h": 16.6077,
       "earnedXcb7d": 91.1555,
-      "earnedXcb30d": 436.9356,
+      "earnedXcb30d": 435.2144,
       "blocksFound24hEstimate": 10.065,
       "blocksFoundPerDay7dEstimate": 7.892,
       "addressFetchError": null,
       "circulatingSupplyRaw": null,
-      "bestBlockHash": "0x4b41742e80ac12c46e96f53e3c05276a77ebd3f46bf150d854a3d02ff28df416",
+      "bestBlockHash": "0x2069c403fb6b51f21d05fec74285dd8176e6739774c8ddf5f28a635b7d61d8c3",
       "freshness": {
-        "lastBlockAgeSeconds": 4,
-        "lastBlockAgeLabel": "4秒前",
-        "ownTxMeasuredAgoMinutes": 220.5,
-        "ownTxMeasuredAgoLabel": "3.7時間前",
-        "blockIntervalMeasuredAgoMinutes": 220.5,
-        "blockIntervalMeasuredAgoLabel": "3.7時間前"
+        "lastBlockAgeSeconds": 10,
+        "lastBlockAgeLabel": "10秒前",
+        "ownTxMeasuredAgoMinutes": 236.6,
+        "ownTxMeasuredAgoLabel": "3.9時間前",
+        "blockIntervalMeasuredAgoMinutes": 236.6,
+        "blockIntervalMeasuredAgoLabel": "3.9時間前"
       }
     }
   },
   "pool": {
     "ok": false,
     "source": "https://api.catchthatrabbit.com/api/v2",
-    "measured_at": "2026-12-18T23:19:16.110710+00:00",
+    "measured_at": "2026-12-18T23:35:22.673455+00:00",
     "reason": "プール API が応答しない（522/404・TLS 証明期限切れの実測）",
     "attempts": [
       {
@@ -70,7 +70,7 @@
   "db": {
     "ok": true,
     "source": "/home/miner/apps/CoreGeeksEXp/data/wallet.db",
-    "measured_at": "2026-12-18T23:19:08.783582+00:00",
+    "measured_at": "2026-12-18T23:35:15.355378+00:00",
     "data": {
       "dbPath": "/volume1/Docker/CoreGeeksEXp/data/wallet.db",
       "fileSizeBytes": 11128832,
@@ -199,7 +199,7 @@
   "content": {
     "ok": true,
     "source": "articles/, hub/output/, hub/config/last_seen_*.json, data/local_articles.js",
-    "measured_at": "2026-12-18T23:19:08.826351+00:00",
+    "measured_at": "2026-12-18T23:35:15.372760+00:00",
     "data": {
       "articlesDirCount": 121,
       "articlesNewest": [
@@ -311,13 +311,13 @@
           "mtimeJst": "2026-12-12 19:20 JST"
         }
       ],
-      "gitLastCommit": "e60e7a0 2026-12-19 08:03 chore(live): dashboard 実測スナップショット 80b3816ab49b"
+      "gitLastCommit": "0c9e386 2026-12-19 08:19 chore(live): dashboard 実測スナップショット 05beb8c065bc"
     }
   },
   "watcher": {
     "ok": true,
     "source": "hub/config/last_seen_*.json + hub/output mtime + NAS crontab (if readable)",
-    "measured_at": "2026-12-18T23:19:08.783752+00:00",
+    "measured_at": "2026-12-18T23:35:15.341668+00:00",
     "data": {
       "lastHubOutputAtJst": "2026-12-17 12:39 JST",
       "crontabEntriesVisibleToCollector": [],
@@ -327,7 +327,7 @@
   "machines": {
     "ok": true,
     "source": "local proc + inference HTTP probes + NAS HUD + tailnet + machine_metrics/*.json",
-    "measured_at": "2026-12-18T23:19:11.883904+00:00",
+    "measured_at": "2026-12-18T23:35:27.404874+00:00",
     "data": {
       "nodes": [
         {
@@ -337,17 +337,17 @@
             "hostname": "Z790-AL",
             "os": "Linux 7.0.0-44-generic",
             "cpuLogical": 32,
-            "measured_at": "2026-12-18T23:19:08.788962+00:00",
+            "measured_at": "2026-12-18T23:35:15.357272+00:00",
             "loadAvg": [
-              0.74,
-              0.85,
-              0.92
+              0.8,
+              0.87,
+              0.9
             ],
             "ramBytes": 84103733248,
-            "ramUsedBytes": 52924575744,
-            "ramFreeBytes": 31179157504,
-            "uptimeSeconds": 331910,
-            "diskFreeBytes": 84602572800,
+            "ramUsedBytes": 52770959360,
+            "ramFreeBytes": 31332773888,
+            "uptimeSeconds": 332876,
+            "diskFreeBytes": 84603039744,
             "diskTotalBytes": 381172338688,
             "topProcesses": []
           },
@@ -357,7 +357,7 @@
           "id": "NAS (Asustor) HUD",
           "role": "運用 HUD / wallet.db ホスト",
           "kind": "nas",
-          "measured_at": "2026-12-18T23:19:10.326934+00:00",
+          "measured_at": "2026-12-18T23:35:16.879611+00:00",
           "online": false,
           "status": null,
           "error": "URLError: <urlopen error [Errno 111] Connection refused>",
@@ -367,7 +367,7 @@
           "id": "CoreStation NAS サーバー (8088)",
           "role": "server.py 常駐（巡回・data_sync・live_blocks ワーカー）",
           "kind": "nas_service",
-          "measured_at": "2026-12-18T23:19:11.836378+00:00",
+          "measured_at": "2026-12-18T23:35:18.391623+00:00",
           "online": false,
           "status": null,
           "error": "URLError: <urlopen error [Errno 111] Connection refused>",
@@ -378,7 +378,7 @@
           "id": "X600 (採掘リグ)",
           "role": "LAN 192.168.2.14 — TCP 到達性のみ実測（認証情報なし）",
           "kind": "rig",
-          "measured_at": "2026-12-18T23:19:11.882645+00:00",
+          "measured_at": "2026-12-18T23:35:27.404061+00:00",
           "identityStatus": "確定",
           "identityEvidence": "X600",
           "identitySource": "rdp certificate CN",
@@ -439,13 +439,9 @@
               ]
             }
           ],
-          "online": true,
-          "openPorts": [
-            445,
-            3389,
-            22
-          ],
-          "latencyMs": 1.0,
+          "online": false,
+          "openPorts": [],
+          "latencyMs": null,
           "tailnetWindowsPeers": [],
           "mac": "9C-6B-00-65-F8-61",
           "wolReady": true,
@@ -462,15 +458,13 @@
               "100.123.199.109",
               "fd7a:115c:a1e0::8936:c76e"
             ],
-            "online": true,
+            "online": false,
             "os": "windows",
-            "lastSeen": "0001-01-01T00:00:00Z",
-            "dnsName": "x600.tail8fffd8.ts.net.",
-            "pingMs": 1.0,
-            "sshPortOpen": true
+            "lastSeen": "2026-12-18T23:30:00.1Z",
+            "dnsName": "x600.tail8fffd8.ts.net."
           },
           "tailnetError": null,
-          "error": null,
+          "error": "192.168.2.14 の [445, 3389, 22] すべて応答なし（電源 OFF / サービス停止の可能性）",
           "note": "身元実測: X600 (取得元: rdp certificate CN) / tailnet=x600",
           "minerProcessCount": 0,
           "minerWorkerNames": [],
@@ -1246,19 +1240,19 @@
   },
   "tls": {
     "note": "unverified(requested)",
-    "measured_at": "2026-12-18T23:19:16.121779+00:00"
+    "measured_at": "2026-12-18T23:35:27.416203+00:00"
   },
   "staleness": {
     "articles_newest_age_days": null,
-    "archive_newest_date_age_days": 1.97,
-    "watcher_last_run_age_days": 0.15,
+    "archive_newest_date_age_days": 1.98,
+    "watcher_last_run_age_days": 0.16,
     "db_last_sync_age_days": null,
     "db_file_age_days": null,
-    "last_payout_age_minutes": 220
+    "last_payout_age_minutes": 236
   },
   "deployGate": {
     "minIntervalMin": 15,
     "deployFlag": true
   },
-  "signature": "05beb8c065bc66d9"
+  "signature": "28714092611587bf"
 }
