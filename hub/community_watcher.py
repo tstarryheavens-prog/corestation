@@ -22,6 +22,9 @@ import subprocess
 import argparse
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
+from llm_client import call_llm_text
 ROOT_DIR = os.path.dirname(BASE_DIR)
 CONFIG_DIR = os.path.join(BASE_DIR, "config")
 OUTPUT_DIR = os.path.join(BASE_DIR, "output")
@@ -88,7 +91,7 @@ TARGET_ARTICLE_CHARS = 13000       # 生成目標
 MIN_HEADINGS = 8                   # h2 見出しの本数下限（プロンプト側の義務）
 MAX_OUTPUT_TOKENS = 16000          # Gemini 2.5 Flash は 65536 出力可能
 GEMINI_TIMEOUT_SECONDS = 300       # 4000トークン時代は35s。16000トークンは長時間かかる
-MAX_CONTINUATION_ROUNDS = 4        # 追記ラウンドの上限
+MAX_CONTINUATION_ROUNDS = 6        # 追記ラウンドの上限（ローカルLLM分割生成対応）
 MAX_LONGFORM_ATTEMPTS = 6          # 未達記事の自動再試行は最大6回（超えたら人手レビュー対象として打ち切り）
 SHORTFALL_DIR = os.path.join(OUTPUT_DIR, "shortfall")
 os.makedirs(SHORTFALL_DIR, exist_ok=True)
@@ -167,51 +170,15 @@ def append_body_sections(body_html, extra_html):
 
 def call_gemini_text(prompt, max_output_tokens=MAX_OUTPUT_TOKENS, timeout=GEMINI_TIMEOUT_SECONDS,
                      temperature=0.7, label=""):
-    """gemini-4-hydrogen を呼んで本文テキストを返す。失敗時 None（キーはログに出さない）。"""
-    api_key = load_gemini_key()
-    if not api_key:
-        print("❌ GEMINI_API_KEY が見つかりません。", file=sys.stderr)
-        return None
-
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key={api_key}"
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": temperature,
-            "maxOutputTokens": max_output_tokens
-        }
-    }
-    req = urllib.request.Request(
-        endpoint,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST"
+    """Zero-Quota-First (KamiKaze -> ローカルGPU -> Gemini最終予備) で本文テキストを返す。"""
+    return call_llm_text(
+        prompt,
+        max_output_tokens=max_output_tokens,
+        timeout=timeout,
+        temperature=temperature,
+        label=label,
+        gemini_api_key=load_gemini_key() or "",
     )
-    ctx = get_ssl_context()
-    started = datetime.now()
-    try:
-        with urllib.request.urlopen(req, context=ctx, timeout=timeout) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-    except Exception as e:
-        print(f"⚠️ Gemini API呼び出しエラー{label}: {e}", file=sys.stderr)
-        return None
-
-    candidates = data.get("candidates") or []
-    if not candidates:
-        block = (data.get("promptFeedback") or {}).get("blockReason", "n/a")
-        print(f"⚠️ Gemini: 候補なし{label} (blockReason={block})", file=sys.stderr)
-        return None
-
-    parts = (candidates[0].get("content") or {}).get("parts") or []
-    text = "".join(p.get("text", "") for p in parts).strip()
-    usage = data.get("usageMetadata") or {}
-    elapsed = (datetime.now() - started).total_seconds()
-    print(f"🧠 Gemini応答{label}: 応答 {len(text)} 文字 / {elapsed:.1f}s "
-          f"(finishReason={candidates[0].get('finishReason')}, "
-          f"tokens={usage.get('candidatesTokenCount', '?')}/{usage.get('totalTokenCount', '?')})")
-    if not text:
-        return None
-    return text
 
 
 def pick_continuation_chapters(body_html, requested, round_no):
@@ -414,10 +381,7 @@ RICOLO_AUTHOR_BOX_HTML = """
 
 def _generate_community_digest_first_pass(vol_num):
     """Generate the first-pass community digest (title, slug, summary, body) using Gemini API."""
-    api_key = load_gemini_key()
-    if not api_key:
-        print("❌ GEMINI_API_KEY が見つかりません。", file=sys.stderr)
-        return None
+    # Zero-Quota-First: Geminiキー不在でもローカルLLMで執筆可能
 
     today_str = datetime.now().strftime("%Y年%m月%d日")
 
@@ -454,28 +418,18 @@ SUMMARY: Core Blockchain (XCB) の公式チャットやSNS、マイニングプ�
 </div>
 """
 
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key={api_key}"
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.7,
-            "maxOutputTokens": MAX_OUTPUT_TOKENS
-        }
-    }
-
-    req = urllib.request.Request(
-        endpoint,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST"
-    )
-    ctx = get_ssl_context()
     try:
-        print(f"🧠 Google Gemini API を呼び出して【コミュニティ定点観測 Vol.{vol_num}】を執筆中...")
-        with urllib.request.urlopen(req, context=ctx, timeout=GEMINI_TIMEOUT_SECONDS) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            candidate = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-
+        print(f"🧠 LLM (Zero-Quota-First) を呼び出して【コミュニティ定点観測 Vol.{vol_num}】を執筆中...")
+        candidate = call_gemini_text(
+            prompt,
+            max_output_tokens=MAX_OUTPUT_TOKENS,
+            timeout=GEMINI_TIMEOUT_SECONDS,
+            temperature=0.7,
+            label=" 初回執筆",
+        )
+        if not candidate:
+            return None
+        if True:
             meta_match = re.search(r'---META---(.*?)---BODY---(.*)', candidate, re.DOTALL)
             if meta_match:
                 meta_text = meta_match.group(1).strip()
@@ -837,6 +791,7 @@ def run_community_digest_pipeline(dry_run=None):
     def _persist_attempts():
         if dry_run:
             return
+        last_seen["last_checked"] = datetime.now().astimezone().isoformat(timespec="seconds")
         last_seen["longform_attempts"] = attempts
         save_last_seen(last_seen)
 
@@ -848,9 +803,8 @@ def run_community_digest_pipeline(dry_run=None):
     print(f"🔎 {attempt_key} の執筆を開始します（過去の試行 {prev_attempts} 回）")
     art = generate_community_digest(vol_num)
     if not art:
-        attempts[attempt_key] = prev_attempts + 1
         _persist_attempts()
-        print(f"🚫 公開スキップ(生成失敗): vol={vol_num} Gemini応答なし 試行回数={attempts[attempt_key]} "
+        print(f"🚫 公開スキップ(一時的生成失敗・試行回数カウントせず): vol={vol_num} LLM応答なし "
               f"vol_count未更新=次回再試行", file=sys.stderr)
         return False
 
@@ -928,6 +882,7 @@ def run_community_digest_pipeline(dry_run=None):
 
     # 5. Update state
     last_seen["last_published_date"] = today_str
+    last_seen["last_checked"] = datetime.now().astimezone().isoformat(timespec="seconds")
     last_seen["vol_count"] = vol_num
     attempts.pop(attempt_key, None)
     last_seen["longform_attempts"] = attempts

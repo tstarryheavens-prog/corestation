@@ -27,6 +27,9 @@ import argparse
 import xml.etree.ElementTree as ET
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
+from llm_client import call_llm_text
 ROOT_DIR = os.path.dirname(BASE_DIR)
 CONFIG_DIR = os.path.join(BASE_DIR, "config")
 OUTPUT_DIR = os.path.join(BASE_DIR, "output")
@@ -187,7 +190,7 @@ TARGET_ARTICLE_CHARS = 13000       # 生成目標
 MIN_HEADINGS = 8                   # h2 見出しの本数下限（プロンプト側の義務）
 MAX_OUTPUT_TOKENS = 16000          # Gemini 2.5 Flash は 65536 出力可能
 GEMINI_TIMEOUT_SECONDS = 300       # 4000トークン時代は35s。16000トークンは長時間かかる
-MAX_CONTINUATION_ROUNDS = 4        # 追記ラウンドの上限
+MAX_CONTINUATION_ROUNDS = 6        # 追記ラウンドの上限（ローカルLLM分割生成対応）
 MAX_LONGFORM_ATTEMPTS = 6          # 未達記事の自動再試行は最大6回（超えたら人手レビュー対象として打ち切り）
 SHORTFALL_DIR = os.path.join(OUTPUT_DIR, "shortfall")
 os.makedirs(SHORTFALL_DIR, exist_ok=True)
@@ -266,51 +269,15 @@ def append_body_sections(body_html, extra_html):
 
 def call_gemini_text(prompt, max_output_tokens=MAX_OUTPUT_TOKENS, timeout=GEMINI_TIMEOUT_SECONDS,
                      temperature=0.7, label=""):
-    """gemini-4-hydrogen を呼んで本文テキストを返す。失敗時 None（キーはログに出さない）。"""
-    api_key = load_gemini_key()
-    if not api_key:
-        print("❌ GEMINI_API_KEY が見つかりません。", file=sys.stderr)
-        return None
-
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key={api_key}"
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": temperature,
-            "maxOutputTokens": max_output_tokens
-        }
-    }
-    req = urllib.request.Request(
-        endpoint,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST"
+    """Zero-Quota-First (KamiKaze -> ローカルGPU -> Gemini最終予備) で本文テキストを返す。"""
+    return call_llm_text(
+        prompt,
+        max_output_tokens=max_output_tokens,
+        timeout=timeout,
+        temperature=temperature,
+        label=label,
+        gemini_api_key=load_gemini_key() or "",
     )
-    ctx = get_ssl_context()
-    started = datetime.now()
-    try:
-        with urllib.request.urlopen(req, context=ctx, timeout=timeout) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-    except Exception as e:
-        print(f"⚠️ Gemini API呼び出しエラー{label}: {e}", file=sys.stderr)
-        return None
-
-    candidates = data.get("candidates") or []
-    if not candidates:
-        block = (data.get("promptFeedback") or {}).get("blockReason", "n/a")
-        print(f"⚠️ Gemini: 候補なし{label} (blockReason={block})", file=sys.stderr)
-        return None
-
-    parts = (candidates[0].get("content") or {}).get("parts") or []
-    text = "".join(p.get("text", "") for p in parts).strip()
-    usage = data.get("usageMetadata") or {}
-    elapsed = (datetime.now() - started).total_seconds()
-    print(f"🧠 Gemini応答{label}: 応答 {len(text)} 文字 / {elapsed:.1f}s "
-          f"(finishReason={candidates[0].get('finishReason')}, "
-          f"tokens={usage.get('candidatesTokenCount', '?')}/{usage.get('totalTokenCount', '?')})")
-    if not text:
-        return None
-    return text
 
 
 def pick_continuation_chapters(body_html, requested, round_no):
@@ -498,9 +465,7 @@ RICOLO_AUTHOR_BOX_HTML = """
 
 def _generate_article_first_pass(raw_text, source_url, source_name):
     """初回パス（Gemini 1呼出し）で骨子を生成する。10,000字ゲートは generate_article_with_gemini が担当。"""
-    api_key = load_gemini_key()
-    if not api_key:
-        return None
+    # Zero-Quota-First: Geminiキー不在でもローカルLLMで執筆可能
 
     prompt = f"""あなたは自作PCとゲームが大好きな女性技術アナリスト兼ライター「リコロ（Ricolo）」です！
 Core Blockchain (XCB) の公式速報・最新アナウンスを深く読み解き、初心者やマイナー向けに要点を整理し、自作PCやゲームの比喩を交えながら明るく親しみやすい女子目線で解説記事を執筆してください。
@@ -538,28 +503,18 @@ SUMMARY: 100〜150文字程度の客観的かつ魅力的な記事要約
 </div>
 """
 
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key={api_key}"
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.7,
-            "maxOutputTokens": MAX_OUTPUT_TOKENS
-        }
-    }
-
-    req = urllib.request.Request(
-        endpoint,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST"
-    )
-    ctx = get_ssl_context()
     try:
-        print("🧠 Google Gemini API を呼び出して解説記事を執筆中...")
-        with urllib.request.urlopen(req, context=ctx, timeout=GEMINI_TIMEOUT_SECONDS) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            candidate = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-            
+        print("🧠 LLM (Zero-Quota-First) を呼び出して解説記事を執筆中...")
+        candidate = call_gemini_text(
+            prompt,
+            max_output_tokens=MAX_OUTPUT_TOKENS,
+            timeout=GEMINI_TIMEOUT_SECONDS,
+            temperature=0.7,
+            label=" 初回執筆",
+        )
+        if not candidate:
+            return None
+        if True:
             # Parse META and BODY
             meta_match = re.search(r'---META---(.*?)---BODY---(.*)', candidate, re.DOTALL)
             if meta_match:
@@ -949,7 +904,12 @@ def check_and_publish(sample_file=None):
 
     # 2. 公式アナウンス・SNSの巡回チェック
     last_seen = load_last_seen()
-    seen_ids = set(last_seen.get("seen_posts", []))
+    seen_list = list(last_seen.get("seen_posts", []))
+    seen_ids = set(seen_list)
+    def _mark_seen(pid):
+        if pid not in seen_ids:
+            seen_ids.add(pid)
+            seen_list.append(pid)
     attempts = dict(last_seen.get("longform_attempts") or {})  # 長文ゲート未達の試行回数
 
     all_updates = []
@@ -979,14 +939,14 @@ def check_and_publish(sample_file=None):
     if not seen_ids and all_updates:
         print(f"📦 初回起動を検知：過去ログ {len(all_updates)-1} 件を既読としてシード設定します。")
         for u in all_updates[:-1]:
-            seen_ids.add(u["id"])
+            _mark_seen(u["id"])
 
     new_posts = [u for u in all_updates if u["id"] not in seen_ids]
 
     if not new_posts:
         print("✅ 新着の公式更新はありませんでした。オンチェーン採掘データの差分があればデプロイします。")
-        last_seen["last_checked"] = datetime.now().isoformat()
-        last_seen["seen_posts"] = list(seen_ids)[-100:]
+        last_seen["last_checked"] = datetime.now().astimezone().isoformat(timespec="seconds")
+        last_seen["seen_posts"] = seen_list[-300:]
         last_seen["longform_attempts"] = {k: v for k, v in attempts.items() if k not in seen_ids}
         if DRY_RUN:
             print(f"🧪 [dry-run] 状態ファイルは書き換えません: {LAST_SEEN_FILE}")
@@ -1007,16 +967,21 @@ def check_and_publish(sample_file=None):
         if MAX_LONGFORM_ATTEMPTS and prev_attempts >= MAX_LONGFORM_ATTEMPTS:
             print(f"🚫 長文ゲート再試行上限({MAX_LONGFORM_ATTEMPTS}回)到達のため打ち切り: {post_key} "
                   f"(試行 {prev_attempts} 回) → 既読扱いでスキップ", file=sys.stderr)
-            seen_ids.add(post_key)
+            _mark_seen(post_key)
+            attempts.pop(post_key, None)
+            continue
+
+        existing_out = os.path.join(OUTPUT_DIR, f"chronicle_update_{post_key.replace('/', '_')}.html")
+        if not sample_file and os.path.exists(existing_out):
+            print(f"ℹ️ 既存出力ファイルありのため既読化スキップ: {post_key} ({existing_out})")
+            _mark_seen(post_key)
             attempts.pop(post_key, None)
             continue
 
         print(f"🔎 新着処理開始: {post_key} (過去の試行 {prev_attempts} 回)")
         art = generate_article_with_gemini(post["text"], post.get("url", ""), post.get("source", ""))
         if not art:
-            attempts[post_key] = prev_attempts + 1
-            print(f"🚫 公開スキップ(生成失敗): post_id={post_key} Gemini応答なし "
-                  f"試行={attempts[post_key]} seen未更新(次回再試行)", file=sys.stderr)
+            print(f"🚫 公開スキップ(一時的生成失敗・試行回数カウントせず): post_id={post_key} LLM応答なし seen未更新(次回再試行)", file=sys.stderr)
             continue
 
         title = art["title"]
@@ -1079,7 +1044,7 @@ def check_and_publish(sample_file=None):
             category_name="速報・公式アナウンス"
         )
 
-        seen_ids.add(post["id"])
+        _mark_seen(post["id"])
         attempts.pop(post_key, None)
         any_published = True
 
@@ -1097,8 +1062,8 @@ def check_and_publish(sample_file=None):
         except Exception as e:
             print(f"⚠️ SNS配信エラー (スキップ): {e}")
 
-    last_seen["seen_posts"] = list(seen_ids)[-100:]
-    last_seen["last_checked"] = datetime.now().isoformat()
+    last_seen["seen_posts"] = seen_list[-300:]
+    last_seen["last_checked"] = datetime.now().astimezone().isoformat(timespec="seconds")
     attempts = {k: v for k, v in attempts.items() if k not in seen_ids}
     last_seen["longform_attempts"] = attempts
     if DRY_RUN:
