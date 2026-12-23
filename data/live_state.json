@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-23T14:17:09.685064+00:00",
-  "generated_at_jst": "2026-12-23 23:17:09 JST",
+  "generated_at": "2026-12-23T14:33:08.636482+00:00",
+  "generated_at_jst": "2026-12-23 23:33:08 JST",
   "schema": "corestation-live/1",
   "chain": {
     "ok": true,
     "source": "https://blockindex.net/api/v2",
-    "measured_at": "2026-12-23T14:17:14.364159+00:00",
+    "measured_at": "2026-12-23T14:33:12.649292+00:00",
     "data": {
-      "blockHeight": 20194098,
-      "difficulty": "444417691",
-      "difficulty_display": "444.42 M",
-      "lastBlockTime": "2026-12-23T14:17:07.366853705Z",
+      "blockHeight": 20194242,
+      "difficulty": "447669744",
+      "difficulty_display": "447.67 M",
+      "lastBlockTime": "2026-12-23T14:33:08.504208135Z",
       "inSync": true,
       "coin": "Core Coin",
       "backendVersion": "Gocore/v2.2.2-a091fe2d-20260116/linux-amd64/go1.25.6",
@@ -21,10 +21,10 @@
       "txWindowOldestAtJst": "2026-11-16 04:28 JST",
       "earnedWindowLabel": "ローリング実測 (24h/7d/30d, epoch 基準)",
       "payoutIntervalMeasuredH": 4.0,
-      "payoutGapNowH": 2.54,
+      "payoutGapNowH": 2.8,
       "payoutGapExceedsCadence": false,
       "lastPayoutAtJst": "2026-12-23 20:44 JST",
-      "lastPayoutAgeMin": 152,
+      "lastPayoutAgeMin": 168,
       "earnedXcb24h": 15.0466,
       "earnedXcb7d": 114.9105,
       "earnedXcb30d": 447.3262,
@@ -32,21 +32,21 @@
       "blocksFoundPerDay7dEstimate": 9.949,
       "addressFetchError": null,
       "circulatingSupplyRaw": null,
-      "bestBlockHash": "0x3984cd22bfeb43962ce8f002e9791da03f685e2788c8c4ca787e524d9f83d893",
+      "bestBlockHash": "0x0ea019758b6778ca88268e15dabd0332031b5fb2020fc6fd62c7d9c7c7910fae",
       "freshness": {
-        "lastBlockAgeSeconds": 6,
-        "lastBlockAgeLabel": "6秒前",
-        "ownTxMeasuredAgoMinutes": 152.3,
-        "ownTxMeasuredAgoLabel": "2.5時間前",
-        "blockIntervalMeasuredAgoMinutes": 152.3,
-        "blockIntervalMeasuredAgoLabel": "2.5時間前"
+        "lastBlockAgeSeconds": 4,
+        "lastBlockAgeLabel": "4秒前",
+        "ownTxMeasuredAgoMinutes": 168.3,
+        "ownTxMeasuredAgoLabel": "2.8時間前",
+        "blockIntervalMeasuredAgoMinutes": 168.3,
+        "blockIntervalMeasuredAgoLabel": "2.8時間前"
       }
     }
   },
   "pool": {
     "ok": false,
     "source": "https://api.catchthatrabbit.com/api/v2",
-    "measured_at": "2026-12-23T14:17:16.990089+00:00",
+    "measured_at": "2026-12-23T14:33:15.905008+00:00",
     "reason": "プール API が応答しない（522/404・TLS 証明期限切れの実測）",
     "attempts": [
       {
@@ -70,7 +70,7 @@
   "db": {
     "ok": true,
     "source": "/home/miner/apps/CoreGeeksEXp/data/wallet.db",
-    "measured_at": "2026-12-23T14:17:09.728398+00:00",
+    "measured_at": "2026-12-23T14:33:08.673226+00:00",
     "data": {
       "dbPath": "/volume1/Docker/CoreGeeksEXp/data/wallet.db",
       "fileSizeBytes": 11141120,
@@ -199,10 +199,14 @@
   "content": {
     "ok": true,
     "source": "articles/, hub/output/, hub/config/last_seen_*.json, data/local_articles.js",
-    "measured_at": "2026-12-23T14:17:09.751302+00:00",
+    "measured_at": "2026-12-23T14:33:08.691286+00:00",
     "data": {
-      "articlesDirCount": 123,
+      "articlesDirCount": 124,
       "articlesNewest": [
+        {
+          "file": "articles/community-voice-roundup-vol28.html",
+          "mtimeJst": "2026-12-23 23:27 JST"
+        },
         {
           "file": "articles/core-blockchain-update-ricolo-analysis.html",
           "mtimeJst": "2026-12-23 23:16 JST"
@@ -222,13 +226,13 @@
         {
           "file": "articles/core-blockchain-product-launch-plan-noise-soon.html",
           "mtimeJst": "2026-12-16 08:20 JST"
-        },
-        {
-          "file": "articles/core-minute-coreport-creator-support.html",
-          "mtimeJst": "2026-12-15 20:18 JST"
         }
       ],
       "hubOutputNewest": [
+        {
+          "file": "hub/output/community-voice-roundup-vol28.html",
+          "mtimeJst": "2026-12-23 23:27 JST"
+        },
         {
           "file": "hub/output/chronicle_update_codetechcc_1668.html",
           "mtimeJst": "2026-12-23 23:16 JST"
@@ -248,15 +252,16 @@
         {
           "file": "hub/output/chronicle_update_codetechcc_1653.html",
           "mtimeJst": "2026-12-16 08:20 JST"
-        },
-        {
-          "file": "hub/output/chronicle_update_youtube_VUMRZvzIEMo.html",
-          "mtimeJst": "2026-12-15 20:18 JST"
         }
       ],
-      "archiveCount": 122,
+      "archiveCount": 123,
       "archiveNewestDate": "2026-12-23",
       "archiveLatestItems": [
+        {
+          "id": "community-voice-roundup-vol28",
+          "title": "【リコロのコミュニティ定点観測 Vol.28】マイナー＆ホルダーの生の声まとめ！CorePass KYBの反響・Ryzen採掘効率の議論・リ",
+          "date": "2026-12-23"
+        },
         {
           "id": "core-blockchain-update-ricolo-analysis",
           "title": "🔥【速報解説】Core Blockchain 最新アップデートをリコロが完全分解！マイナー必読の重点まとめ🎮💻✨",
@@ -281,16 +286,11 @@
           "id": "core-blockchain-product-launch-plan-noise-soon",
           "title": "【速報・解説】Core Blockchainが「いよいよ本気のプロモーション開始」を予告！？製品完成後の強気な計画をリコロが徹底解説！🚀🎮💻",
           "date": "2026-12-16"
-        },
-        {
-          "id": "core-minute-coreport-creator-support",
-          "title": "【速報・解説】「いいね」じゃ電気代もグラボ代も払えない！？CorePortでクリエイターを直接応援できる神アプデを徹底解説！🎮💻✨",
-          "date": "2026-12-15"
         }
       ],
-      "archiveFileMtimeJst": "2026-12-23 23:16 JST",
+      "archiveFileMtimeJst": "2026-12-23 23:27 JST",
       "watcherLastCheckedChronicle": "2026-12-23T23:16:46+09:00",
-      "watcherLastPublishedCommunity": "2026-11-29",
+      "watcherLastPublishedCommunity": "2026-12-23",
       "watcherSeenPosts": 119,
       "shortfallCount": 5,
       "shortfallNewest": [
@@ -311,15 +311,15 @@
           "mtimeJst": "2026-12-12 19:20 JST"
         }
       ],
-      "gitLastCommit": "26e03db 2026-12-23 23:16 feat(auto-watcher): auto-publish latest updates from Core Chronicle [2026-12-23 23:16]"
+      "gitLastCommit": "e4d2b16 2026-12-23 23:27 feat(community): publish community sentiment roundup [2026-12-23 23:27]"
     }
   },
   "watcher": {
     "ok": true,
     "source": "hub/config/last_seen_*.json + hub/output mtime + NAS crontab (if readable)",
-    "measured_at": "2026-12-23T14:17:09.728572+00:00",
+    "measured_at": "2026-12-23T14:33:08.644162+00:00",
     "data": {
-      "lastHubOutputAtJst": "2026-12-23 23:16 JST",
+      "lastHubOutputAtJst": "2026-12-23 23:27 JST",
       "crontabEntriesVisibleToCollector": [],
       "note": "巡回の間隔は crontab 実体から。crontab が見えないマシンで実行中は null。"
     }
@@ -327,7 +327,7 @@
   "machines": {
     "ok": true,
     "source": "local proc + inference HTTP probes + NAS HUD + tailnet + machine_metrics/*.json",
-    "measured_at": "2026-12-23T14:17:12.772936+00:00",
+    "measured_at": "2026-12-23T14:33:11.728762+00:00",
     "data": {
       "nodes": [
         {
@@ -337,17 +337,17 @@
             "hostname": "Z790-AL",
             "os": "Linux 7.0.0-44-generic",
             "cpuLogical": 32,
-            "measured_at": "2026-12-23T14:17:09.730006+00:00",
+            "measured_at": "2026-12-23T14:33:08.673617+00:00",
             "loadAvg": [
-              0.95,
-              2.0,
-              2.61
+              2.11,
+              2.18,
+              2.79
             ],
             "ramBytes": 84103733248,
-            "ramUsedBytes": 75216785408,
-            "ramFreeBytes": 8886947840,
-            "uptimeSeconds": 731391,
-            "diskFreeBytes": 68177596416,
+            "ramUsedBytes": 76493844480,
+            "ramFreeBytes": 7609888768,
+            "uptimeSeconds": 732350,
+            "diskFreeBytes": 68097904640,
             "diskTotalBytes": 381172338688,
             "topProcesses": []
           },
@@ -357,7 +357,7 @@
           "id": "NAS (Asustor) HUD",
           "role": "運用 HUD / wallet.db ホスト",
           "kind": "nas",
-          "measured_at": "2026-12-23T14:17:11.252618+00:00",
+          "measured_at": "2026-12-23T14:33:10.192216+00:00",
           "online": false,
           "status": null,
           "error": "URLError: <urlopen error [Errno 111] Connection refused>",
@@ -367,7 +367,7 @@
           "id": "CoreStation NAS サーバー (8088)",
           "role": "server.py 常駐（巡回・data_sync・live_blocks ワーカー）",
           "kind": "nas_service",
-          "measured_at": "2026-12-23T14:17:12.758279+00:00",
+          "measured_at": "2026-12-23T14:33:11.697870+00:00",
           "online": false,
           "status": null,
           "error": "URLError: <urlopen error [Errno 111] Connection refused>",
@@ -378,7 +378,7 @@
           "id": "X600 (採掘リグ)",
           "role": "LAN 192.168.2.14 — TCP 到達性のみ実測（認証情報なし）",
           "kind": "rig",
-          "measured_at": "2026-12-23T14:17:12.772659+00:00",
+          "measured_at": "2026-12-23T14:33:11.728413+00:00",
           "identityStatus": "確定",
           "identityEvidence": "X600",
           "identitySource": "rdp certificate CN",
@@ -447,11 +447,11 @@
             3389,
             22
           ],
-          "latencyMs": 0.7,
+          "latencyMs": 3.7,
           "tailnetWindowsPeers": [],
           "mac": "9C-6B-00-65-F8-61",
           "wolReady": true,
-          "hashrate": 15540.0,
+          "hashrate": 15510.0,
           "temperature": null,
           "power": null,
           "poolWorkers": [
@@ -468,7 +468,7 @@
             "os": "windows",
             "lastSeen": "2026-12-23T08:20:00.1Z",
             "dnsName": "x600.tail8fffd8.ts.net.",
-            "pingMs": 1.0,
+            "pingMs": 4.0,
             "sshPortOpen": true
           },
           "tailnetError": null,
@@ -476,7 +476,7 @@
           "note": "身元実測: X600 (取得元: rdp certificate CN) / tailnet=None",
           "minerProcessCount": 0,
           "minerWorkerNames": [],
-          "rigMeasuredAt": "2026-12-23T14:15:02.080Z",
+          "rigMeasuredAt": "2026-12-23T14:30:02.142Z",
           "rigSource": "worker_reporter.ps1 (read-only: CIM + nvidia-smi + WMI + logs + TCP + NetAdapter)",
           "rigLanIps": [
             "169.254.50.3",
@@ -500,21 +500,21 @@
             "WMI thermal zone が無い/読めない（CPU 温度 null。正確に測るなら HWiNFO/LibreHardwareMonitor 側が必要）"
           ],
           "computerName": "X600",
-          "uptimeHours": 262.74,
+          "uptimeHours": 262.99,
           "cpuName": "AMD Ryzen 9 7950X 16-Core Processor",
           "cpuLoadPercent": 100,
           "cpuCores": 16,
           "lanIdentityVerified": true,
           "lanIdentitySource": "worker_reporter が報告した IPv4 ['169.254.50.3', '169.254.2.214', '100.123.199.109', '192.168.2.14', '192.168.64.1'] に 192.168.2.14 が含まれる（リグ側実測）",
           "macSource": "worker_reporter (Get-NetAdapter) 実測 — NIC イーサネット（候補: 9C-6B-00-65-F8-61, 00-15-5D-CA-98-C2, FC-70-2E-88-58-CB, FC-70-2E-88-58-CC）",
-          "miningState": "採掘中（ハッシュレート実測 15540 H/s・WSL coreminer ログ実測）"
+          "miningState": "採掘中（ハッシュレート実測 15510 H/s・WSL coreminer ログ実測）"
         }
       ],
       "rigReporters": [
         {
           "worker": "7950X",
           "pool": "sg.catchthatrabbit.com",
-          "hashrateHs": 15540.0,
+          "hashrateHs": 15510.0,
           "threads": null,
           "temperatureC": null,
           "powerW": null,
@@ -525,13 +525,13 @@
           "acceptedShares": 187.0,
           "schema": "corestation-rig/1",
           "host": "7950X",
-          "measured_at": "2026-12-23T14:17:09.612119+00:00"
+          "measured_at": "2026-12-23T14:33:08.564667+00:00"
         },
         {
           "schema": "corestation-rig/1",
           "machine_id": "X600",
           "computer_name": "X600",
-          "measured_at": "2026-12-23T14:15:02.080Z",
+          "measured_at": "2026-12-23T14:30:02.142Z",
           "source": "worker_reporter.ps1 (read-only: CIM + nvidia-smi + WMI + logs + TCP + NetAdapter)",
           "miners": [],
           "minerCount": 0,
@@ -646,14 +646,14 @@
             "9C-6B-00-65-F8-61",
             "00-15-5D-CA-98-C2"
           ],
-          "uptimeHours": 262.74,
+          "uptimeHours": 262.99,
           "unavailable_reason": [
             "マイナープロセスが見つからない（採掘が走っていない or 別名で実行中）",
             "ログから H/s を見つけられない（null のまま）",
             "WMI thermal zone が無い/読めない（CPU 温度 null。正確に測るなら HWiNFO/LibreHardwareMonitor 側が必要）"
           ],
           "remoteEncoding": "utf-8-sig",
-          "pulledAt": "2026-12-23T14:17:09.071873+00:00",
+          "pulledAt": "2026-12-23T14:33:08.022095+00:00",
           "pulledVia": "OpenSSH over 192.168.2.14 (kazukimacbook-air -> X600)",
           "pulledSource": "C:/corestation/corestation_metrics.json"
         }
@@ -687,7 +687,7 @@
           "lan": "192.168.2.14",
           "status": "X600（リグ報告で身元実測）",
           "verifiedByRigReport": true,
-          "miningOnX600": "採掘中（ハッシュレート実測 15540 H/s・WSL coreminer ログ実測）",
+          "miningOnX600": "採掘中（ハッシュレート実測 15510 H/s・WSL coreminer ログ実測）",
           "source": "wallet.db workers 実測（worker 7950X @ as.catchthatrabbit.com / status 0 / 0 H/s / 2026-11-07 22:00:49）。どの物理 PC かの対応は実測で確定できていない。2026-11-08 の「192.168.2.13 = X600」申告は 2026-11-09 に本人が取り下げ（192.168.2.13 = RDP 証明書 CN 実測で Z690、192.168.2.11 = tailscale direct endpoint 実測で z790-al） + worker_reporter が 192.168.2.14 を自マシンの IPv4 として報告（実測で確定） + X600 のリグ報告で CPU 名 = AMD Ryzen 9 7950X 16-Core Processor を実測（プール worker 名 7950X と同名）"
         }
       },
@@ -1287,25 +1287,19 @@
   },
   "tls": {
     "note": "unverified(requested)",
-    "measured_at": "2026-12-23T14:17:16.994128+00:00"
+    "measured_at": "2026-12-23T14:33:15.909702+00:00"
   },
   "staleness": {
     "articles_newest_age_days": null,
-    "archive_newest_date_age_days": 0.6,
-    "watcher_last_run_age_days": 0.0,
+    "archive_newest_date_age_days": 0.61,
+    "watcher_last_run_age_days": 0.01,
     "db_last_sync_age_days": null,
     "db_file_age_days": null,
-    "last_payout_age_minutes": 152
+    "last_payout_age_minutes": 168
   },
   "deployGate": {
     "minIntervalMin": 15,
     "deployFlag": true
   },
-  "signature": "5bdae3a8c5ea7fd3",
-  "deploy": {
-    "pushed": true,
-    "commitMessage": "chore(live): dashboard 実測スナップショット 5bdae3a8c5ea",
-    "signature": "5bdae3a8c5ea7fd3",
-    "at": "2026-12-23T14:17:16.998696+00:00"
-  }
+  "signature": "254438012f7d15fb"
 }
