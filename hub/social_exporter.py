@@ -131,7 +131,8 @@ By configuring HugePages and locking threads to physical cores across dual-CCD R
     print(f"✅ Generated social distribution payload for '{slug}':\n   Saved to: {out_file}")
 
     if publish:
-        article_url = f"https://corestation.pages.dev/{en/ if is_en else }articles/{slug}.html"
+        prefix = "en/" if is_en else ""
+        article_url = f"https://corestation.pages.dev/{prefix}articles/{slug}.html"
         post_text = f"{title[:90]}\n\n{article_url}\n#XCB #CoreBlockchain" if not is_en else tweet_1.replace(url, article_url)
         if not X_POSTER_SCRIPT.exists():
             print(f"❌ x_poster.py not found: {X_POSTER_SCRIPT}", file=sys.stderr)
