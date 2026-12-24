@@ -5,7 +5,7 @@
 // クエリの _t はキーから除く）。上流ページ取得は並列化し、失敗時は state:false を
 // 返して画面側のスナップショット・フォールバックに委ねる（架空値を作らない）。
 // DB由来セクション（日別台帳など）は従来どおり collector のスナップショットが正本。
-const WALLET = "cb57b88d24678c2091332971e3a38cca472dd8aac0cd";
+const DEFAULT_WALLET = "cb57b88d24678c2091332971e3a38cca472dd8aac0cd";
 const CACHE_TTL = 30;
 
 async function fetchJson(url, timeoutMs) {
@@ -26,13 +26,13 @@ function jst(ms) {
   }).format(new Date(ms)).replace(/\//g, "-") + " JST";
 }
 
-async function computeLive() {
+async function computeLive(wallet) {
   const netP = fetchJson("https://blockindex.net/api/v2", 8000).catch(() => null);
   let first;
   try {
-    first = await fetchJson(`https://blockindex.net/api/v2/address/${WALLET}?details=txs&pageSize=100&page=1`, 10000);
+    first = await fetchJson(`https://blockindex.net/api/v2/address/${wallet}?details=txs&pageSize=100&page=1`, 10000);
   } catch (e) {
-    first = await fetchJson(`https://blockindex.net/api/v2/address/${WALLET}?details=txs&pageSize=100&page=1`, 10000);
+    first = await fetchJson(`https://blockindex.net/api/v2/address/${wallet}?details=txs&pageSize=100&page=1`, 10000);
   }
   const net = await netP;
 
@@ -43,7 +43,7 @@ async function computeLive() {
   const pagePromises = [];
   for (let page = 2; page <= totalPages; page++) {
     pagePromises.push(
-      fetchJson(`https://blockindex.net/api/v2/address/${WALLET}?details=txs&pageSize=100&page=${page}`, 10000)
+      fetchJson(`https://blockindex.net/api/v2/address/${wallet}?details=txs&pageSize=100&page=${page}`, 10000)
         .catch(() => null)
     );
   }
@@ -61,10 +61,10 @@ async function computeLive() {
         if (seen.has(t.txid)) continue;
         seen.add(t.txid);
       }
-      const isSender = (t.vin || []).some(v => (v.addresses || []).includes(WALLET));
+      const isSender = (t.vin || []).some(v => (v.addresses || []).includes(wallet));
       let inbound = 0;
       for (const v of (t.vout || [])) {
-        if ((v.addresses || []).includes(WALLET)) {
+        if ((v.addresses || []).includes(wallet)) {
           const val = parseFloat(v.value || "0") / 1e18;
           if (isFinite(val)) inbound += val;
         }
@@ -91,6 +91,7 @@ async function computeLive() {
   const blockbook = (net && net.blockbook) || {};
 
   return {
+    wallet,
     walletBalanceXcb: balance,
     earnedXcb24h: sumSince(86400),
     earnedXcb7d: sumSince(7 * 86400),
@@ -112,7 +113,20 @@ async function computeLive() {
 }
 
 export async function onRequest(context) {
-  const cacheKey = new Request(new URL("/api/live", context.request.url).toString());
+  const reqUrl = new URL(context.request.url);
+  const wallet = (reqUrl.searchParams.get("wallet") || DEFAULT_WALLET).trim().toLowerCase();
+  if (!/^[a-z0-9]{20,64}$/.test(wallet)) {
+    return new Response(JSON.stringify({ state: false, error: "Invalid wallet address format" }), {
+      status: 400,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-store"
+      }
+    });
+  }
+  const cachePath = wallet === DEFAULT_WALLET ? "/api/live" : `/api/live?wallet=${encodeURIComponent(wallet)}`;
+  const cacheKey = new Request(new URL(cachePath, reqUrl.origin).toString());
   const cache = typeof caches !== "undefined" ? caches.default : null;
   if (cache) {
     const hit = await cache.match(cacheKey);
@@ -120,7 +134,7 @@ export async function onRequest(context) {
   }
   let response;
   try {
-    const data = await computeLive();
+    const data = await computeLive(wallet);
     response = new Response(JSON.stringify({ state: true, data }), {
       status: 200,
       headers: {

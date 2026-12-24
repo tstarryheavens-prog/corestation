@@ -47,6 +47,23 @@ header.top{grid-area:head; display:flex; flex-wrap:wrap; align-items:center; gap
 header.top h1{font-size:clamp(17px,1.6vw,23px); margin:0; letter-spacing:.02em}
 header.top h1 .en{color:var(--cyan); font-weight:600}
 header.top .sub{color:var(--muted); font-size:.82em}
+header.top .brand{min-width:0; flex:0 1 auto}
+.wallet-bar{flex:1 1 300px; max-width:520px; display:flex; align-items:center; gap:6px; margin-inline:auto; min-width:0;
+  padding:4px 6px 4px 10px; background:var(--card2); border:1px solid var(--line); border-radius:999px}
+.wallet-bar label{font-size:.76em; color:var(--muted); white-space:nowrap; font-weight:600}
+.wallet-bar input{flex:1 1 0; min-width:120px; border:0; background:transparent; color:var(--text);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.82em; padding:3px 4px; outline:none}
+.wallet-bar:focus-within{border-color:var(--cyan); box-shadow:0 0 0 2px rgba(3,105,161,.18)}
+.wallet-bar button{border:1px solid var(--cyan); background:var(--cyan); color:#fff; border-radius:999px;
+  padding:3px 10px; font-size:.76em; font-weight:700; cursor:pointer; white-space:nowrap; flex:none}
+.wallet-bar button:hover{filter:brightness(1.08)}
+.wallet-bar button:focus-visible{outline:2px solid var(--amber); outline-offset:2px}
+.wallet-bar button.reset{background:transparent; color:var(--muted); border-color:var(--line); padding:3px 8px}
+.wallet-bar button.reset:hover{color:var(--text); border-color:var(--muted); filter:none}
+.wallet-bar .w-msg{position:absolute; top:100%; left:10px; margin-top:2px; font-size:.72em; color:var(--red);
+  background:var(--card); padding:1px 6px; border-radius:6px; border:1px solid #f5c6c6; white-space:nowrap; z-index:20}
+.wallet-bar{position:relative}
+.wallet-bar .w-msg:empty{display:none}
 header.top .right{margin-inline-start:auto; display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:.85em}
 .badge{display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px; border:1px solid var(--line); background:var(--card2); white-space:nowrap}
 .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green); box-shadow:0 0 8px var(--green)}
@@ -110,10 +127,14 @@ footer.bot .spacer{flex:1}
   .panel{padding:8px 12px}
   .panel h2{margin-bottom:5px}
 }
+@media (max-width:1180px){
+  .wallet-bar{order:3; flex:1 1 100%; max-width:none; margin-inline:0}
+}
 @media (max-width:680px){
   .app{grid-template-columns:minmax(0,1fr); grid-template-areas:"head" "kpis" "rig" "net" "pay" "pool" "wat" "src" "foot"}
   .kpis{flex-wrap:wrap} .kpi{flex:1 1 45%}
   .panel{min-block-size:0}
+  .wallet-bar label .en{display:none}
 }
 </style>
 </head>
@@ -121,10 +142,17 @@ footer.bot .spacer{flex:1}
 <div class="app">
   <header class="top">
     <img class="rikoro" src="/assets/ricolo_icon.jpg" alt="リコロ (Ricolo)">
-    <div>
+    <div class="brand">
       <h1>CoreStation <span class="en">Dashboard</span></h1>
       <div class="sub" id="rikoro-line">リコロ（自作PC・技術記事担当 / CoreStation運営）：読込中… <span class="en">Ricolo, Custom PC &amp; Tech Editor</span></div>
     </div>
+    <form class="wallet-bar" id="wallet-form" autocomplete="off" novalidate>
+      <label for="wallet-input">アドレス <span class="en">Address</span></label>
+      <input id="wallet-input" type="text" spellcheck="false" inputmode="text" placeholder="cb... マイニングアドレス / Mining address" aria-label="マイニングアドレス Mining address">
+      <button type="submit" id="wallet-apply">表示</button>
+      <button type="button" class="reset" id="wallet-reset" title="既定アドレスに戻す / Reset to default" hidden>↺</button>
+      <span class="w-msg" id="wallet-msg" role="alert"></span>
+    </form>
     <div class="right">
       <span class="badge" id="freshBadge"><span class="dot"></span><span id="freshText">読込中 Loading…</span></span>
       <span class="badge" id="clock" title="Japan Standard Time">--:--:-- JST</span>
@@ -211,7 +239,7 @@ footer.bot .spacer{flex:1}
     <span>出典 <span class="en">Sources</span>: live_state.json / /api/network / /api/workers / /api/watcher/status</span>
     <span id="refresh-note">自動更新 <span class="en">Auto-refresh</span>: 60s</span>
     <span class="spacer"></span>
-    <span><a href="https://blockindex.net/api/v2/address/cb57b88d24678c2091332971e3a38cca472dd8aac0cd" target="_blank" rel="noopener">ウォレット照会 <span class="en">Wallet Explorer</span></a></span>
+    <span><a id="explorer-link" href="https://blockindex.net/api/v2/address/cb57b88d24678c2091332971e3a38cca472dd8aac0cd" target="_blank" rel="noopener">ウォレット照会 <span class="en">Wallet Explorer</span></a></span>
     <span><a href="/full.html">フル版 <span class="en">Full Dashboard</span></a></span>
     <span><a href="/full.html#articles">記事 <span class="en">Articles</span></a></span>
     <span><a href="/en/articles/coreminer-linux-wsl2-tuning-guide.html">英語記事 <span class="en">EN Articles</span></a></span>
@@ -232,6 +260,23 @@ function fracDigits(n){ return Math.abs(n) >= 1000 ? 2 : 4; }
 const fmtHs = n => (n == null || isNaN(n) || Number(n) === 0) ? "—" : Number(n).toLocaleString("en-US", {maximumFractionDigits:0});
 const agoMin = iso => { if(!iso) return null; const t = Date.parse(iso); return isNaN(t) ? null : Math.max(0, Math.round((Date.now()-t)/60000)); };
 const ageLabel = m => m == null ? "—" : (m < 60 ? `${m}分前 (${m}m ago)` : `${(m/60).toFixed(1)}時間前 (${(m/60).toFixed(1)}h ago)`);
+const DEFAULT_WALLET = "cb57b88d24678c2091332971e3a38cca472dd8aac0cd";
+const WALLET_KEY = "corestation_wallet";
+const normalizeWallet = v => String(v || "").trim().toLowerCase();
+const isValidWallet = v => /^[a-z0-9]{20,64}$/.test(v);
+const shortWallet = v => v && v.length > 16 ? `${v.slice(0,8)}…${v.slice(-7)}` : (v || "—");
+function initialWallet(){
+  try {
+    const q = normalizeWallet(new URLSearchParams(location.search).get("wallet"));
+    if (isValidWallet(q)) return q;
+    const saved = normalizeWallet(localStorage.getItem(WALLET_KEY));
+    if (isValidWallet(saved)) return saved;
+  } catch(e){}
+  return DEFAULT_WALLET;
+}
+let activeWallet = initialWallet();
+const isDefaultWallet = () => activeWallet === DEFAULT_WALLET;
+let lastState = { ls: null, net: null, wk: null, wat: null, live: null };
 
 function setBadge(ok, warn, text){
   const b = $("freshBadge"); b.classList.toggle("bad", !ok); b.classList.toggle("warn", !!ok && !!warn);
@@ -266,13 +311,18 @@ function render(ls, net, workersApi, watcher, live){
   $("k-height-note").textContent = netAt ? `計測 ${String(netAt).slice(0,19).replace("T"," ")} UTC` : "";
   $("k-diff").textContent = diff ? fmtInt(String(diff).replace(/[^0-9.]/g,"")) || diff : "—";
   $("k-diff-note").textContent = chain.difficulty ? "" : "難易度は取得次第表示";
-  const balVal = (live && live.walletBalanceXcb != null) ? live.walletBalanceXcb : chain.walletBalanceXcb;
-  const earn24 = (live && live.earnedXcb24h != null) ? live.earnedXcb24h : chain.earnedXcb24h;
-  const earn7d = (live && live.earnedXcb7d != null) ? live.earnedXcb7d : chain.earnedXcb7d;
+  const useSnap = isDefaultWallet();
+  const balVal = (live && live.walletBalanceXcb != null) ? live.walletBalanceXcb : (useSnap ? chain.walletBalanceXcb : null);
+  const earn24 = (live && live.earnedXcb24h != null) ? live.earnedXcb24h : (useSnap ? chain.earnedXcb24h : null);
+  const earn7d = (live && live.earnedXcb7d != null) ? live.earnedXcb7d : (useSnap ? chain.earnedXcb7d : null);
+  const earn30d = (live && live.earnedXcb30d != null) ? live.earnedXcb30d : (useSnap ? chain.earnedXcb30d : null);
   $("k-balance").innerHTML = `${fmtXcb(balVal)}<span class="unit">XCB</span>`;
-  $("k-wallet").textContent = "cb57b88d…9aac0cd";
+  $("k-wallet").textContent = shortWallet(activeWallet);
+  $("k-wallet").title = activeWallet;
   $("k-earned24").innerHTML = `${fmtXcb(earn24)}<span class="unit">XCB</span>`;
-  $("k-earned-note").textContent = `7日 ${fmtXcb(earn7d)} XCB`;
+  $("k-earned-note").textContent = earn7d != null ? `7日 ${fmtXcb(earn7d)} XCB` : (useSnap ? "7日 — XCB" : "取得中 Loading…");
+  const expLink = $("explorer-link");
+  if(expLink) expLink.href = `https://blockindex.net/api/v2/address/${activeWallet}`;
 
   // ---- rig / hashrate (workers API first, live_state fallback)
   const wList = (workersApi && workersApi.workers) || [];
@@ -289,10 +339,10 @@ function render(ls, net, workersApi, watcher, live){
   $("kpi-hash").classList.toggle("alert", !hr || (hrAge != null && hrAge > 30));
 
   // ---- payout KPI
-  const lastPay = (live && live.lastPayoutAtJst) || chain.lastPayoutAtJst || (workersApi && workersApi.onChainEvidence && workersApi.onChainEvidence.lastPayoutAtJst);
-  const gapH = (live && live.payoutGapNowH != null) ? live.payoutGapNowH : chain.payoutGapNowH;
-  const cadence = (live && live.payoutIntervalMeasuredH != null) ? live.payoutIntervalMeasuredH : chain.payoutIntervalMeasuredH;
-  const gapExceeds = (live && live.payoutGapExceedsCadence != null) ? live.payoutGapExceedsCadence : chain.payoutGapExceedsCadence;
+  const lastPay = (live && live.lastPayoutAtJst) || (useSnap ? (chain.lastPayoutAtJst || (workersApi && workersApi.onChainEvidence && workersApi.onChainEvidence.lastPayoutAtJst)) : null);
+  const gapH = (live && live.payoutGapNowH != null) ? live.payoutGapNowH : (useSnap ? chain.payoutGapNowH : null);
+  const cadence = (live && live.payoutIntervalMeasuredH != null) ? live.payoutIntervalMeasuredH : (useSnap ? chain.payoutIntervalMeasuredH : null);
+  const gapExceeds = (live && live.payoutGapExceedsCadence != null) ? live.payoutGapExceedsCadence : (useSnap ? chain.payoutGapExceedsCadence : false);
   $("k-payout").textContent = lastPay ? String(lastPay).replace(/\s*JST$/,"").replace(/^20\d\d-/,"") : "—";
   $("k-payout-note").textContent = (gapH != null ? `${Number(gapH).toFixed(1)}時間前の着金 (${Number(gapH).toFixed(1)}h ago)` : "") +
     (gapExceeds ? " · 周期超過 Overdue" : "");
@@ -300,7 +350,9 @@ function render(ls, net, workersApi, watcher, live){
 
   // ---- Rikoro status line (header)
   const rk = $("rikoro-line");
-  if(gapExceeds){
+  if(!useSnap){
+    rk.innerHTML = `リコロ：指定アドレス ${shortWallet(activeWallet)} を表示中！ <span class="en">Ricolo: viewing ${shortWallet(activeWallet)}</span>`;
+  } else if(gapExceeds){
     rk.innerHTML = `リコロ：着金間隔が長めかも…プールとリグを確認して！ <span class="en">Ricolo: payout gap is long — checking pool &amp; rig.</span>`;
   } else if(hr && (hrAge == null || hrAge <= 30)){
     rk.innerHTML = `リコロ：X600快走中！${fmtHs(hr)} H/sでLEVEL UP！ <span class="en">Ricolo: X600 is flying at ${fmtHs(hr)} H/s!</span>`;
@@ -338,14 +390,15 @@ function render(ls, net, workersApi, watcher, live){
   $("n-backend").textContent = chain.backendVersion || "—";
 
   // ---- payouts panel
-  $("p-24").textContent = chain.earnedXcb24h != null ? `${fmtXcb(chain.earnedXcb24h)} XCB` : "—";
-  $("p-7").textContent = chain.earnedXcb7d != null ? `${fmtXcb(chain.earnedXcb7d)} XCB` : "—";
-  $("p-30").textContent = chain.earnedXcb30d != null ? `${fmtXcb(chain.earnedXcb30d)} XCB` : "—";
-  $("p-blocks").textContent = chain.blocksFound24hEstimate != null ? `${Number(chain.blocksFound24hEstimate).toFixed(2)} /day（7日平均 ${chain.blocksFoundPerDay7dEstimate != null ? Number(chain.blocksFoundPerDay7dEstimate).toFixed(2) : "—"}）` : "—";
+  $("p-24").textContent = earn24 != null ? `${fmtXcb(earn24)} XCB` : "—";
+  $("p-7").textContent = earn7d != null ? `${fmtXcb(earn7d)} XCB` : "—";
+  $("p-30").textContent = earn30d != null ? `${fmtXcb(earn30d)} XCB` : "—";
+  $("p-blocks").textContent = (useSnap && chain.blocksFound24hEstimate != null) ? `${Number(chain.blocksFound24hEstimate).toFixed(2)} /day（7日平均 ${chain.blocksFoundPerDay7dEstimate != null ? Number(chain.blocksFoundPerDay7dEstimate).toFixed(2) : "—"}）` : "—";
   const cad = $("p-cadence");
   cad.textContent = (cadence != null ? `約${Number(cadence).toFixed(2)}時間周期` : "—") + (gapH != null ? ` · ${Number(gapH).toFixed(1)}h経過` : "");
-  cad.className = chain.payoutGapExceedsCadence ? "state-bad" : "";
-  $("p-last").innerHTML = lastPay ? `${lastPay} <span class="muted">(${ageLabel(chain.lastPayoutAgeMin)})</span>` : "—";
+  cad.className = gapExceeds ? "state-bad" : "";
+  const lastAgeMin = (useSnap && chain.lastPayoutAgeMin != null) ? chain.lastPayoutAgeMin : (gapH != null ? Math.round(gapH * 60) : null);
+  $("p-last").innerHTML = lastPay ? `${lastPay}${lastAgeMin != null ? ` <span class="muted">(${ageLabel(lastAgeMin)})</span>` : ""}` : "—";
 
   // ---- pool panel
   const pool = (ls && ls.pool) || {};
@@ -397,9 +450,52 @@ function render(ls, net, workersApi, watcher, live){
   }).join("");
 }
 
+function liveUrl(wallet){
+  return (wallet === DEFAULT_WALLET ? "/api/live?" : `/api/live?wallet=${encodeURIComponent(wallet)}&`) + "_t=" + Date.now();
+}
+async function fetchLiveForWallet(wallet){
+  try{
+    const v = await fetchJson(liveUrl(wallet));
+    if(v && v.state === false) return null;
+    return v.data || v;
+  }catch(e){}
+  // Direct blockindex fallback for custom wallet (e.g. local preview)
+  try{
+    const first = await fetchJson(`https://blockindex.net/api/v2/address/${encodeURIComponent(wallet)}?details=txs&pageSize=100&page=1`);
+    const bal = first && first.balance != null && isFinite(Number(first.balance)) ? Number(first.balance)/1e18 : null;
+    const txs = (first && first.transactions) || [];
+    const nowSec = Math.floor(Date.now()/1000);
+    const seen = new Set(); const evs = [];
+    for(const t of txs){
+      if(!t.blockTime) continue;
+      if(t.txid){ if(seen.has(t.txid)) continue; seen.add(t.txid); }
+      const isSender = (t.vin || []).some(v => (v.addresses||[]).includes(wallet));
+      let inbound = 0;
+      for(const v of (t.vout || [])) if((v.addresses||[]).includes(wallet)){ const val = parseFloat(v.value||"0")/1e18; if(isFinite(val)) inbound += val; }
+      if(inbound > 0 && !isSender) evs.push({bt: t.blockTime, amount: inbound});
+    }
+    evs.sort((a,b)=>a.bt-b.bt);
+    const sumSince = sec => evs.filter(e=>e.bt >= nowSec-sec).reduce((s,e)=>s+e.amount,0);
+    const last = evs.length ? evs[evs.length-1] : null;
+    let cadenceH = null;
+    if(evs.length > 1){
+      const tail = evs.slice(-25), gaps = [];
+      for(let i=1;i<tail.length;i++) gaps.push((tail[i].bt-tail[i-1].bt)/3600);
+      gaps.sort((a,b)=>a-b); cadenceH = gaps[Math.floor(gaps.length/2)];
+    }
+    const gapNowH = last ? (nowSec-last.bt)/3600 : null;
+    const jstStr = ms => new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(ms)).replace(/\//g,"-")+" JST";
+    return {
+      wallet, walletBalanceXcb: bal, earnedXcb24h: sumSince(86400), earnedXcb7d: sumSince(7*86400), earnedXcb30d: sumSince(30*86400),
+      lastPayoutAtJst: last ? jstStr(last.bt*1000) : null, payoutIntervalMeasuredH: cadenceH, payoutGapNowH: gapNowH,
+      payoutGapExceedsCadence: !!(cadenceH && gapNowH != null && gapNowH > 2*cadenceH),
+      measuredAt: new Date().toISOString(), source: "blockindex direct"
+    };
+  }catch(e){ return null; }
+}
 async function loadAll(){
-  const liveP = fetchJson("/api/live?_t=" + Date.now())
-    .then(v => v.data || v).catch(() => null);
+  const w = activeWallet;
+  const liveP = fetchLiveForWallet(w);
   const [lsR, netR, wkR, watR] = await Promise.allSettled([
     fetchJson("/data/live_state.json?_t=" + Date.now()),
     fetchJson("/api/network?_t=" + Date.now()),
@@ -410,25 +506,29 @@ async function loadAll(){
   const net = netR.status === "fulfilled" ? (netR.value.data || netR.value) : null;
   const wk = wkR.status === "fulfilled" ? (wkR.value.data || wkR.value) : null;
   const wat = watR.status === "fulfilled" ? (watR.value.data || watR.value) : null;
+  if(w !== activeWallet) return;
+  lastState = { ls, net, wk, wat, live: null };
   render(ls, net, wk, wat, null);
   const live = await liveP;
+  if(w !== activeWallet) return;
+  lastState.live = live;
   if(live) render(ls, net, wk, wat, live);
 }
 
-const WALLET = "cb57b88d24678c2091332971e3a38cca472dd8aac0cd";
-async function fetchDailyTxs(){
+async function fetchDailyTxs(wallet){
+  const target = wallet || activeWallet;
   const seen = new Set(); const events = [];
   const cutoff = Date.now()/1000 - 15*86400;
   for(let page=1; page<=3; page++){
     let data = null;
     for(let attempt=0; attempt<2 && !data; attempt++){
       try{
-        const r2 = await fetch(`/api/address?wallet=${WALLET}&pageSize=100&page=${page}`, {cache:"no-store"});
+        const r2 = await fetch(`/api/address?wallet=${encodeURIComponent(target)}&pageSize=100&page=${page}`, {cache:"no-store"});
         if(r2.ok){ const j2 = await r2.json(); data = j2.data || j2; }
       }catch(e){}
       if(!data){
         try{
-          const r = await fetch(`https://blockindex.net/api/v2/address/${WALLET}?details=txs&pageSize=100&page=${page}`, {cache:"no-store"});
+          const r = await fetch(`https://blockindex.net/api/v2/address/${encodeURIComponent(target)}?details=txs&pageSize=100&page=${page}`, {cache:"no-store"});
           if(r.ok) data = await r.json();
         }catch(e){}
       }
@@ -448,7 +548,7 @@ async function fetchDailyTxs(){
       if(txid){ if(seen.has(txid)) continue; seen.add(txid); }
       let inbound = 0;
       for(const v of (t.vout || [])){
-        if((v.addresses||[]).includes(WALLET)){
+        if((v.addresses||[]).includes(target)){
           const val = parseFloat(v.value || "0") / 1e18;
           if(isFinite(val)) inbound += val;
         }
@@ -527,15 +627,67 @@ function renderDaily(events){
   });
 }
 async function loadDaily(){
+  const w = activeWallet;
   try{
-    const events = await fetchDailyTxs();
-    if(!events.length) throw new Error("no events");
+    const events = await fetchDailyTxs(w);
+    if(w !== activeWallet) return;
+    if(!events.length){
+      const el = $("daily-chart");
+      if(el) el.innerHTML = `<span class="muted">着金履歴なし · No inbound payouts</span>`;
+      $("daily-total").textContent = "";
+      return;
+    }
     renderDaily(events);
   }catch(e){
+    if(w !== activeWallet) return;
     const el = $("daily-chart");
     if(el) el.innerHTML = `<span class="muted">日別データ取得失敗 · Daily data unavailable</span>`;
   }
 }
+
+function syncWalletUi(){
+  const inp = $("wallet-input");
+  const rst = $("wallet-reset");
+  if(inp) inp.value = activeWallet;
+  if(rst) rst.hidden = isDefaultWallet();
+}
+function applyWallet(nextRaw){
+  const msg = $("wallet-msg");
+  const w = normalizeWallet(nextRaw);
+  if(!w){
+    if(msg) msg.textContent = "アドレスを入力してください / Enter address";
+    return;
+  }
+  if(!isValidWallet(w)){
+    if(msg) msg.textContent = "形式が不正です（英数字20〜64文字） / Invalid address";
+    return;
+  }
+  if(msg) msg.textContent = "";
+  activeWallet = w;
+  try {
+    if(isDefaultWallet()) localStorage.removeItem(WALLET_KEY);
+    else localStorage.setItem(WALLET_KEY, w);
+    const u = new URL(location.href);
+    if(isDefaultWallet()) u.searchParams.delete("wallet");
+    else u.searchParams.set("wallet", w);
+    history.replaceState(null, "", u.toString());
+  } catch(e){}
+  syncWalletUi();
+  if(lastState.ls || lastState.net || lastState.wk || lastState.wat){
+    render(lastState.ls, lastState.net, lastState.wk, lastState.wat, null);
+  }
+  $("daily-chart").innerHTML = `<span class="muted">読込中 Loading…</span>`;
+  $("daily-total").textContent = "";
+  loadAll();
+  loadDaily();
+}
+const wf = $("wallet-form");
+if(wf) wf.addEventListener("submit", e => { e.preventDefault(); applyWallet($("wallet-input").value); });
+const wr = $("wallet-reset");
+if(wr) wr.addEventListener("click", () => applyWallet(DEFAULT_WALLET));
+const wi = $("wallet-input");
+if(wi) wi.addEventListener("input", () => { const m = $("wallet-msg"); if(m) m.textContent = ""; });
+syncWalletUi();
 
 function tickClock(){
   const d = new Date();
