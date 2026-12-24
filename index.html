@@ -987,6 +987,7 @@ function fmtHeightShort(v){
   if(v >= 1e3) return (v/1e3).toFixed(0) + "k";
   return fmtInt(Math.round(v));
 }
+const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\x22":"&quot;","'":"&#39;" }[c]));
 function renderChainTs(){
   const svg = $("chain-ts-svg");
   const wrap = $("chain-ts-wrap");
@@ -1154,6 +1155,25 @@ function renderChainTs(){
     $("ts-rate").textContent = showHr ? `平均 Avg ${(avgV/1e6).toFixed(1)} MH/s` : `平均 Avg ${avgV.toFixed(2)} s/blk`;
   }
 
+  // Historical milestone event pins
+  const CHAIN_EVENTS = [
+    { at: "2022-05-07T06:14:07Z", label: "Genesis", color: "#047857", title: "メインネット開始", desc: "Block #1 / 難易度 9.5M" },
+    { at: "2024-01-20T00:00:00Z", label: "CM", color: "#0369a1", title: "CoreMiner 安定化期 (+111%)", desc: "v0.19.73〜 自動復旧・マルチプール" },
+    { at: "2024-11-01T00:00:00Z", label: "RY", color: "#7c3aed", title: "RandomY / xcb_getWork 移行", desc: "v0.19.85〜88 移行後に再流入 (+79%)" },
+    { at: "2026-02-05T00:00:00Z", label: "KYB", color: "#b91c1c", title: "推定 H/s ピーク (404 MH/s)", desc: "CorePass KYB・決済連携期の急騰 (+168%)" },
+    { at: "2026-02-27T00:00:00Z", label: "ADJ", color: "#b45309", title: "急騰後の反落 (-49%)", desc: "404 -> 205 MH/s へ調整" },
+    { at: "2026-12-23T14:00:00Z", label: "CP", color: "#0369a1", title: "CorePort 稼働 / Vol.28", desc: "XCB決済リンク・KYB定点観測" }
+  ];
+  const visEvents = CHAIN_EVENTS.map(ev => ({ ...ev, t: Date.parse(ev.at) })).filter(ev => ev.t >= tMin && ev.t <= tMax);
+  for(const ev of visEvents){
+    const ex = xOf(ev.t);
+    out += `<g class="ts-ev" data-title="${esc(ev.title)}" data-desc="${esc(ev.desc)}" data-date="${ev.at.slice(0,10)}" style="cursor:pointer">
+      <line x1="${ex.toFixed(1)}" y1="${padT}" x2="${ex.toFixed(1)}" y2="${padT+ph}" stroke="${ev.color}" stroke-width="1" stroke-dasharray="2 3" opacity="0.45"/>
+      <rect x="${(ex-12).toFixed(1)}" y="${(padT-12).toFixed(1)}" width="24" height="12" rx="4" fill="${ev.color}" opacity="0.9"/>
+      <text x="${ex.toFixed(1)}" y="${(padT-3.2).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">${ev.label}</text>
+    </g>`;
+  }
+
   // Hover crosshair + dots
   out += `<line id="ts-cx" x1="0" y1="${padT}" x2="0" y2="${padT+ph}" stroke="#6e5a3e" stroke-width="1" stroke-dasharray="3 2" opacity="0"/>`;
   out += `<circle id="ts-dh" r="4.5" fill="#0369a1" stroke="#fff" stroke-width="1.5" opacity="0"/>`;
@@ -1204,6 +1224,18 @@ function renderChainTs(){
   hit.addEventListener("pointermove", move);
   hit.addEventListener("pointerdown", move);
   hit.addEventListener("pointerleave", leave);
+  svg.querySelectorAll(".ts-ev").forEach(g => {
+    const showEv = ev => {
+      tip.innerHTML = `<strong>${esc(g.dataset.date)} · ${esc(g.dataset.title)}</strong><br>${esc(g.dataset.desc)}`;
+      tip.classList.add("show");
+      const wr = wrap.getBoundingClientRect();
+      tip.style.left = Math.max(6, Math.min(ev.clientX - wr.left + 10, wr.width - 210)) + "px";
+      tip.style.top = Math.max(4, ev.clientY - wr.top - 52) + "px";
+    };
+    g.addEventListener("pointerenter", showEv);
+    g.addEventListener("pointermove", showEv);
+    g.addEventListener("pointerleave", () => tip.classList.remove("show"));
+  });
 }
 
 document.querySelectorAll("[data-ts-series]").forEach(btn => {
