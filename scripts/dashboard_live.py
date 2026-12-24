@@ -1143,8 +1143,14 @@ def append_history(state: dict, limit: int = 200):
                      "wallS": probe.get("wallSeconds"), "online": node.get("online", True)})
     ch = (state.get("chain") or {}).get("data") or {}
     if ch.get("blockHeight"):
+        _diff_raw = ch.get("difficulty")
+        try:
+            _diff_num = float(str(_diff_raw).replace(",", "")) if _diff_raw is not None else None
+        except Exception:
+            _diff_num = None
         rows.append({"at": (state.get("chain") or {}).get("measured_at"), "node": "chain",
-                     "blockHeight": ch.get("blockHeight"), "earned24h": ch.get("earnedXcb24h")})
+                     "blockHeight": ch.get("blockHeight"), "difficulty": _diff_num,
+                     "earned24h": ch.get("earnedXcb24h")})
     json.dump(rows[-limit:], open(HISTORY_FILE, "w", encoding="utf-8"), ensure_ascii=False)
     return len(rows[-limit:])
 

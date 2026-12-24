@@ -30,15 +30,16 @@ body{
   font-size:clamp(12px, .85vw + 9px, 15px); line-height:1.45;
 }
 .app{
-  block-size:100dvb; inline-size:100%;
+  min-block-size:100dvb; inline-size:100%;
   display:grid; gap:10px; padding:10px;
-  grid-template-rows:auto auto minmax(0,1fr) minmax(0,1.08fr) auto;
+  grid-template-rows:auto auto minmax(248px, auto) minmax(205px, auto) minmax(220px, auto) auto;
   grid-template-columns:repeat(12, minmax(0,1fr));
   grid-template-areas:
     "head head head head head head head head head head head head"
     "kpis kpis kpis kpis kpis kpis kpis kpis kpis kpis kpis kpis"
-    "rig  rig  rig  rig  net  net  net  net  pay  pay  pay  pay"
-    "pool pool pool pool wat  wat  wat  wat  src  src  src  src"
+    "cch  cch  cch  cch  cch  cch  cch  cch  rig  rig  rig  rig"
+    "net  net  net  pay  pay  pay  pool pool pool pool pool pool"
+    "wat  wat  wat  wat  wat  wat  wat  wat  src  src  src  src"
     "foot foot foot foot foot foot foot foot foot foot foot foot";
 }
 header.top{grid-area:head; display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding:8px 14px;
@@ -84,7 +85,28 @@ header.top .right{margin-inline-start:auto; display:flex; gap:10px; align-items:
 .panel h2 .en{color:var(--cyan); font-size:.82em; font-weight:600}
 .panel h2 .tag{margin-inline-start:auto; font-size:.72em; color:var(--muted); font-weight:400}
 .panel .body{overflow:auto; scrollbar-gutter:stable; overscroll-behavior:contain; min-height:0; flex:1}
-#p-rig{grid-area:rig} #p-net{grid-area:net} #p-pay{grid-area:pay} #p-pool{grid-area:pool} #p-wat{grid-area:wat} #p-src{grid-area:src}
+#p-chain-chart{grid-area:cch} #p-rig{grid-area:rig} #p-net{grid-area:net} #p-pay{grid-area:pay} #p-pool{grid-area:pool} #p-wat{grid-area:wat} #p-src{grid-area:src}
+.ts-toolbar{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:6px; font-size:.76em}
+.ts-seg{display:inline-flex; background:var(--card2); border:1px solid var(--line); border-radius:999px; padding:2px; gap:2px}
+.ts-seg button{border:0; background:transparent; color:var(--muted); border-radius:999px; padding:2px 9px; font-size:1em; font-weight:600; cursor:pointer; white-space:nowrap; transition:background .15s ease, color .15s ease}
+.ts-seg button:hover{color:var(--text)}
+.ts-seg button.active{background:var(--cyan); color:#fff}
+.ts-seg.rng button.active{background:var(--amber); color:#fff}
+.ts-seg button:focus-visible{outline:2px solid var(--cyan); outline-offset:1px}
+.ts-meta{margin-inline-start:auto; display:flex; align-items:center; gap:10px; color:var(--muted); font-variant-numeric:tabular-nums; flex-wrap:wrap}
+.ts-meta .dot-h{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--cyan); margin-right:3px}
+.ts-meta .dot-d{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--amber); margin-right:3px}
+#chain-ts-wrap{position:relative; flex:1 1 auto; min-height:175px; display:flex; flex-direction:column}
+#chain-ts-svg{width:100%; height:100%; min-height:175px; display:block; touch-action:none; cursor:crosshair}
+.ts-tip{position:absolute; pointer-events:none; background:#fffdf6; border:1px solid #d6c096; border-radius:10px;
+  padding:6px 10px; font-size:11.5px; line-height:1.4; color:var(--text); box-shadow:0 6px 18px rgba(80,55,20,.18);
+  opacity:0; transform:translateY(2px); transition:opacity .12s ease, transform .12s ease; white-space:nowrap; z-index:10; font-variant-numeric:tabular-nums}
+.ts-tip.show{opacity:1; transform:translateY(0)}
+.ts-empty{margin:auto; color:var(--muted); font-size:.86em}
+#p-chain-chart .body{display:flex; flex-direction:column; overflow:hidden}
+#p-net .kgrid, #p-pay .kgrid, #p-rig .kgrid{gap:4px 10px; font-size:.86em}
+#p-rig .big{font-size:clamp(24px,2.4vw,34px)}
+#p-src .src-table{font-size:.77em}
 .big{font-size:clamp(28px,3.2vw,44px); font-weight:900; font-variant-numeric:tabular-nums; line-height:1.1}
 .big .unit{font-size:.42em; color:var(--muted)}
 .kgrid{display:grid; grid-template-columns:auto 1fr; gap:3px 12px; font-size:.92em; margin-top:8px}
@@ -121,12 +143,13 @@ footer.bot .spacer{flex:1}
 .chart-tip{position:absolute; pointer-events:none; background:#fffdf6; border:1px solid #e7d6b5; border-radius:8px;
   padding:4px 8px; font-size:11px; line-height:1.35; color:#2b2118; box-shadow:0 4px 14px rgba(120,90,40,.18);
   opacity:0; transition:opacity .12s; white-space:nowrap; z-index:5}
-@media (max-width:1100px), (max-height:700px){
+@media (max-width:1100px){
   body{overflow:auto}
-  .app{block-size:auto; min-block-size:100dvb; grid-template-rows:auto auto auto auto auto auto;
+  .app{block-size:auto; min-block-size:100dvb; grid-template-rows:auto;
     grid-template-columns:repeat(6,minmax(0,1fr));
-    grid-template-areas:"head head head head head head" "kpis kpis kpis kpis kpis kpis" "rig rig rig net net net" "pay pay pay pool pool pool" "wat wat wat src src src" "foot foot foot foot foot foot"}
-  .panel{min-block-size:180px}
+    grid-template-areas:"head head head head head head" "kpis kpis kpis kpis kpis kpis" "cch cch cch cch cch cch" "rig rig rig net net net" "pay pay pay pool pool pool" "wat wat wat wat wat wat" "src src src src src src" "foot foot foot foot foot foot"}
+  .panel{min-block-size:0}
+  #p-chain-chart{min-block-size:240px}
 }
 @media (max-height:820px){
   .big{font-size:clamp(22px,2.6vw,30px)}
@@ -174,6 +197,34 @@ footer.bot .spacer{flex:1}
     <div class="kpi"><div class="lab">24時間獲得 <span class="en">Earned 24h</span></div><div class="val" id="k-earned24">—</div><div class="note" id="k-earned-note"></div></div>
     <div class="kpi" id="kpi-hash"><div class="lab">ハッシュレート <span class="en">Hashrate (X600)</span></div><div class="val" id="k-hash">—</div><div class="note" id="k-hash-note">未取得 No data</div></div>
     <div class="kpi" id="kpi-payout"><div class="lab">最終着金 <span class="en">Last Payout</span></div><div class="val" id="k-payout">—</div><div class="note" id="k-payout-note"></div></div>
+  </section>
+
+  <section class="panel" id="p-chain-chart">
+    <h2>ブロック高・難易度 時系列 <span class="en">Block Height &amp; Difficulty</span><span class="tag" id="ts-stat">読込中…</span></h2>
+    <div class="body">
+      <div class="ts-toolbar">
+        <div class="ts-seg" role="tablist" aria-label="Series 表示切替">
+          <button type="button" class="active" data-ts-series="both">両方 Both</button>
+          <button type="button" data-ts-series="height">ブロック高 Height</button>
+          <button type="button" data-ts-series="diff">難易度 Diff</button>
+        </div>
+        <div class="ts-seg rng" role="tablist" aria-label="Range 期間切替">
+          <button type="button" class="active" data-ts-range="all">全期間 All</button>
+          <button type="button" data-ts-range="24h">24h</button>
+          <button type="button" data-ts-range="6h">6h</button>
+          <button type="button" data-ts-range="1h">1h</button>
+        </div>
+        <div class="ts-meta">
+          <span><i class="dot-h"></i>Height</span>
+          <span><i class="dot-d"></i>Difficulty</span>
+          <span id="ts-rate">—</span>
+        </div>
+      </div>
+      <div id="chain-ts-wrap">
+        <svg id="chain-ts-svg" role="img" aria-label="Block height and difficulty time series chart"></svg>
+        <div class="ts-tip" id="chain-ts-tip"></div>
+      </div>
+    </div>
   </section>
 
   <section class="panel" id="p-rig">
@@ -776,7 +827,267 @@ function tickClock(){
   const d = new Date();
   $("clock").textContent = d.toLocaleTimeString("ja-JP", {timeZone:"Asia/Tokyo", hour12:false}) + " JST";
 }
+// ---- Interactive Block Height & Difficulty Time-Series Chart
+const TS_STORE_KEY = "corestation_chain_ts_v1";
+let tsSeries = "both";
+let tsRange = "all";
+let tsPoints = [];
+let tsHistoryLoaded = false;
+
+function parseNum(v){
+  if(v == null || v === "") return null;
+  const n = Number(String(v).replace(/[^0-9.eE+-]/g, ""));
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+function loadTsStore(){
+  try {
+    const arr = JSON.parse(localStorage.getItem(TS_STORE_KEY) || "[]");
+    if(Array.isArray(arr)) return arr.filter(p => p && p.t);
+  } catch(e){}
+  return [];
+}
+function saveTsStore(arr){
+  try { localStorage.setItem(TS_STORE_KEY, JSON.stringify(arr.slice(-300))); } catch(e){}
+}
+function mergeTsPoints(items){
+  const map = new Map();
+  for(const p of tsPoints.concat(items)){
+    if(!p || !p.t) continue;
+    const key = Math.round(p.t / 15000) * 15000;
+    const prev = map.get(key) || { t: key, h: null, d: null };
+    if(p.h != null && Number.isFinite(p.h)) prev.h = p.h;
+    if(p.d != null && Number.isFinite(p.d)) prev.d = p.d;
+    if(prev.h != null || prev.d != null) map.set(key, prev);
+  }
+  tsPoints = Array.from(map.values()).sort((a,b) => a.t - b.t).slice(-400);
+}
+function recordLiveChainPoint(live, net, ls){
+  const ch = ((ls && ls.chain) || {}).data || {};
+  const atIso = (live && live.measuredAt) || (net && net.measuredAt) || new Date().toISOString();
+  const t = Date.parse(atIso) || Date.now();
+  const h = parseNum((live && live.blockHeight) || (net && net.blockHeight) || ch.blockHeight);
+  const d = parseNum((live && live.difficulty) || (net && net.difficulty) || ch.difficulty_display || ch.difficulty);
+  if(h != null || d != null){
+    const pt = { t, h, d };
+    mergeTsPoints([pt]);
+    const localOnly = loadTsStore().concat([pt]);
+    saveTsStore(localOnly);
+    renderChainTs();
+  }
+}
+async function loadChainHistory(){
+  mergeTsPoints(loadTsStore());
+  if(!tsHistoryLoaded){
+    try {
+      const hist = await fetchJson("/data/metrics_history.json?_t=" + Date.now());
+      if(Array.isArray(hist)){
+        const items = hist
+          .filter(x => x && x.node === "chain" && x.at)
+          .map(x => ({ t: Date.parse(x.at), h: parseNum(x.blockHeight), d: parseNum(x.difficulty) }))
+          .filter(x => Number.isFinite(x.t) && (x.h != null || x.d != null));
+        mergeTsPoints(items);
+        tsHistoryLoaded = true;
+      }
+    } catch(e){}
+  }
+  renderChainTs();
+}
+function smoothPath(coords){
+  if(!coords.length) return "";
+  if(coords.length === 1) return `M${coords[0][0].toFixed(1)},${coords[0][1].toFixed(1)}`;
+  let d = `M${coords[0][0].toFixed(1)},${coords[0][1].toFixed(1)}`;
+  for(let i=0; i<coords.length-1; i++){
+    const p0 = coords[Math.max(0, i-1)];
+    const p1 = coords[i];
+    const p2 = coords[i+1];
+    const p3 = coords[Math.min(coords.length-1, i+2)];
+    const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ` C${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+function fmtTsTime(ms){
+  return new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(ms));
+}
+function renderChainTs(){
+  const svg = $("chain-ts-svg");
+  const wrap = $("chain-ts-wrap");
+  const tip = $("chain-ts-tip");
+  if(!svg || !wrap) return;
+  const now = Date.now();
+  const cutoffMap = { "1h": 3600e3, "6h": 6*3600e3, "24h": 24*3600e3, "all": Infinity };
+  const cut = cutoffMap[tsRange] || Infinity;
+  const pts = tsPoints.filter(p => now - p.t <= cut);
+  const hPts = pts.filter(p => p.h != null);
+  const dPts = pts.filter(p => p.d != null);
+  const showH = (tsSeries === "both" || tsSeries === "height") && hPts.length > 0;
+  const showD = (tsSeries === "both" || tsSeries === "diff") && dPts.length > 0;
+
+  if(hPts.length >= 2){
+    const dh = hPts[hPts.length-1].h - hPts[0].h;
+    const dtH = Math.max(0.01, (hPts[hPts.length-1].t - hPts[0].t) / 3600e3);
+    const bph = dh / dtH;
+    const secPer = bph > 0 ? (3600 / bph).toFixed(1) : "—";
+    $("ts-rate").textContent = `+${fmtInt(Math.round(dh))} blocks (${secPer}s/blk)`;
+  } else {
+    $("ts-rate").textContent = dPts.length ? `Diff pts: ${dPts.length}` : "—";
+  }
+  $("ts-stat").textContent = `${pts.length} pts · ${tsRange.toUpperCase()}`;
+
+  const W = Math.max(320, Math.round(wrap.clientWidth || 640));
+  const H = Math.max(175, Math.round(wrap.clientHeight || 190));
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  if(!pts.length || (!showH && !showD)){
+    svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="12" fill="#6e5a3e">データ蓄積中 / Collecting time-series points…</text>`;
+    return;
+  }
+  const padL = 56, padR = 54, padT = 16, padB = 26;
+  const pw = Math.max(60, W - padL - padR);
+  const ph = Math.max(40, H - padT - padB);
+  const tMin = pts[0].t;
+  const tMax = pts.length > 1 ? pts[pts.length-1].t : tMin + 60000;
+  const xOf = t => padL + ((t - tMin) / Math.max(1, tMax - tMin)) * pw;
+
+  const hVals = hPts.map(p => p.h);
+  const hMinRaw = hVals.length ? Math.min(...hVals) : 0;
+  const hMaxRaw = hVals.length ? Math.max(...hVals) : 1;
+  const hSpan = Math.max(1, hMaxRaw - hMinRaw);
+  const hMin = hMinRaw - hSpan * 0.08, hMax = hMaxRaw + hSpan * 0.1;
+  const yH = v => padT + ph - ((v - hMin) / Math.max(1, hMax - hMin)) * ph;
+
+  const dVals = dPts.map(p => p.d);
+  const dMinRaw = dVals.length ? Math.min(...dVals) : 0;
+  const dMaxRaw = dVals.length ? Math.max(...dVals) : 1;
+  const dSpan = Math.max(dMaxRaw * 0.02 || 1, dMaxRaw - dMinRaw);
+  const dMin = dMinRaw - dSpan * 0.18, dMax = dMaxRaw + dSpan * 0.22;
+  const yD = v => padT + ph - ((v - dMin) / Math.max(1e-6, dMax - dMin)) * ph;
+
+  let out = `<defs>
+    <linearGradient id="tsGradH" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0369a1" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="tsGradD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b45309" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0.01"/>
+    </linearGradient>
+  </defs>`;
+  // Grid lines
+  for(let i=0; i<=3; i++){
+    const gy = padT + (ph * i / 3);
+    out += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W-padR}" y2="${gy.toFixed(1)}" stroke="#efe2c4" stroke-width="1"/>`;
+    if(showH){
+      const hv = hMax - ((hMax - hMin) * i / 3);
+      out += `<text x="${padL-6}" y="${(gy+3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#0369a1">${fmtInt(Math.round(hv))}</text>`;
+    }
+    if(showD){
+      const dv = dMax - ((dMax - dMin) * i / 3);
+      out += `<text x="${W-padR+6}" y="${(gy+3.5).toFixed(1)}" text-anchor="start" font-size="9.5" fill="#b45309">${dv >= 1000 ? (dv/1000).toFixed(1)+"k" : Math.round(dv)}</text>`;
+    }
+  }
+  // X-axis labels
+  const xTicks = Math.min(4, pts.length);
+  for(let i=0; i<xTicks; i++){
+    const frac = xTicks === 1 ? 0.5 : i / (xTicks - 1);
+    const tx = padL + pw * frac;
+    const tt = tMin + (tMax - tMin) * frac;
+    out += `<text x="${tx.toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="9.5" fill="#6e5a3e">${fmtTsTime(tt)}</text>`;
+  }
+  // Series: Block Height
+  if(showH){
+    const coords = hPts.map(p => [xOf(p.t), yH(p.h)]);
+    const lineD = smoothPath(coords);
+    if(coords.length > 1){
+      const areaD = `${lineD} L${coords[coords.length-1][0].toFixed(1)},${(padT+ph).toFixed(1)} L${coords[0][0].toFixed(1)},${(padT+ph).toFixed(1)} Z`;
+      out += `<path d="${areaD}" fill="url(#tsGradH)"/>`;
+      out += `<path d="${lineD}" fill="none" stroke="#0369a1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    }
+    const lastH = coords[coords.length-1];
+    out += `<circle cx="${lastH[0].toFixed(1)}" cy="${lastH[1].toFixed(1)}" r="3.5" fill="#fffdf6" stroke="#0369a1" stroke-width="2"/>`;
+  }
+  // Series: Difficulty
+  if(showD){
+    const coords = dPts.map(p => [xOf(p.t), yD(p.d)]);
+    const lineD = smoothPath(coords);
+    if(coords.length > 1){
+      const areaD = `${lineD} L${coords[coords.length-1][0].toFixed(1)},${(padT+ph).toFixed(1)} L${coords[0][0].toFixed(1)},${(padT+ph).toFixed(1)} Z`;
+      out += `<path d="${areaD}" fill="url(#tsGradD)"/>`;
+      out += `<path d="${lineD}" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="${tsSeries===both?4 3:0}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    }
+    const lastD = coords[coords.length-1];
+    out += `<circle cx="${lastD[0].toFixed(1)}" cy="${lastD[1].toFixed(1)}" r="3.5" fill="#fffdf6" stroke="#b45309" stroke-width="2"/>`;
+  }
+  // Hover crosshair + dots
+  out += `<line id="ts-cx" x1="0" y1="${padT}" x2="0" y2="${padT+ph}" stroke="#6e5a3e" stroke-width="1" stroke-dasharray="3 2" opacity="0"/>`;
+  out += `<circle id="ts-dh" r="4.5" fill="#0369a1" stroke="#fff" stroke-width="1.5" opacity="0"/>`;
+  out += `<circle id="ts-dd" r="4.5" fill="#b45309" stroke="#fff" stroke-width="1.5" opacity="0"/>`;
+  out += `<rect id="ts-hit" x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="transparent"/>`;
+  svg.innerHTML = out;
+
+  const hit = svg.querySelector("#ts-hit");
+  const cx = svg.querySelector("#ts-cx");
+  const dhEl = svg.querySelector("#ts-dh");
+  const ddEl = svg.querySelector("#ts-dd");
+  const move = ev => {
+    const r = svg.getBoundingClientRect();
+    const px = ((ev.clientX - r.left) / r.width) * W;
+    const targetT = tMin + Math.max(0, Math.min(1, (px - padL) / pw)) * (tMax - tMin);
+    let best = pts[0], bestDist = Infinity;
+    for(const p of pts){ const dist = Math.abs(p.t - targetT); if(dist < bestDist){ bestDist = dist; best = p; } }
+    const x = xOf(best.t);
+    cx.setAttribute("x1", x); cx.setAttribute("x2", x); cx.setAttribute("opacity", "0.7");
+    if(showH && best.h != null){ dhEl.setAttribute("cx", x); dhEl.setAttribute("cy", yH(best.h)); dhEl.setAttribute("opacity", "1"); } else dhEl.setAttribute("opacity", "0");
+    if(showD && best.d != null){ ddEl.setAttribute("cx", x); ddEl.setAttribute("cy", yD(best.d)); ddEl.setAttribute("opacity", "1"); } else ddEl.setAttribute("opacity", "0");
+    let html = `<strong>${fmtTsTime(best.t)} JST</strong>`;
+    if(best.h != null) html += `<br><span style="color:#0369a1">●</span> Block: <b>${fmtInt(best.h)}</b>`;
+    if(best.d != null) html += `<br><span style="color:#b45309">●</span> Diff: <b>${fmtInt(Math.round(best.d))}</b>`;
+    tip.innerHTML = html;
+    tip.classList.add("show");
+    const wr = wrap.getBoundingClientRect();
+    const tipX = Math.max(6, Math.min(ev.clientX - wr.left + 12, wr.width - 155));
+    const tipY = Math.max(4, ev.clientY - wr.top - 58);
+    tip.style.left = tipX + "px";
+    tip.style.top = tipY + "px";
+  };
+  const leave = () => {
+    cx.setAttribute("opacity", "0"); dhEl.setAttribute("opacity", "0"); ddEl.setAttribute("opacity", "0");
+    tip.classList.remove("show");
+  };
+  hit.addEventListener("pointermove", move);
+  hit.addEventListener("pointerdown", move);
+  hit.addEventListener("pointerleave", leave);
+}
+
+document.querySelectorAll("[data-ts-series]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    tsSeries = btn.dataset.tsSeries;
+    document.querySelectorAll("[data-ts-series]").forEach(b => b.classList.toggle("active", b === btn));
+    renderChainTs();
+  });
+});
+document.querySelectorAll("[data-ts-range]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    tsRange = btn.dataset.tsRange;
+    document.querySelectorAll("[data-ts-range]").forEach(b => b.classList.toggle("active", b === btn));
+    renderChainTs();
+  });
+});
+if(typeof ResizeObserver !== "undefined"){
+  new ResizeObserver(() => renderChainTs()).observe($("chain-ts-wrap"));
+}
+
+// Hook live chain readings into time-series chart
+const _origRender = render;
+render = function(ls, net, workersApi, watcher, live){
+  _origRender(ls, net, workersApi, watcher, live);
+  if(live || net) recordLiveChainPoint(live, net, ls);
+};
+
 tickClock(); setInterval(tickClock, 1000);
+loadChainHistory();
 loadAll();
 loadDaily();
 setInterval(loadAll, 60000);
