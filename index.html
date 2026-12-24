@@ -698,6 +698,8 @@ async function loadAll(){
 }
 
 let walletBalPts = [];
+let walletFullPts = [];
+let walletFullLoaded = false;
 let lastKnownBal = null;
 async function fetchDailyTxs(wallet){
   const target = wallet || activeWallet;
@@ -981,6 +983,15 @@ async function loadChainHistory(){
     }
     if(collected.length){ mergeTsPoints(collected); tsHistoryLoaded = true; }
   }
+  if(isDefaultWallet() && !walletFullLoaded){
+    try {
+      const wh = await fetchJson("/data/wallet_history.json?_t=" + Date.now());
+      if(wh && Array.isArray(wh.points) && wh.points.length){
+        walletFullPts = wh.points.filter(x => x && Number.isFinite(x.t) && Number.isFinite(x.v));
+        walletFullLoaded = true;
+      }
+    } catch(e){}
+  }
   renderChainTs();
 }
 function smoothPath(coords){
@@ -1045,7 +1056,10 @@ function renderChainTs(){
       }
     }
   }
-  const balPts = walletBalPts.filter(p => now - p.t <= cut);
+  const balBase = (isDefaultWallet() && walletFullPts.length)
+    ? (lastKnownBal != null ? walletFullPts.concat([{ t: Date.now(), v: lastKnownBal }]) : walletFullPts)
+    : walletBalPts;
+  const balPts = balBase.filter(p => now - p.t <= cut);
   const showBal = tsSeries === "bal" && balPts.length > 0;
   const showBt = tsSeries === "bt" && btPts.length > 0;
   const showHr = tsSeries === "nethr" && hrPts.length > 0;
@@ -1191,7 +1205,8 @@ function renderChainTs(){
     const avgV = vals.reduce((a,b)=>a+b,0) / vals.length;
     if(showBal){
       const dBal = activeDerived[activeDerived.length-1].v - activeDerived[0].v;
-      $("ts-rate").textContent = `${dBal >= 0 ? "+" : ""}${fmtXcb(dBal)} XCB (${activeDerived.length} tx)`;
+      const unitLbl = (isDefaultWallet() && walletFullPts.length) ? "日" : "tx";
+      $("ts-rate").textContent = `${dBal >= 0 ? "+" : ""}${fmtXcb(dBal)} XCB (${activeDerived.length}${unitLbl})`;
     } else {
       $("ts-rate").textContent = showHr ? `平均 Avg ${(avgV/1e6).toFixed(1)} MH/s` : `平均 Avg ${avgV.toFixed(2)} s/blk`;
     }
