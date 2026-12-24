@@ -107,9 +107,17 @@ def audit_japanese_html(html: str) -> list[str]:
     hg = _HANGUL_RE.findall(text)
     if hg:
         issues.append(f"hangul({len(hg)})")
+    cn_cp932 = []
+    for ch in text:
+        if "\u4e00" <= ch <= "\u9fff":
+            try:
+                ch.encode("cp932")
+            except UnicodeEncodeError:
+                cn_cp932.append(ch)
     cn = _CN_LEAK_RE.findall(text)
-    if cn:
-        issues.append(f"cn_leak({len(cn)}:{",".join(sorted(set(cn))[:5])})")
+    if cn_cp932 or cn:
+        sample = sorted(set(cn_cp932 + cn))[:6]
+        issues.append(f"cn_leak({len(cn_cp932) + len(cn)}:{",".join(sample)})")
     md = _RAW_MD_BOLD_RE.findall(text)
     if md:
         issues.append(f"raw_md_bold({len(md)})")
