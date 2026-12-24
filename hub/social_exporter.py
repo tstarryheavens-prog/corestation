@@ -15,7 +15,13 @@ import json
 import ssl
 import urllib.request
 import urllib.error
+import shutil
+import subprocess
 from pathlib import Path
+
+JA_ARTICLES_DIR = Path("/home/miner/apps/CoreGeeksEXp/articles")
+X_POSTER_PYTHON = Path("/home/miner/apps/venv/bin/python")
+X_POSTER_SCRIPT = Path("/home/miner/apps/SmartAILife/tools/x_autoposter/x_poster.py")
 
 WORKSPACE_DIR = Path("/home/miner/apps/CoreGeeksEXp")
 EN_ARTICLES_DIR = WORKSPACE_DIR / "en/articles"
@@ -48,8 +54,12 @@ def parse_html_meta(html_path: Path) -> dict:
 
 def generate_social_payload(slug: str, publish: bool = False):
     html_file = EN_ARTICLES_DIR / f"{slug}.html"
+    is_en = True
     if not html_file.exists():
-        print(f"Error: {html_file} not found.", file=sys.stderr)
+        html_file = JA_ARTICLES_DIR / f"{slug}.html"
+        is_en = False
+    if not html_file.exists():
+        print(f"Error: article html not found for slug={slug}", file=sys.stderr)
         return
 
     meta = parse_html_meta(html_file)
@@ -121,32 +131,25 @@ By configuring HugePages and locking threads to physical cores across dual-CCD R
     print(f"✅ Generated social distribution payload for '{slug}':\n   Saved to: {out_file}")
 
     if publish:
-        cfg = load_config()
-        webhook_url = cfg.get("make_webhook_url", DEFAULT_WEBHOOK)
-
-        payload = {
-            "slug": slug,
-            "title": title,
-            "url": url,
-            "tweet_1": tweet_1,
-            "tweet_2": tweet_2,
-            "tweet_3": tweet_3,
-            "reddit_title": reddit_title,
-            "reddit_body": reddit_body
-        }
-
-        print("🚀 Dispatching automated social payload to Make.com Webhook...")
-        req = urllib.request.Request(
-            webhook_url,
-            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-            headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": "CoreStation-Social-Bot/1.0"}
-        )
+        article_url = f"https://corestation.pages.dev/{en/ if is_en else }articles/{slug}.html"
+        post_text = f"{title[:90]}\n\n{article_url}\n#XCB #CoreBlockchain" if not is_en else tweet_1.replace(url, article_url)
+        if not X_POSTER_SCRIPT.exists():
+            print(f"❌ x_poster.py not found: {X_POSTER_SCRIPT}", file=sys.stderr)
+            return
+        py_bin = str(X_POSTER_PYTHON) if X_POSTER_PYTHON.exists() else sys.executable
+        cmd = [py_bin, str(X_POSTER_SCRIPT), "post", "--text", post_text]
+        if shutil.which("xvfb-run"):
+            cmd = ["xvfb-run", "-a", *cmd]
+        print("🚀 Dispatching post directly via x_poster.py (Make.com replaced)...")
         try:
-            with urllib.request.urlopen(req, timeout=15, context=ssl_ctx) as res:
-                body = res.read().decode("utf-8")
-                print(f"🎉 Successfully dispatched to Make.com! Response: {body}")
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+            print(res.stdout)
+            if res.returncode != 0:
+                print(f"❌ x_poster.py failed (rc={res.returncode}): {res.stderr}", file=sys.stderr)
+            else:
+                print("🎉 Successfully posted to X via x_poster.py!")
         except Exception as e:
-            print(f"❌ Failed to dispatch to Make.com Webhook: {e}", file=sys.stderr)
+            print(f"❌ Failed to run x_poster.py: {e}", file=sys.stderr)
 
 if __name__ == "__main__":
     slug_arg = "ryzen-7950x-xcb-mining-efficiency-eco-mode"

@@ -29,7 +29,26 @@ body{
   color:var(--text); font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Segoe UI",system-ui,sans-serif;
   font-size:clamp(12px, .85vw + 9px, 15px); line-height:1.45;
 }
-body{overflow:hidden}
+html{scroll-behavior:smooth}
+body{overflow-y:auto; overflow-x:hidden}
+#videos{padding:14px 12px 24px; background:var(--bg); border-top:1px solid var(--line)}
+#videos .v-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:10px;
+  padding:8px 14px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius)}
+#videos .v-head h2{margin:0; font-size:1.08em}
+#videos .v-head .v-sub{font-size:.8em; color:var(--muted)}
+#videos .v-head .v-right{margin-inline-start:auto; font-size:.8em; display:flex; gap:12px}
+.v-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:12px}
+.v-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; transition:transform .16s ease, box-shadow .16s ease}
+.v-card:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(80,55,20,.14)}
+.v-thumb{position:relative; aspect-ratio:16/9; background:#1e293b; overflow:hidden; display:block}
+.v-thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.v-badge{position:absolute; top:8px; left:8px; padding:2px 8px; border-radius:999px; font-size:.7em; font-weight:700; color:#fff; background:#b91c1c}
+.v-badge.long{background:#0369a1}
+.v-dur{position:absolute; right:8px; bottom:8px; padding:1px 6px; border-radius:6px; font-size:.7em; font-weight:700; color:#fff; background:rgba(0,0,0,.72); font-variant-numeric:tabular-nums}
+.v-body{padding:9px 11px; display:flex; flex-direction:column; gap:4px; flex:1}
+.v-title{font-size:.86em; font-weight:700; line-height:1.3; color:var(--text)}
+.v-title-en{font-size:.74em; color:var(--cyan); line-height:1.25}
+.v-meta{margin-top:auto; padding-top:6px; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:.74em; color:var(--muted)}
 .app{
   block-size:100dvb; inline-size:100%;
   display:grid; gap:7px; padding:7px 9px;
@@ -303,6 +322,7 @@ footer.bot .spacer{flex:1}
     <span><a href="/full.html">フル版 <span class="en">Full Dashboard</span></a></span>
     <span><a href="/full.html#articles">記事 <span class="en">Articles</span></a></span>
     <span><a href="/en/articles/coreminer-linux-wsl2-tuning-guide.html">英語記事 <span class="en">EN Articles</span></a></span>
+    <span><a href="#videos">動画一覧 <span class="en">Videos ↓</span></a></span>
     <span><a href="https://www.youtube.com/@PotoRuthege" target="_blank" rel="noopener">YouTube <span class="en">Shorts</span></a></span>
     <span><a href="https://eosinophilicgastroenteritis-ege.pages.dev/ai-living-lab" target="_blank" rel="noopener">EmDash <span class="en">Posts</span></a></span>
     <span><a href="/privacy.html">プライバシー <span class="en">Privacy</span></a></span>
@@ -310,6 +330,20 @@ footer.bot .spacer{flex:1}
     <span>CoreStation · 日英併記ダッシュボード <span class="en">Bilingual Dashboard</span></span>
   </footer>
 </div>
+
+<section id="videos" aria-label="Videos 動画アーカイブ">
+  <div class="v-head">
+    <h2>動画アーカイブ <span class="en">Videos &amp; Shorts</span></h2>
+    <span class="v-sub">公開済みの CoreStation 関連動画（今後自動追加）</span>
+    <span class="v-right">
+      <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ ダッシュボードへ戻る</a>
+      <a id="v-channel" href="https://www.youtube.com/channel/UCIEwi3SVgp3ac-AuIn7l5JQ" target="_blank" rel="noopener">YouTube チャンネル</a>
+    </span>
+  </div>
+  <div class="v-grid" id="video-grid">
+    <div class="muted" style="padding:12px">動画一覧を読み込み中… Loading videos…</div>
+  </div>
+</section>
 
 <script>
 "use strict";
@@ -1097,6 +1131,43 @@ render = function(ls, net, workersApi, watcher, live){
 };
 
 tickClock(); setInterval(tickClock, 1000);
+async function loadVideos(){
+  const grid = $("video-grid");
+  if(!grid) return;
+  try {
+    const data = await fetchJson("/data/videos.json?_t=" + Date.now());
+    const list = (data && Array.isArray(data.videos)) ? data.videos : [];
+    if(data && data.channelUrl && $("v-channel")) $("v-channel").href = data.channelUrl;
+    if(!list.length){
+      grid.innerHTML = `<div class="muted" style="padding:12px">まだ動画がありません No videos yet</div>`;
+      return;
+    }
+    const escV = s => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
+    grid.innerHTML = list.map(v => {
+      const thumb = `https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg`;
+      const isLong = v.kind === "long";
+      return `<article class="v-card">
+        <a class="v-thumb" href="${escV(v.url)}" target="_blank" rel="noopener">
+          <img src="${thumb}" alt="${escV(v.title)}" loading="lazy">
+          <span class="v-badge${isLong ? " long" : ""}">${isLong ? "LONG" : "SHORTS"}</span>
+          ${v.duration ? `<span class="v-dur">${escV(v.duration)}</span>` : ""}
+        </a>
+        <div class="v-body">
+          <a class="v-title" href="${escV(v.url)}" target="_blank" rel="noopener">${escV(v.title)}</a>
+          ${v.titleEn ? `<div class="v-title-en">${escV(v.titleEn)}</div>` : ""}
+          <div class="v-meta">
+            <span>${escV(v.publishedAt || "")}</span>
+            ${v.articleUrl ? `<a href="${escV(v.articleUrl)}">記事を読む Article →</a>` : `<a href="${escV(v.url)}" target="_blank" rel="noopener">視聴 Watch →</a>`}
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+  } catch(e){
+    grid.innerHTML = `<div class="muted" style="padding:12px">動画一覧の取得に失敗しました Failed to load videos</div>`;
+  }
+}
+
+loadVideos();
 loadChainHistory();
 loadAll();
 loadDaily();
