@@ -236,6 +236,7 @@ footer.bot .spacer{flex:1}
           <button type="button" data-ts-series="diff">難易度 Diff</button>
           <button type="button" data-ts-series="bt">生成間隔 s/blk</button>
           <button type="button" data-ts-series="nethr">推定 H/s</button>
+          <button type="button" data-ts-series="bal">残高 XCB</button>
         </div>
         <div class="ts-seg rng" role="tablist" aria-label="Range 期間切替">
           <button type="button" class="active" data-ts-range="all">全期間 All</button>
@@ -420,6 +421,7 @@ function render(ls, net, workersApi, watcher, live){
   const earn24 = (live && live.earnedXcb24h != null) ? live.earnedXcb24h : (useSnap ? chain.earnedXcb24h : null);
   const earn7d = (live && live.earnedXcb7d != null) ? live.earnedXcb7d : (useSnap ? chain.earnedXcb7d : null);
   const earn30d = (live && live.earnedXcb30d != null) ? live.earnedXcb30d : (useSnap ? chain.earnedXcb30d : null);
+  if(balVal != null && isFinite(Number(balVal))) lastKnownBal = Number(balVal);
   $("k-balance").innerHTML = `${fmtXcb(balVal)}<span class="unit">XCB</span>`;
   $("k-wallet").textContent = shortWallet(activeWallet);
   $("k-wallet").title = activeWallet;
@@ -695,9 +697,11 @@ async function loadAll(){
   if(live) render(ls, net, wk, wat, live);
 }
 
+let walletBalPts = [];
+let lastKnownBal = null;
 async function fetchDailyTxs(wallet){
   const target = wallet || activeWallet;
-  const seen = new Set(); const events = [];
+  const seen = new Set(); const events = []; const netDeltas = [];
   const cutoff = Date.now()/1000 - 15*86400;
   for(let page=1; page<=3; page++){
     let data = null;
@@ -726,16 +730,41 @@ async function fetchDailyTxs(wallet){
       oldest = Math.min(oldest, bt);
       const txid = t.txid || "";
       if(txid){ if(seen.has(txid)) continue; seen.add(txid); }
-      let inbound = 0;
+      let inbound = 0, outbound = 0;
       for(const v of (t.vout || [])){
         if((v.addresses||[]).includes(target)){
           const val = parseFloat(v.value || "0") / 1e18;
           if(isFinite(val)) inbound += val;
         }
       }
+      for(const vin of (t.vin || [])){
+        if((vin.addresses||[]).includes(target)){
+          const val = parseFloat(vin.value || "0") / 1e18;
+          if(isFinite(val)) outbound += val;
+        }
+      }
+      const delta = inbound - outbound;
+      if(Math.abs(delta) > 0) netDeltas.push({ t: bt * 1000, delta });
       if(inbound > 0) events.push({bt, inbound});
     }
     if(oldest < cutoff) break;
+  }
+  // Reconstruct wallet balance curve backward from live balance
+  if(target === activeWallet && netDeltas.length){
+    const anchorBal = lastKnownBal;
+    if(anchorBal != null && isFinite(anchorBal)){
+      netDeltas.sort((a,b) => b.t - a.t);
+      const pts = [];
+      let bal = anchorBal;
+      pts.push({ t: Date.now(), v: Math.max(0, bal) });
+      for(const d of netDeltas){
+        pts.push({ t: d.t, v: Math.max(0, bal) });
+        bal -= d.delta;
+      }
+      pts.reverse();
+      walletBalPts = pts;
+      if(tsSeries === "bal") renderChainTs();
+    }
   }
   return events;
 }
@@ -863,6 +892,7 @@ function applyWallet(nextRaw){
   if(lastState.ls || lastState.net || lastState.wk || lastState.wat){
     render(lastState.ls, lastState.net, lastState.wk, lastState.wat, null);
   }
+  walletBalPts = []; lastKnownBal = null;
   $("daily-chart").innerHTML = `<span class="muted">読込中 Loading…</span>`;
   $("daily-total").textContent = "";
   loadAll();
@@ -1015,12 +1045,17 @@ function renderChainTs(){
       }
     }
   }
+  const balPts = walletBalPts.filter(p => now - p.t <= cut);
+  const showBal = tsSeries === "bal" && balPts.length > 0;
   const showBt = tsSeries === "bt" && btPts.length > 0;
   const showHr = tsSeries === "nethr" && hrPts.length > 0;
   const showH = (tsSeries === "both" || tsSeries === "height") && hPts.length > 0;
   const showD = (tsSeries === "both" || tsSeries === "diff") && dPts.length > 0;
   const leg1 = $("ts-leg-1"), leg2 = $("ts-leg-2");
-  if(showBt){
+  if(showBal){
+    if(leg1) leg1.innerHTML = `<i class="dot-h" style="background:#0f766e"></i>Balance (XCB)`;
+    if(leg2) leg2.textContent = "";
+  } else if(showBt){
     if(leg1) leg1.innerHTML = `<i class="dot-h" style="background:#047857"></i>Block time (s/blk)`;
     if(leg2) leg2.textContent = "";
   } else if(showHr){
@@ -1045,15 +1080,16 @@ function renderChainTs(){
   const W = Math.max(320, Math.round(wrap.clientWidth || 640));
   const H = Math.max(110, Math.round(wrap.clientHeight || 150));
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  if(!pts.length || (!showH && !showD && !showBt && !showHr)){
+  if((!pts.length && !showBal) || (!showH && !showD && !showBt && !showHr && !showBal)){
     svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="12" fill="#6e5a3e">データ蓄積中 / Collecting time-series points…</text>`;
     return;
   }
   const padL = 56, padR = 54, padT = 16, padB = 26;
   const pw = Math.max(60, W - padL - padR);
   const ph = Math.max(40, H - padT - padB);
-  const tMin = pts[0].t;
-  const tMax = pts.length > 1 ? pts[pts.length-1].t : tMin + 60000;
+  const tSrc = showBal ? balPts : pts;
+  const tMin = tSrc[0].t;
+  const tMax = tSrc.length > 1 ? tSrc[tSrc.length-1].t : tMin + 60000;
   const spanMs = tMax - tMin;
   const xOf = t => padL + ((t - tMin) / Math.max(1, tMax - tMin)) * pw;
 
@@ -1128,7 +1164,8 @@ function renderChainTs(){
   }
   // Derived single series: Block Time (s/blk)
   let activeDerived = null, derivedColor = "#047857", derivedUnit = "s/blk", yDer = null;
-  if(showBt){ activeDerived = btPts; derivedColor = "#047857"; derivedUnit = "s/blk"; }
+  if(showBal){ activeDerived = balPts; derivedColor = "#0f766e"; derivedUnit = "XCB"; }
+  else if(showBt){ activeDerived = btPts; derivedColor = "#047857"; derivedUnit = "s/blk"; }
   else if(showHr){ activeDerived = hrPts; derivedColor = "#7c3aed"; derivedUnit = "MH/s"; }
   if(activeDerived && activeDerived.length){
     const vals = activeDerived.map(p => p.v);
@@ -1141,7 +1178,7 @@ function renderChainTs(){
     for(let i=0; i<=3; i++){
       const gy = padT + (ph * i / 3);
       const gv = vMax - ((vMax - vMin) * i / 3);
-      const txt = showHr ? (gv/1e6).toFixed(1) + "M" : gv.toFixed(1) + "s";
+      const txt = showBal ? fmtXcb(gv) : (showHr ? (gv/1e6).toFixed(1) + "M" : gv.toFixed(1) + "s");
       out += `<text x="${padL-6}" y="${(gy+3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="${derivedColor}">${txt}</text>`;
     }
     if(coords.length > 1){
@@ -1152,7 +1189,12 @@ function renderChainTs(){
     const lastV = coords[coords.length-1];
     out += `<circle cx="${lastV[0].toFixed(1)}" cy="${lastV[1].toFixed(1)}" r="3.5" fill="#fffdf6" stroke="${derivedColor}" stroke-width="2"/>`;
     const avgV = vals.reduce((a,b)=>a+b,0) / vals.length;
-    $("ts-rate").textContent = showHr ? `平均 Avg ${(avgV/1e6).toFixed(1)} MH/s` : `平均 Avg ${avgV.toFixed(2)} s/blk`;
+    if(showBal){
+      const dBal = activeDerived[activeDerived.length-1].v - activeDerived[0].v;
+      $("ts-rate").textContent = `${dBal >= 0 ? "+" : ""}${fmtXcb(dBal)} XCB (${activeDerived.length} tx)`;
+    } else {
+      $("ts-rate").textContent = showHr ? `平均 Avg ${(avgV/1e6).toFixed(1)} MH/s` : `平均 Avg ${avgV.toFixed(2)} s/blk`;
+    }
   }
 
   // Historical milestone event pins
@@ -1203,7 +1245,9 @@ function renderChainTs(){
       cx.setAttribute("x1", xD2); cx.setAttribute("x2", xD2);
       dhEl.setAttribute("cx", xD2); dhEl.setAttribute("cy", yDer(bd.v)); dhEl.setAttribute("fill", derivedColor); dhEl.setAttribute("opacity", "1");
       ddEl.setAttribute("opacity", "0");
-      html = `<strong>${fmtTsTime(bd.t, spanMs)}</strong><br><span style="color:${derivedColor}">●</span> ${showHr ? "Est. Hashrate" : "Block time"}: <b>${showHr ? (bd.v/1e6).toFixed(2) + " MH/s" : bd.v.toFixed(2) + " s/blk"}</b>`;
+      const dLabel = showBal ? "Balance" : (showHr ? "Est. Hashrate" : "Block time");
+      const dVal = showBal ? fmtXcb(bd.v) + " XCB" : (showHr ? (bd.v/1e6).toFixed(2) + " MH/s" : bd.v.toFixed(2) + " s/blk");
+      html = `<strong>${fmtTsTime(bd.t, spanMs)}</strong><br><span style="color:${derivedColor}">●</span> ${dLabel}: <b>${dVal}</b>`;
     } else {
       dhEl.setAttribute("fill", "#0369a1");
       if(best.h != null) html += `<br><span style="color:#0369a1">●</span> Block: <b>${fmtInt(best.h)}</b>`;
