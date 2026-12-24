@@ -155,9 +155,16 @@ footer.bot .spacer{flex:1}
 .chart-head{display:flex; justify-content:space-between; gap:8px; font-size:.82em; color:var(--muted); margin-top:4px}
 #daily-chart{position:relative; flex:1 1 auto; min-height:48px; display:flex}
 #daily-chart svg{width:100%; height:100%; min-height:0}
-#p-pool .body{display:flex; flex-direction:column}
+#p-pool .body{display:flex; flex-direction:column; gap:2px; overflow:hidden}
 #p-pool .body>*{flex:none}
-#p-pool #daily-chart{flex:1 1 auto}
+#p-pool .pool-meta{display:flex; flex-wrap:wrap; align-items:center; gap:2px 14px; font-size:.82em; line-height:1.3}
+#p-pool .pool-meta .pm-item{display:inline-flex; align-items:baseline; gap:5px; white-space:nowrap}
+#p-pool .pool-meta .pm-lab{color:var(--muted)}
+#p-pool .pool-meta .pm-val{font-weight:700}
+#p-pool #pool-note{margin:0; font-size:.76em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#p-pool .chart-head{margin-top:2px; font-size:.78em}
+#p-pool #daily-chart{flex:1 1 auto; min-height:92px; width:100%; overflow:hidden}
+#p-pool #daily-chart svg{width:100%; height:100%; display:block}
 #daily-chart .bar{cursor:pointer}
 #daily-chart .bar:hover{filter:brightness(1.3)}
 .chart-tip{position:absolute; pointer-events:none; background:#fffdf6; border:1px solid #e7d6b5; border-radius:8px;
@@ -229,11 +236,12 @@ footer.bot .spacer{flex:1}
           <button type="button" data-ts-series="diff">難易度 Diff</button>
         </div>
         <div class="ts-seg rng" role="tablist" aria-label="Range 期間切替">
-          <button type="button" class="active" data-ts-range="all">全期間 30d</button>
+          <button type="button" class="active" data-ts-range="all">全期間 All</button>
+          <button type="button" data-ts-range="1y">1y</button>
+          <button type="button" data-ts-range="30d">30d</button>
           <button type="button" data-ts-range="7d">7d</button>
           <button type="button" data-ts-range="24h">24h</button>
           <button type="button" data-ts-range="6h">6h</button>
-          <button type="button" data-ts-range="1h">1h</button>
         </div>
         <div class="ts-meta">
           <span><i class="dot-h"></i>Height</span>
@@ -288,11 +296,11 @@ footer.bot .spacer{flex:1}
   <section class="panel" id="p-pool">
     <h2>プール <span class="en">Pool</span><span class="tag" id="pool-measured"></span></h2>
     <div class="body">
-      <dl class="kgrid">
-        <dt>プールAPI <span class="en">Pool API</span></dt><dd id="pool-api">—</dd>
-        <dt>ストラタム <span class="en">Stratum</span></dt><dd id="pool-stratum">CatchThatRabbit :8008</dd>
-      </dl>
-      <p class="muted" id="pool-note" style="margin:8px 0 0"></p>
+      <div class="pool-meta">
+        <span class="pm-item"><span class="pm-lab">API</span><span class="pm-val" id="pool-api">—</span></span>
+        <span class="pm-item"><span class="pm-lab">Stratum</span><span class="pm-val" id="pool-stratum">CatchThatRabbit :8008</span></span>
+      </div>
+      <p class="muted" id="pool-note"></p>
       <div class="chart-head"><span>日別着金 14日 <span class="en">Daily XCB (14d)</span></span><span id="daily-total"></span></div>
       <div id="daily-chart" title="JST日別・受取vout合計 / per JST day, inbound vout sum"><span class="muted">読込中 Loading…</span></div>
     </div>
@@ -746,26 +754,32 @@ function renderDaily(events){
   const total = vals.reduce((a,b)=>a+b,0);
   const max = Math.max.apply(null, vals.concat([0.0001]));
   $("daily-total").textContent = events.length ? `合計 Total ${fmtXcb(total)} XCB` : "";
-  const W=320, H=104, base=84, top=10, bw=W/14;
+  const W = Math.max(320, Math.round(el.clientWidth || 620));
+  const H = Math.max(92, Math.round(el.clientHeight || 130));
+  const padL = 6, padR = 6, top = 16, padB = 18;
+  const base = H - padB;
+  const pw = Math.max(100, W - padL - padR);
+  const bw = pw / 14;
   let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Daily XCB received bar chart">`;
-  for(let g=1; g<=4; g++){
-    const gy = base - (base-top)*g/4;
-    svg += `<line x1="0" y1="${gy.toFixed(1)}" x2="${W}" y2="${gy.toFixed(1)}" stroke="#f3e7cb" stroke-width="1"/>`;
+  for(let g=1; g<=3; g++){
+    const gy = base - (base-top)*g/3;
+    svg += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W-padR}" y2="${gy.toFixed(1)}" stroke="#f0e2c3" stroke-width="1"/>`;
   }
-  svg += `<text x="2" y="${top+1}" font-size="6.5" fill="#6e5a3e">max ${fmtXcb(max)}</text>`;
+  svg += `<text x="${padL+2}" y="${top-4}" font-size="10" fill="#6e5a3e">max ${fmtXcb(max)} XCB</text>`;
   vals.forEach((v,i)=>{
     if(days[i] < coveredFrom) return;
-    const h = v > 0 ? Math.max(2, (v/max)*(base-top)) : 1;
-    const x = i*bw+2, w = bw-4, y = base-h;
+    const h = v > 0 ? Math.max(3, (v/max)*(base-top)) : 2;
+    const gap = Math.max(2, Math.min(6, bw * 0.16));
+    const x = padL + i*bw + gap/2, w = Math.max(4, bw - gap), y = base - h;
     const isToday = i === vals.length-1;
     const fill = v<=0 ? "#e7d6b5" : (isToday ? "#b45309" : "#0369a1");
-    const cx = (i*bw+bw/2).toFixed(1);
-    svg += `<rect class="bar" data-date="${days[i]}" data-val="${v}" data-count="${counts.get(days[i])||0}" data-cx="${cx}" data-top="${y.toFixed(1)}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${fill}"/>`;
-    svg += `<text x="${cx}" y="${base+9}" font-size="7.2" fill="#6e5a3e" text-anchor="middle">${days[i].slice(5)}</text>`;
+    const cx = (padL + i*bw + bw/2).toFixed(1);
+    svg += `<rect class="bar" data-date="${days[i]}" data-val="${v}" data-count="${counts.get(days[i])||0}" data-cx="${cx}" data-top="${y.toFixed(1)}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${fill}"/>`;
+    svg += `<text x="${cx}" y="${H-4}" font-size="10" fill="#6e5a3e" text-anchor="middle">${days[i].slice(5)}</text>`;
   });
-  svg += `<line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="#e7d6b5" stroke-width="1"/>`;
+  svg += `<line x1="${padL}" y1="${base}" x2="${W-padR}" y2="${base}" stroke="#d9c398" stroke-width="1"/>`;
   svg += `<line id="cg-guide" x1="0" y1="${top}" x2="0" y2="${base}" stroke="#b45309" stroke-width="1" stroke-dasharray="3 2" opacity="0"/>`;
-  svg += `<text id="cg-val" x="0" y="0" font-size="8" font-weight="700" fill="#2b2118" text-anchor="middle" opacity="0"></text>`;
+  svg += `<text id="cg-val" x="0" y="0" font-size="10.5" font-weight="700" fill="#2b2118" text-anchor="middle" opacity="0"></text>`;
   svg += `</svg><div class="chart-tip"></div>`;
   el.innerHTML = svg;
   const tip = el.querySelector(".chart-tip");
@@ -807,6 +821,7 @@ async function loadDaily(){
       $("daily-total").textContent = "";
       return;
     }
+    lastDailyEvents = events;
     renderDaily(events);
   }catch(e){
     if(w !== activeWallet) return;
@@ -895,7 +910,7 @@ function mergeTsPoints(items){
     if(p.d != null && Number.isFinite(p.d)) prev.d = p.d;
     if(prev.h != null || prev.d != null) map.set(key, prev);
   }
-  tsPoints = Array.from(map.values()).sort((a,b) => a.t - b.t).slice(-400);
+  tsPoints = Array.from(map.values()).sort((a,b) => a.t - b.t).slice(-1200);
 }
 function recordLiveChainPoint(live, net, ls){
   const ch = ((ls && ls.chain) || {}).data || {};
@@ -953,8 +968,22 @@ function smoothPath(coords){
   }
   return d;
 }
-function fmtTsTime(ms){
+function fmtTsTime(ms, spanMs){
+  if(spanMs && spanMs > 120 * 86400e3){
+    return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit"}).format(new Date(ms));
+  }
   return new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(ms));
+}
+function fmtDiffShort(v){
+  if(v >= 1e9) return (v/1e9).toFixed(2) + "G";
+  if(v >= 1e6) return (v/1e6).toFixed(1) + "M";
+  if(v >= 1e3) return (v/1e3).toFixed(0) + "k";
+  return String(Math.round(v));
+}
+function fmtHeightShort(v){
+  if(v >= 1e6) return (v/1e6).toFixed(1) + "M";
+  if(v >= 1e3) return (v/1e3).toFixed(0) + "k";
+  return fmtInt(Math.round(v));
 }
 function renderChainTs(){
   const svg = $("chain-ts-svg");
@@ -962,7 +991,7 @@ function renderChainTs(){
   const tip = $("chain-ts-tip");
   if(!svg || !wrap) return;
   const now = Date.now();
-  const cutoffMap = { "1h": 3600e3, "6h": 6*3600e3, "24h": 24*3600e3, "7d": 7*86400e3, "all": Infinity };
+  const cutoffMap = { "1h": 3600e3, "6h": 6*3600e3, "24h": 24*3600e3, "7d": 7*86400e3, "30d": 30*86400e3, "1y": 365*86400e3, "all": Infinity };
   const cut = cutoffMap[tsRange] || Infinity;
   const pts = tsPoints.filter(p => now - p.t <= cut);
   const hPts = pts.filter(p => p.h != null);
@@ -993,6 +1022,7 @@ function renderChainTs(){
   const ph = Math.max(40, H - padT - padB);
   const tMin = pts[0].t;
   const tMax = pts.length > 1 ? pts[pts.length-1].t : tMin + 60000;
+  const spanMs = tMax - tMin;
   const xOf = t => padL + ((t - tMin) / Math.max(1, tMax - tMin)) * pw;
 
   const hVals = hPts.map(p => p.h);
@@ -1025,11 +1055,11 @@ function renderChainTs(){
     out += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W-padR}" y2="${gy.toFixed(1)}" stroke="#efe2c4" stroke-width="1"/>`;
     if(showH){
       const hv = hMax - ((hMax - hMin) * i / 3);
-      out += `<text x="${padL-6}" y="${(gy+3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#0369a1">${fmtInt(Math.round(hv))}</text>`;
+      out += `<text x="${padL-6}" y="${(gy+3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#0369a1">${spanMs > 120*86400e3 ? fmtHeightShort(hv) : fmtInt(Math.round(hv))}</text>`;
     }
     if(showD){
       const dv = dMax - ((dMax - dMin) * i / 3);
-      out += `<text x="${W-padR+6}" y="${(gy+3.5).toFixed(1)}" text-anchor="start" font-size="9.5" fill="#b45309">${dv >= 1000 ? (dv/1000).toFixed(1)+"k" : Math.round(dv)}</text>`;
+      out += `<text x="${W-padR+6}" y="${(gy+3.5).toFixed(1)}" text-anchor="start" font-size="9.5" fill="#b45309">${fmtDiffShort(dv)}</text>`;
     }
   }
   // X-axis labels
@@ -1038,7 +1068,7 @@ function renderChainTs(){
     const frac = xTicks === 1 ? 0.5 : i / (xTicks - 1);
     const tx = padL + pw * frac;
     const tt = tMin + (tMax - tMin) * frac;
-    out += `<text x="${tx.toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="9.5" fill="#6e5a3e">${fmtTsTime(tt)}</text>`;
+    out += `<text x="${tx.toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="9.5" fill="#6e5a3e">${fmtTsTime(tt, spanMs)}</text>`;
   }
   // Series: Block Height
   if(showH){
@@ -1085,7 +1115,7 @@ function renderChainTs(){
     cx.setAttribute("x1", x); cx.setAttribute("x2", x); cx.setAttribute("opacity", "0.7");
     if(showH && best.h != null){ dhEl.setAttribute("cx", x); dhEl.setAttribute("cy", yH(best.h)); dhEl.setAttribute("opacity", "1"); } else dhEl.setAttribute("opacity", "0");
     if(showD && best.d != null){ ddEl.setAttribute("cx", x); ddEl.setAttribute("cy", yD(best.d)); ddEl.setAttribute("opacity", "1"); } else ddEl.setAttribute("opacity", "0");
-    let html = `<strong>${fmtTsTime(best.t)} JST</strong>`;
+    let html = `<strong>${fmtTsTime(best.t, spanMs)}</strong>`;
     if(best.h != null) html += `<br><span style="color:#0369a1">●</span> Block: <b>${fmtInt(best.h)}</b>`;
     if(best.d != null) html += `<br><span style="color:#b45309">●</span> Diff: <b>${fmtInt(Math.round(best.d))}</b>`;
     tip.innerHTML = html;
@@ -1119,8 +1149,10 @@ document.querySelectorAll("[data-ts-range]").forEach(btn => {
     renderChainTs();
   });
 });
+let lastDailyEvents = null;
 if(typeof ResizeObserver !== "undefined"){
   new ResizeObserver(() => renderChainTs()).observe($("chain-ts-wrap"));
+  if($("daily-chart")) new ResizeObserver(() => { if(lastDailyEvents) renderDaily(lastDailyEvents); }).observe($("daily-chart"));
 }
 
 // Hook live chain readings into time-series chart
