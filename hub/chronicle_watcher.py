@@ -30,6 +30,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 from llm_client import call_llm_text
+from yomiyasu_nihongo import polish_yomiyasu_nihongo
 ROOT_DIR = os.path.dirname(BASE_DIR)
 CONFIG_DIR = os.path.join(BASE_DIR, "config")
 OUTPUT_DIR = os.path.join(BASE_DIR, "output")
@@ -745,6 +746,17 @@ def integrate_article_to_site(slug, title, summary, date_str, body_html, categor
     clean_body = re.sub(r'<!-- Ricolo Official Author Profile Box -->.*?</div>\s*</div>', '', clean_body, flags=re.DOTALL)
     clean_body = re.sub(r'^\s*<div style="line-height:[^>]*>', '', clean_body)
     clean_body = re.sub(r'</div>\s*$', '', clean_body).strip()
+
+    # 0. yomiyasu -> nihongo 推敲・添削ループ＋公開前品質ゲート
+    clean_body, _yn_rep = polish_yomiyasu_nihongo(
+        clean_body,
+        call_llm_fn=call_llm_text,
+        label=f" chronicle:{slug}",
+        use_llm=True,
+    )
+    print(f"  🧹 yomiyasu→nihongo 完了: passes={_yn_rep['passes']} issues={_yn_rep['issues']}")
+    if not _yn_rep["ok"]:
+        raise RuntimeError(f"公開前品質ゲートNG ({slug}): {_yn_rep['issues']}")
 
     # 1. Standalone HTML
     out_path = os.path.join(ARTICLES_DIR, f"{slug}.html")
