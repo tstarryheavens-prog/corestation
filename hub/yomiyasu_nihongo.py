@@ -53,6 +53,9 @@ _RAW_MD_BOLD_RE = re.compile(r"\*\*([^*\n<]{2,80})\*\*")
 _REFUSAL_RE = re.compile(
     r"(?:公式アナウンスの本文が提供されていない|外部URLへのアクセスができない|文字数指定と章ごとの目安に矛盾)"
 )
+_PII_RE = re.compile(
+    r"(?:\b100\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|\b192\.168\.\d{1,3}\.\d{1,3}\b|\b10\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|/home/miner\b|/Users/[A-Za-z0-9._-]+|miner@)"
+)
 
 _YOMIYASU_PROMPT = """あなたは yomiyasu（自然な日本語推敲）の専門編集者です。
 以下のHTML本文について、事実・数値・URL・HTMLタグ構造・キャラクター口調（リコロ：自作PC好きの女性技術解説者）を絶対に壊さずに推敲してください。
@@ -106,6 +109,9 @@ def audit_japanese_html(html: str) -> list[str]:
     md = _RAW_MD_BOLD_RE.findall(text)
     if md:
         issues.append(f"raw_md_bold({len(md)})")
+    pii = _PII_RE.findall(text)
+    if pii:
+        issues.append(f"pii_or_internal_ip({len(pii)})")
     return issues
 
 
@@ -152,7 +158,7 @@ def polish_yomiyasu_nihongo(
                 print(f"⚠️ [{step_name}] 例外のためスキップ: {e}")
 
     issues = audit_japanese_html(cur)
-    ok = not any(i == "refusal_leak" for i in issues)
+    ok = len(issues) == 0
     return cur, {"ok": ok, "passes": passes, "issues": issues}
 
 
