@@ -456,6 +456,23 @@ def _newest(paths, pattern="*.html", limit=6):
              "mtimeJst": datetime.fromtimestamp(m, JST).strftime("%Y-%m-%d %H:%M JST")} for m, f in out[:limit]]
 
 
+def _newest_with_titles(dirs: list[str], pattern: str, limit: int) -> list[dict]:
+    items = _newest(dirs, pattern, limit)
+    for it in items:
+        fp = os.path.join(REPO, it["file"])
+        try:
+            with open(fp, encoding="utf-8", errors="ignore") as f:
+                head = f.read(8192)
+            m = re.search(r"<title>(.*?)</title>", head, re.S | re.I)
+            if m:
+                t = re.sub(r"\s+", " ", m.group(1)).strip()
+                t = re.sub(r"\s*\|\s*CoreStation.*$", "", t)
+                t = re.sub(r"^[\s🔥🎮💻🚀💳✨]+", "", t).strip()
+                it["title"] = t
+        except Exception:
+            pass
+    return items
+
 def collect_content() -> dict:
     src = "articles/, hub/output/, hub/config/last_seen_*.json, data/local_articles.js"
     arts_dir = os.path.join(REPO, "articles")
@@ -502,7 +519,7 @@ def collect_content() -> dict:
 
     data = {
         "articlesDirCount": count_articles,
-        "articlesNewest": _newest([arts_dir], "*.html", 6),
+        "articlesNewest": _newest_with_titles([arts_dir], "*.html", 8),
         "hubOutputNewest": _newest([hub_out], "*.html", 6),
         "archiveCount": None,
         "archiveNewestDate": newest_archive_date,

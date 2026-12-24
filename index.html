@@ -94,6 +94,13 @@ header.top .right{margin-inline-start:auto; display:flex; gap:10px; align-items:
 .state-ok{color:var(--green)} .state-warn{color:var(--amber)} .state-bad{color:var(--red)}
 ul.list{margin:0; padding-inline-start:18px}
 ul.list li{margin:2px 0; overflow-wrap:anywhere}
+#w-articles{list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:3px}
+#w-articles li{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; padding:3px 0; border-bottom:1px dashed var(--line)}
+#w-articles li:last-child{border-bottom:0}
+#w-articles .wa-main{min-width:0; flex:1 1 auto; display:flex; flex-direction:column; gap:1px}
+#w-articles .wa-ja{font-size:.82em; font-weight:700; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#w-articles .wa-en{font-size:.72em; color:var(--cyan); line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#w-articles .wa-dt{font-size:.69em; color:var(--muted); white-space:nowrap; flex:none; font-variant-numeric:tabular-nums; padding-top:1px}
 a{color:var(--cyan); text-decoration:none} a:hover{text-decoration:underline}
 .src-table{border-collapse:collapse; width:100%; font-size:.8em; table-layout:fixed}
 .src-table th,.src-table td{border-bottom:1px solid var(--line); padding:2px 5px; text-align:left; vertical-align:top; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
@@ -226,7 +233,7 @@ footer.bot .spacer{flex:1}
         <dt>状態 <span class="en">Status</span></dt><dd id="w-status">—</dd>
         <dt>最終公開 <span class="en">Last Published</span></dt><dd id="w-lastpub">—</dd>
       </dl>
-      <ul class="list" id="w-articles" style="margin-top:6px"></ul>
+      <ul id="w-articles"></ul>
     </div>
   </section>
 
@@ -439,13 +446,71 @@ function render(ls, net, workersApi, watcher, live){
   $("w-status").className = wat.status === "healthy" ? "state-ok" : "";
   $("w-lastpub").textContent = wat.last_published || wdata.lastHubOutputAtJst || "—";
   $("wat-measured").textContent = (ls && ls.watcher && ls.watcher.measured_at) ? String(ls.watcher.measured_at).slice(0,19).replace("T"," ") + " UTC" : "";
-  const maxArts = window.matchMedia("(max-height: 760px)").matches ? 2 : 4;
-  const arts = ((((ls && ls.content) || {}).data || {}).articlesNewest || []).slice(0, maxArts);
+  const ARTICLE_BILINGUAL = {
+    "articles/community-voice-roundup-vol28.html": {
+      ja: "コミュニティ定点観測 Vol.28：CorePass KYBとRyzen採掘効率",
+      en: "Community Voice Roundup Vol.28: CorePass KYB & Ryzen Mining",
+      mtimeJst: "2026-12-23 23:27 JST"
+    },
+    "articles/core-blockchain-update-ricolo-analysis.html": {
+      ja: "Core Blockchain 最新アップデート徹底分解",
+      en: "Core Blockchain Latest Update Analysis for Miners",
+      mtimeJst: "2026-12-23 23:16 JST"
+    },
+    "articles/coreport-live-20250708.html": {
+      ja: "CorePort稼働開始！XCB支払いリンク＆QR決済解説",
+      en: "CorePort Is Live: XCB Payment Links & QR Checkout",
+      mtimeJst: "2026-12-23 23:04 JST"
+    },
+    "articles/core-wall-money-visa-card-final-stages.html": {
+      ja: "Wall Money Visaプリペイドカードが最終段階へ",
+      en: "Wall Money Visa Prepaid Card Reaches Final Stages",
+      mtimeJst: "2026-12-17 12:39 JST"
+    },
+    "articles/wall-money-visa-card-corepass-preview.html": {
+      ja: "CorePass直接チャージ対応 Visaカード登場予告",
+      en: "Wall Money Visa Card with Direct CorePass Top-Up Preview",
+      mtimeJst: "2026-12-17 04:33 JST"
+    },
+    "articles/core-blockchain-product-launch-plan-noise-soon.html": {
+      ja: "Core Blockchain 本格プロモーション開始を予告",
+      en: "Core Blockchain Teases Major Product Launch Promotion",
+      mtimeJst: "2026-12-16 08:20 JST"
+    },
+    "articles/core-minute-coreport-creator-support.html": {
+      ja: "CorePortでクリエイターを直接応援する新機能解説",
+      en: "CorePort Direct Creator Support Feature Overview",
+      mtimeJst: "2026-12-15 20:18 JST"
+    },
+    "articles/core-youtube-pool-requests-update.html": {
+      ja: "公式YouTubeでプールリクエスト募集！採掘への影響",
+      en: "Official YouTube Pool Requests Update & Mining Impact",
+      mtimeJst: "2026-12-14 07:10 JST"
+    }
+  };
+  const liveArts = (((ls && ls.content) || {}).data || {}).articlesNewest || [];
+  const mergedMap = new Map();
+  for(const a of liveArts){
+    const f = String(a.file || "").replace(/^\.\//, "");
+    if(!f) continue;
+    mergedMap.set(f, { file: f, mtimeJst: a.mtimeJst || "", title: a.title || "", titleEn: a.titleEn || "" });
+  }
+  for(const [f, meta] of Object.entries(ARTICLE_BILINGUAL)){
+    if(!mergedMap.has(f)) mergedMap.set(f, { file: f, mtimeJst: meta.mtimeJst, title: "", titleEn: "" });
+  }
+  const mergedArts = Array.from(mergedMap.values())
+    .sort((a,b) => String(b.mtimeJst || "").localeCompare(String(a.mtimeJst || "")));
+  const maxArts = window.matchMedia("(max-height: 760px)").matches ? 5 : 8;
+  const arts = mergedArts.slice(0, maxArts);
+  const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
   $("w-articles").innerHTML = arts.length ? arts.map(a => {
-    const f = a.file || ""; const href = "/" + f.replace(/^\.\//,"");
-    const title = f.split("/").pop().replace(/\.html?$/,"").replace(/-/g," ");
-    const shortTitle = title.length > 42 ? title.slice(0,42) + "…" : title;
-    return `<li><a href="${href}" title="${title}">${shortTitle}</a> <span class="muted">${a.mtimeJst || ""}</span></li>`;
+    const f = a.file; const href = "/" + f;
+    const b = ARTICLE_BILINGUAL[f] || {};
+    const slugEn = f.split("/").pop().replace(/\.html?$/,"").replace(/-/g," ");
+    const ja = a.title || b.ja || slugEn;
+    const en = a.titleEn || b.en || slugEn;
+    const dt = String(a.mtimeJst || b.mtimeJst || "").replace(/^20\d\d-/, "").replace(/\s*JST$/, "");
+    return `<li><div class="wa-main"><a class="wa-ja" href="${esc(href)}" title="${esc(ja)} / ${esc(en)}">${esc(ja)}</a><a class="wa-en" href="${esc(href)}" title="${esc(en)}">${esc(en)}</a></div><span class="wa-dt">${esc(dt)}</span></li>`;
   }).join("") : `<li class="muted">記事一覧を取得できませんでした No articles</li>`;
 
   // ---- freshness sources
