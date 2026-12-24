@@ -53,6 +53,10 @@ _RAW_MD_BOLD_RE = re.compile(r"\*\*([^*\n<]{2,80})\*\*")
 _REFUSAL_RE = re.compile(
     r"(?:公式アナウンスの本文が提供されていない|外部URLへのアクセスができない|文字数指定と章ごとの目安に矛盾)"
 )
+_STRAY_EN_RE = re.compile(
+    r"(?<=[ぁ-んァ-ヶ一-龥、。])(?:might|many|something|directly|lets|provide|however|because|therefore|although|without|instead|already|actually|really|basically|usually|especially|other factors)(?=[ぁ-んァ-ヶ一-龥、。！？])",
+    re.I
+)
 _PII_RE = re.compile(
     r"(?:\b100\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|\b192\.168\.\d{1,3}\.\d{1,3}\b|\b10\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|/home/miner\b|/Users/[A-Za-z0-9._-]+|miner@)"
 )
@@ -112,6 +116,9 @@ def audit_japanese_html(html: str) -> list[str]:
     pii = _PII_RE.findall(text)
     if pii:
         issues.append(f"pii_or_internal_ip({len(pii)})")
+    stray = _STRAY_EN_RE.findall(text)
+    if stray:
+        issues.append(f"stray_en({len(stray)}:{chr(44).join(sorted(set(x.lower() for x in stray))[:5])})")
     return issues
 
 
