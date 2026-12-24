@@ -57,7 +57,13 @@ INFERENCE_NODES = [
 ]
 NAS_HUD = "http://192.168.2.100:8899"
 NAS_COREGEEMS = os.environ.get("NAS_COREGEEMS_URL", "http://192.168.2.100:8088")
-CTR_POOLS = ["https://api.catchthatrabbit.com/api/v2", "https://as.catchthatrabbit.com/api/v2"]
+CTR_POOLS = [
+    "https://sg-api.catchthatrabbit.com/v2/api/accounts",
+    "https://de-api.catchthatrabbit.com/v2/api/accounts",
+    "https://fi-api.catchthatrabbit.com/v2/api/accounts",
+    "https://id-api.catchthatrabbit.com/v2/api/accounts",
+    "https://am-api.catchthatrabbit.com/v2/api/accounts",
+]
 
 UA = "CoreStationCollector/1.0 (NAS+Hermes live telemetry)"
 
@@ -323,20 +329,47 @@ def collect_chain(wallet: str) -> dict:
 
 # ───────────────────────── pool (Catch That Rabbit) ─────────────────────────
 def collect_pool(wallet: str) -> dict:
-    """実プール API を実際に叩く。届かなければ 'unreachable' を正直に書く（値を作らない）。"""
+    """Catch That Rabbit 公式リージョン API (/v2/api/accounts/<wallet>) を実測する。"""
     attempts = []
+    regions = []
+    total_cur = 0.0
+    total_avg = 0.0
+    online = 0
+    offline = 0
     for base in CTR_POOLS:
-        for q in (f"?wallet={wallet}&workers=1", f"?coins[]=xcb&wallet={wallet}&workers=1"):
-            url = base + q
-            j, err = http_json(url, timeout=10, retries=1, insecure=True)
-            if j and isinstance(j, dict) and (j.get("workers") or j.get("results")):
-                workers = j.get("workers") or j.get("results") or []
-                return {"ok": True, "source": url, "measured_at": iso_now(),
-                        "data": {"workers": workers,
-                                 "totalHashrate": sum(float(w.get("hash_rate", 0) or 0) for w in workers)}}
-            attempts.append({"url": url, "error": err or "no workers array"})
+        url = f"{base}/{wallet}"
+        j, err = http_json(url, timeout=8, retries=1, insecure=False)
+        if j and isinstance(j, dict) and ("stats" in j or "currentHashrate" in j):
+            cur = float(j.get("currentHashrate") or 0)
+            avg = float(j.get("hashrate") or 0)
+            on = int(j.get("workersOnline") or 0)
+            off = int(j.get("workersOffline") or 0)
+            total_cur += cur
+            total_avg += avg
+            online += on
+            offline += off
+            st = j.get("stats") or {}
+            regions.append({
+                "url": url,
+                "currentHashrate": cur,
+                "hashrate": avg,
+                "workersOnline": on,
+                "workersOffline": off,
+                "balanceXcb": float(st.get("balance") or 0) / 1e9,
+                "immatureXcb": float(st.get("immature") or 0) / 1e9,
+                "paidXcb": float(st.get("paid") or 0) / 1e9,
+                "lastShareEpoch": st.get("lastShare"),
+            })
+        else:
+            attempts.append({"url": url, "error": err or "unexpected payload"})
+    if regions:
+        return {"ok": True, "source": regions[0]["url"], "measured_at": iso_now(),
+                "data": {"currentHashrate": total_cur, "totalHashrate": total_avg,
+                         "workersOnline": online, "workersOffline": offline,
+                         "regionsOk": len(regions), "regionsTotal": len(CTR_POOLS),
+                         "regions": regions}}
     return {"ok": False, "source": CTR_POOLS[0], "measured_at": iso_now(),
-            "reason": "プール API が応答しない（522/404・TLS 証明期限切れの実測）",
+            "reason": "Catch That Rabbit リージョン API が応答しない",
             "attempts": attempts}
 
 

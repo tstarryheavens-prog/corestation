@@ -331,11 +331,18 @@ function render(ls, net, workersApi, watcher, live){
   const rig = nodes.find(n => String(n.id||"").includes("X600")) || {};
   const reporters = (((ls && ls.machines) || {}).data || {}).rigReporters || [];
   const repHr = reporters.filter(r => Number(r.hashrateHs) > 0).sort((a,b)=>String(b.measured_at||"").localeCompare(String(a.measured_at||"")))[0];
-  const hr = (wBest && Number(wBest.hr)) || Number(rig.hashrate) || Number(repHr && repHr.hashrateHs) || null;
-  const hrAt = (wBest && wBest.measuredAt) || rig.rigMeasuredAt || (repHr && repHr.measured_at) || null;
+  const pSum = (workersApi && workersApi.poolApi && workersApi.poolApi.summary) || null;
+  const hr = useSnap
+    ? ((wBest && Number(wBest.hr)) || Number(rig.hashrate) || Number(repHr && repHr.hashrateHs) || (pSum && Number(pSum.currentHashrate)) || null)
+    : ((pSum && (Number(pSum.currentHashrate) || Number(pSum.hashrate))) || (wBest && Number(wBest.hr)) || null);
+  const hrAt = useSnap
+    ? ((wBest && wBest.measuredAt) || rig.rigMeasuredAt || (repHr && repHr.measured_at) || (pSum && pSum.lastShareAt) || null)
+    : ((pSum && pSum.lastShareAt) || (wBest && wBest.measuredAt) || null);
   const hrAge = agoMin(hrAt);
   $("k-hash").innerHTML = hr ? `${fmtHs(hr)}<span class="unit">H/s</span>` : "—";
-  $("k-hash-note").textContent = hr ? ((wBest ? wBest.workerName : "7950X") + " · " + ageLabel(hrAge)) : "未取得 No data";
+  $("k-hash-note").textContent = hr
+    ? ((useSnap ? (wBest ? wBest.workerName : "7950X") : `${pSum && pSum.activeRegion ? pSum.activeRegion + " Pool" : "Pool"}`) + " · " + ageLabel(hrAge))
+    : "未取得 No data";
   $("kpi-hash").classList.toggle("alert", !hr || (hrAge != null && hrAge > 30));
 
   // ---- payout KPI
@@ -404,15 +411,26 @@ function render(ls, net, workersApi, watcher, live){
   const pool = (ls && ls.pool) || {};
   const poolApi = (workersApi && workersApi.poolApi) || null;
   const poolEl = $("pool-api");
-  if(poolApi && poolApi.ok === false){ poolEl.textContent = "応答なし No response (522)"; poolEl.className = "state-warn"; }
-  else if(pool.ok === false){ poolEl.textContent = "応答なし No response"; poolEl.className = "state-warn"; }
-  else if(pool.ok === true){ poolEl.textContent = "応答あり OK"; poolEl.className = "state-ok"; }
+  const poolOk = (poolApi && poolApi.ok === true) || (pool.ok === true);
+  if(poolApi && poolApi.ok === true){
+    const ps = poolApi.summary || {};
+    poolEl.textContent = `応答あり OK (${ps.okRegions || 0}/${ps.totalRegions || 5} リージョン)`;
+    poolEl.className = "state-ok";
+  } else if(pool.ok === true){ poolEl.textContent = "応答あり OK"; poolEl.className = "state-ok"; }
+  else if(poolApi && poolApi.ok === false){ poolEl.textContent = "応答なし No response"; poolEl.className = "state-warn"; }
   else { poolEl.textContent = "—"; }
-  $("pool-measured").textContent = pool.measured_at ? String(pool.measured_at).slice(0,19).replace("T"," ") + " UTC" : "";
-  $("pool-stratum").textContent = ((repHr && repHr.pool) || "CatchThatRabbit") + " :8008";
-  const poolReason = (poolApi && poolApi.reason) || pool.reason || "";
-  $("pool-note").textContent = poolApi && poolApi.ok === false ? "統計API応答なし (522) · Stats API down" : poolReason;
-  if(poolReason) $("pool-note").title = poolReason;
+  $("pool-measured").textContent = poolOk ? "edge /v2/api live" : (pool.measured_at ? String(pool.measured_at).slice(0,19).replace("T"," ") + " UTC" : "");
+  const ps = (poolApi && poolApi.summary) || null;
+  $("pool-stratum").textContent = (ps && ps.activeStratum) || (repHr && repHr.pool) || "sg.catchthatrabbit.com:8008";
+  if(ps){
+    const shareAgo = ps.lastShareAt ? ageLabel(agoMin(ps.lastShareAt)) : "—";
+    $("pool-note").textContent = `稼働 ${ps.workersOnline}台 / 停止 ${ps.workersOffline}台 · 未払 ${fmtXcb(ps.balanceXcb)} XCB · 未成熟 ${fmtXcb(ps.immatureXcb)} XCB · 最終シェア ${shareAgo}`;
+    $("pool-note").title = `Active: ${ps.activeRegion || "—"} | Current: ${fmtHs(ps.currentHashrate)} H/s | Avg: ${fmtHs(ps.hashrate)} H/s`;
+  } else {
+    const poolReason = (poolApi && poolApi.reason) || pool.reason || "";
+    $("pool-note").textContent = poolReason;
+    if(poolReason) $("pool-note").title = poolReason;
+  }
 
   // ---- watcher panel
   const wat = ((watcher && watcher.data) || (watcher || {}));
@@ -499,7 +517,7 @@ async function loadAll(){
   const [lsR, netR, wkR, watR] = await Promise.allSettled([
     fetchJson("/data/live_state.json?_t=" + Date.now()),
     fetchJson("/api/network?_t=" + Date.now()),
-    fetchJson("/api/workers?_t=" + Date.now()),
+    fetchJson(`/api/workers?wallet=${encodeURIComponent(w)}&_t=` + Date.now()),
     fetchJson("/api/watcher/status?_t=" + Date.now())
   ]);
   const ls = lsR.status === "fulfilled" ? lsR.value : null;
