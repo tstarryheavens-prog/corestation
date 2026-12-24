@@ -232,8 +232,10 @@ footer.bot .spacer{flex:1}
       <div class="ts-toolbar">
         <div class="ts-seg" role="tablist" aria-label="Series 表示切替">
           <button type="button" class="active" data-ts-series="both">両方 Both</button>
-          <button type="button" data-ts-series="height">ブロック高 Height</button>
+          <button type="button" data-ts-series="height">ブロック高</button>
           <button type="button" data-ts-series="diff">難易度 Diff</button>
+          <button type="button" data-ts-series="bt">生成間隔 s/blk</button>
+          <button type="button" data-ts-series="nethr">推定 H/s</button>
         </div>
         <div class="ts-seg rng" role="tablist" aria-label="Range 期間切替">
           <button type="button" class="active" data-ts-range="all">全期間 All</button>
@@ -244,8 +246,8 @@ footer.bot .spacer{flex:1}
           <button type="button" data-ts-range="6h">6h</button>
         </div>
         <div class="ts-meta">
-          <span><i class="dot-h"></i>Height</span>
-          <span><i class="dot-d"></i>Difficulty</span>
+          <span id="ts-leg-1"><i class="dot-h"></i>Height</span>
+          <span id="ts-leg-2"><i class="dot-d"></i>Difficulty</span>
           <span id="ts-rate">—</span>
         </div>
       </div>
@@ -996,8 +998,37 @@ function renderChainTs(){
   const pts = tsPoints.filter(p => now - p.t <= cut);
   const hPts = pts.filter(p => p.h != null);
   const dPts = pts.filter(p => p.d != null);
+  const btPts = [];
+  const hrPts = [];
+  for(let i=1; i<pts.length; i++){
+    const prev = pts[i-1], cur = pts[i];
+    if(prev.h == null || cur.h == null) continue;
+    const dh = cur.h - prev.h;
+    const dtS = (cur.t - prev.t) / 1000;
+    if(dh < 5 || dtS <= 10) continue;
+    const bt = dtS / dh;
+    if(bt >= 0.5 && bt <= 60){
+      btPts.push({ t: cur.t, v: bt });
+      if(cur.d != null && cur.d > 0){
+        hrPts.push({ t: cur.t, v: cur.d / bt });
+      }
+    }
+  }
+  const showBt = tsSeries === "bt" && btPts.length > 0;
+  const showHr = tsSeries === "nethr" && hrPts.length > 0;
   const showH = (tsSeries === "both" || tsSeries === "height") && hPts.length > 0;
   const showD = (tsSeries === "both" || tsSeries === "diff") && dPts.length > 0;
+  const leg1 = $("ts-leg-1"), leg2 = $("ts-leg-2");
+  if(showBt){
+    if(leg1) leg1.innerHTML = `<i class="dot-h" style="background:#047857"></i>Block time (s/blk)`;
+    if(leg2) leg2.textContent = "";
+  } else if(showHr){
+    if(leg1) leg1.innerHTML = `<i class="dot-h" style="background:#7c3aed"></i>Est. Hashrate (MH/s)`;
+    if(leg2) leg2.textContent = "";
+  } else {
+    if(leg1) leg1.innerHTML = `<i class="dot-h"></i>Height`;
+    if(leg2) leg2.innerHTML = `<i class="dot-d"></i>Difficulty`;
+  }
 
   if(hPts.length >= 2){
     const dh = hPts[hPts.length-1].h - hPts[0].h;
@@ -1013,7 +1044,7 @@ function renderChainTs(){
   const W = Math.max(320, Math.round(wrap.clientWidth || 640));
   const H = Math.max(110, Math.round(wrap.clientHeight || 150));
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  if(!pts.length || (!showH && !showD)){
+  if(!pts.length || (!showH && !showD && !showBt && !showHr)){
     svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="12" fill="#6e5a3e">データ蓄積中 / Collecting time-series points…</text>`;
     return;
   }
@@ -1094,6 +1125,35 @@ function renderChainTs(){
     const lastD = coords[coords.length-1];
     out += `<circle cx="${lastD[0].toFixed(1)}" cy="${lastD[1].toFixed(1)}" r="3.5" fill="#fffdf6" stroke="#b45309" stroke-width="2"/>`;
   }
+  // Derived single series: Block Time (s/blk)
+  let activeDerived = null, derivedColor = "#047857", derivedUnit = "s/blk", yDer = null;
+  if(showBt){ activeDerived = btPts; derivedColor = "#047857"; derivedUnit = "s/blk"; }
+  else if(showHr){ activeDerived = hrPts; derivedColor = "#7c3aed"; derivedUnit = "MH/s"; }
+  if(activeDerived && activeDerived.length){
+    const vals = activeDerived.map(p => p.v);
+    const vMinRaw = Math.min(...vals), vMaxRaw = Math.max(...vals);
+    const vSpan = Math.max(vMaxRaw * 0.05 || 0.1, vMaxRaw - vMinRaw);
+    const vMin = Math.max(0, vMinRaw - vSpan * 0.14), vMax = vMaxRaw + vSpan * 0.16;
+    yDer = v => padT + ph - ((v - vMin) / Math.max(1e-6, vMax - vMin)) * ph;
+    const coords = activeDerived.map(p => [xOf(p.t), yDer(p.v)]);
+    const lineD = smoothPath(coords);
+    for(let i=0; i<=3; i++){
+      const gy = padT + (ph * i / 3);
+      const gv = vMax - ((vMax - vMin) * i / 3);
+      const txt = showHr ? (gv/1e6).toFixed(1) + "M" : gv.toFixed(1) + "s";
+      out += `<text x="${padL-6}" y="${(gy+3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="${derivedColor}">${txt}</text>`;
+    }
+    if(coords.length > 1){
+      const areaD = `${lineD} L${coords[coords.length-1][0].toFixed(1)},${(padT+ph).toFixed(1)} L${coords[0][0].toFixed(1)},${(padT+ph).toFixed(1)} Z`;
+      out += `<path d="${areaD}" fill="${derivedColor}" fill-opacity="0.16"/>`;
+      out += `<path d="${lineD}" fill="none" stroke="${derivedColor}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    }
+    const lastV = coords[coords.length-1];
+    out += `<circle cx="${lastV[0].toFixed(1)}" cy="${lastV[1].toFixed(1)}" r="3.5" fill="#fffdf6" stroke="${derivedColor}" stroke-width="2"/>`;
+    const avgV = vals.reduce((a,b)=>a+b,0) / vals.length;
+    $("ts-rate").textContent = showHr ? `平均 Avg ${(avgV/1e6).toFixed(1)} MH/s` : `平均 Avg ${avgV.toFixed(2)} s/blk`;
+  }
+
   // Hover crosshair + dots
   out += `<line id="ts-cx" x1="0" y1="${padT}" x2="0" y2="${padT+ph}" stroke="#6e5a3e" stroke-width="1" stroke-dasharray="3 2" opacity="0"/>`;
   out += `<circle id="ts-dh" r="4.5" fill="#0369a1" stroke="#fff" stroke-width="1.5" opacity="0"/>`;
@@ -1116,8 +1176,19 @@ function renderChainTs(){
     if(showH && best.h != null){ dhEl.setAttribute("cx", x); dhEl.setAttribute("cy", yH(best.h)); dhEl.setAttribute("opacity", "1"); } else dhEl.setAttribute("opacity", "0");
     if(showD && best.d != null){ ddEl.setAttribute("cx", x); ddEl.setAttribute("cy", yD(best.d)); ddEl.setAttribute("opacity", "1"); } else ddEl.setAttribute("opacity", "0");
     let html = `<strong>${fmtTsTime(best.t, spanMs)}</strong>`;
-    if(best.h != null) html += `<br><span style="color:#0369a1">●</span> Block: <b>${fmtInt(best.h)}</b>`;
-    if(best.d != null) html += `<br><span style="color:#b45309">●</span> Diff: <b>${fmtInt(Math.round(best.d))}</b>`;
+    if(activeDerived && activeDerived.length && yDer){
+      let bd = activeDerived[0], bdd = Infinity;
+      for(const p of activeDerived){ const dist = Math.abs(p.t - targetT); if(dist < bdd){ bdd = dist; bd = p; } }
+      const xD2 = xOf(bd.t);
+      cx.setAttribute("x1", xD2); cx.setAttribute("x2", xD2);
+      dhEl.setAttribute("cx", xD2); dhEl.setAttribute("cy", yDer(bd.v)); dhEl.setAttribute("fill", derivedColor); dhEl.setAttribute("opacity", "1");
+      ddEl.setAttribute("opacity", "0");
+      html = `<strong>${fmtTsTime(bd.t, spanMs)}</strong><br><span style="color:${derivedColor}">●</span> ${showHr ? "Est. Hashrate" : "Block time"}: <b>${showHr ? (bd.v/1e6).toFixed(2) + " MH/s" : bd.v.toFixed(2) + " s/blk"}</b>`;
+    } else {
+      dhEl.setAttribute("fill", "#0369a1");
+      if(best.h != null) html += `<br><span style="color:#0369a1">●</span> Block: <b>${fmtInt(best.h)}</b>`;
+      if(best.d != null) html += `<br><span style="color:#b45309">●</span> Diff: <b>${fmtInt(Math.round(best.d))}</b>`;
+    }
     tip.innerHTML = html;
     tip.classList.add("show");
     const wr = wrap.getBoundingClientRect();
