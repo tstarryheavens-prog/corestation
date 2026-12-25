@@ -1,8 +1,8 @@
 {
  "schema": "corestation-lan/1",
- "measuredAt": "2026-12-23T11:21:57.644850+00:00",
+ "measuredAt": "2026-12-25T00:16:42.463425+00:00",
  "subnet": "192.168.2.0/24",
- "aliveCount": 52,
+ "aliveCount": 45,
  "hosts": [
   {
    "ip": "192.168.2.1",
@@ -106,12 +106,18 @@
    "identitySource": null
   },
   {
-   "ip": "192.168.2.107",
+   "ip": "192.168.2.111",
    "pingMs": null,
-   "openPorts": [],
+   "openPorts": [
+    22,
+    139,
+    445,
+    631
+   ],
    "tailnet": null,
-   "identity": null,
-   "identitySource": null
+   "identity": "Not Found - CUPS v2.3.3",
+   "identitySource": "http:631 title",
+   "sshBanner": "SSH-2.0-OpenSSH_9.8"
   },
   {
    "ip": "192.168.2.112",
@@ -156,14 +162,6 @@
    "identitySource": null
   },
   {
-   "ip": "192.168.2.118",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
-  },
-  {
    "ip": "192.168.2.119",
    "pingMs": null,
    "openPorts": [],
@@ -184,7 +182,7 @@
    ],
    "tailnet": {
     "tailnetName": "z790",
-    "source": "tailscale status direct endpoint"
+    "source": "tailscale ping via endpoint"
    },
    "identity": "Z790",
    "identitySource": "rdp certificate CN",
@@ -204,14 +202,6 @@
    "openPorts": [
     80
    ],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
-  },
-  {
-   "ip": "192.168.2.124",
-   "pingMs": null,
-   "openPorts": [],
    "tailnet": null,
    "identity": null,
    "identitySource": null
@@ -246,6 +236,16 @@
    "identitySource": "rdp certificate CN"
   },
   {
+   "ip": "192.168.2.130",
+   "pingMs": null,
+   "openPorts": [
+    80
+   ],
+   "tailnet": null,
+   "identity": null,
+   "identitySource": null
+  },
+  {
    "ip": "192.168.2.132",
    "pingMs": null,
    "openPorts": [],
@@ -273,13 +273,24 @@
     445,
     3389
    ],
-   "tailnet": null,
+   "tailnet": {
+    "tailnetName": "x600",
+    "source": "tailscale ping via endpoint"
+   },
    "identity": "X600",
    "identitySource": "rdp certificate CN",
    "sshBanner": "SSH-2.0-OpenSSH_for_Windows_9.5"
   },
   {
    "ip": "192.168.2.140",
+   "pingMs": null,
+   "openPorts": [],
+   "tailnet": null,
+   "identity": null,
+   "identitySource": null
+  },
+  {
+   "ip": "192.168.2.141",
    "pingMs": null,
    "openPorts": [],
    "tailnet": null,
@@ -317,16 +328,6 @@
    "identitySource": null
   },
   {
-   "ip": "192.168.2.145",
-   "pingMs": null,
-   "openPorts": [
-    80
-   ],
-   "tailnet": null,
-   "identity": "404 Not Found",
-   "identitySource": "http:80 title"
-  },
-  {
    "ip": "192.168.2.146",
    "pingMs": null,
    "openPorts": [
@@ -347,14 +348,6 @@
    "identitySource": null
   },
   {
-   "ip": "192.168.2.149",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
-  },
-  {
    "ip": "192.168.2.150",
    "pingMs": null,
    "openPorts": [],
@@ -366,16 +359,6 @@
    "ip": "192.168.2.151",
    "pingMs": null,
    "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
-  },
-  {
-   "ip": "192.168.2.154",
-   "pingMs": null,
-   "openPorts": [
-    80
-   ],
    "tailnet": null,
    "identity": null,
    "identitySource": null
@@ -420,14 +403,6 @@
    "sshBanner": null
   },
   {
-   "ip": "192.168.2.165",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
-  },
-  {
    "ip": "192.168.2.167",
    "pingMs": null,
    "openPorts": [
@@ -439,30 +414,6 @@
   },
   {
    "ip": "192.168.2.168",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
-  },
-  {
-   "ip": "192.168.2.170",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
-  },
-  {
-   "ip": "192.168.2.176",
-   "pingMs": null,
-   "openPorts": [],
-   "tailnet": null,
-   "identity": null,
-   "identitySource": null
-  },
-  {
-   "ip": "192.168.2.178",
    "pingMs": null,
    "openPorts": [],
    "tailnet": null,
